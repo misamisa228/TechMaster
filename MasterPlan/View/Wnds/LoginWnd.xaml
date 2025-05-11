@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:MasterPlan.View.Wnds"
         mc:Ignorable="d"
         Title="LoginWnd" Height="655" Width="480">
-    <Grid>
+    <Grid Margin="50">
         <Grid.RowDefinitions>
             <RowDefinition/>
             <RowDefinition Height="auto"/>
