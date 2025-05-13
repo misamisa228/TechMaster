@@ -22,6 +22,7 @@ namespace MasterPlan.View.Wnds
         public WorkingWnd()
         {
             InitializeComponent();
+            WorkingSpace.Navigate(new Pgs.OrdersListPg());
         }
     }
 }
