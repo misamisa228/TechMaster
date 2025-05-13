@@ -13,6 +13,7 @@
     </Style>
     <Style TargetType="TextBlock" 
            BasedOn="{StaticResource TBBase}">
+        <Setter Property="Margin" Value="20 10"/>
     </Style>
     <Style x:Key="TBHeader" 
            TargetType="TextBlock" 
@@ -85,12 +86,53 @@
     </Style>
     <Style TargetType="TextBox" 
            BasedOn="{StaticResource TBXBase}"/>
-    
+    <Style x:Key="TBXSearch" TargetType="TextBox">
+        <Setter Property="Background" Value="#FFD6FF"/>
+        <Setter Property="FontFamily" Value="Bezier Sans"/>
+        <Setter Property="Foreground" Value="#1E0839"/>
+        <Setter Property="FontSize" Value="25"/>
+        <Setter Property="Padding" Value="5"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Grid>
+                        <!-- Внешний бордер -->
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                >
+                            <!-- Внутренний контент -->
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Stretch"/>
+                        </Border>
+
+                        <!-- Плейсхолдер -->
+                        <TextBlock x:Name="placeholderText"
+                                   Text="{TemplateBinding Tag}"
+                                   Foreground="#8184AE"
+                                   Padding="5"
+                                   Margin="{TemplateBinding Padding}"
+                                   VerticalAlignment="Center"
+                                   Visibility="Collapsed"
+                                   IsHitTestVisible="False"/>
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <!-- Показ плейсхолдера -->
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="placeholderText" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="BtnBase" TargetType="Button">
         <Setter Property="Background" Value="#B8C0FF"/>
         <Setter Property="Foreground" Value="#1E0839"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
-        <Setter Property="Padding" Value="40 10"/>
+        <Setter Property="Padding" Value="20 10"/>
         <Setter Property="Margin" Value="15"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -130,6 +172,55 @@
     <Style TargetType="Button"
            BasedOn="{StaticResource BtnBase}">
     </Style>
+    <Style x:Key="FilterBtn" TargetType="Button">
+        <Setter Property="Margin" Value="20 10"/>
+        <Setter Property="Background">
+            <Setter.Value>
+                <ImageBrush ImageSource="/Resources/Icons/filterNormal.png" Stretch="Uniform" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Width" Value="50"/>
+        <Setter Property="Height" Value="50"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" 
+                            Background="{TemplateBinding Background}"
+                            >
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!--Эффект при наведении-->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background">
+                                <Setter.Value>
+                                    <ImageBrush ImageSource="/Resources/Icons/filterHover.png" Stretch="Uniform"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+
+                        <!--Эффект при нажатии-->
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background">
+                                <Setter.Value>
+                                    <ImageBrush ImageSource="/Resources/Icons/filterPressed.png" Stretch="Uniform"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+
+                        <!--Эффект при отключении-->
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style TargetType="Rectangle">
         <Setter Property="RadiusX" Value="20"/>
         <Setter Property="RadiusY" Value="20"/>
