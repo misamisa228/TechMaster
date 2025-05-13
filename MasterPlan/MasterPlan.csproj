@@ -58,6 +58,15 @@
     <Compile Include="View\Pgs\OrdersListPg.xaml.cs">
       <DependentUpon>OrdersListPg.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\LongOrderCard.xaml.cs">
+      <DependentUpon>LongOrderCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\OrderStatus.xaml.cs">
+      <DependentUpon>OrderStatus.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\SearchBox.xaml.cs">
+      <DependentUpon>SearchBox.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Wnds\LoginWnd.xaml.cs">
       <DependentUpon>LoginWnd.xaml</DependentUpon>
     </Compile>
@@ -77,6 +86,18 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Styles\Styles.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\LongOrderCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\OrderStatus.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\SearchBox.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -115,6 +136,13 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Resources\Icons\SearchIcon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Icons\filterHover.png" />
+    <Resource Include="Resources\Icons\filterNormal.png" />
+    <Resource Include="Resources\Icons\filterPressed.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
