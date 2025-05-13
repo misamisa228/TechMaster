@@ -5,32 +5,28 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MasterPlan.View.Wnds"
         mc:Ignorable="d"
-        Title="LoginWnd" Height="655" Width="480">
+        Title="Вход в систему" 
+        Height="655" 
+        Width="480"
+        ResizeMode="NoResize">
     <Grid Margin="50">
         <Grid.RowDefinitions>
-            <RowDefinition/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="0.5*"/>
+            <RowDefinition Height="0.5*"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <TextBlock Text="Вход в систему"
                    Style="{StaticResource ResourceKey=TBHeader}"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"/>
-        <TextBlock Text="Телефон"
-                   Grid.Row="1"
-                   VerticalAlignment="Center"/>
+                   />
+        <TextBox Grid.Row="1"
+                 VerticalAlignment="Center"
+                 Tag="Телефон..."/>
         <TextBox Grid.Row="2"
-                 VerticalAlignment="Center"/>
-        <TextBlock Text="Пароль"
-                   Grid.Row="3"
-                   VerticalAlignment="Center"/>
-        <TextBox Grid.Row="4"
-                 VerticalAlignment="Center"/>
+                 VerticalAlignment="Center"
+                 Tag="Пароль..."/>
         <Button Content="Войти"
-                Grid.Row="5"
+                Grid.Row="3"
                 VerticalAlignment="Center"
                 HorizontalAlignment="Center"/>
     </Grid>
