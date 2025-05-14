@@ -55,87 +55,87 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="ViewModel\Base\BaseViewModel.cs" />
-    <Compile Include="ViewModel\WorkingWndViewModel.cs" />
-    <Compile Include="View\Pgs\MastersListPg.xaml.cs">
+    <Compile Include="ViewModels\Base\BaseViewModel.cs" />
+    <Compile Include="ViewModels\WorkingWndViewModel.cs" />
+    <Compile Include="Views\Pgs\MastersListPg.xaml.cs">
       <DependentUpon>MastersListPg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\Pgs\OrderInfoPg.xaml.cs">
+    <Compile Include="Views\Pgs\OrderInfoPg.xaml.cs">
       <DependentUpon>OrderInfoPg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\Pgs\OrdersListPg.xaml.cs">
+    <Compile Include="Views\Pgs\OrdersListPg.xaml.cs">
       <DependentUpon>OrdersListPg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\UserControls\LongMasterCard.xaml.cs">
+    <Compile Include="Views\UserControls\LongMasterCard.xaml.cs">
       <DependentUpon>LongMasterCard.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\UserControls\LongOrderCard.xaml.cs">
+    <Compile Include="Views\UserControls\LongOrderCard.xaml.cs">
       <DependentUpon>LongOrderCard.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\UserControls\MasterBuzyStatus.xaml.cs">
+    <Compile Include="Views\UserControls\MasterBuzyStatus.xaml.cs">
       <DependentUpon>MasterBuzyStatus.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\UserControls\OrderStatus.xaml.cs">
+    <Compile Include="Views\UserControls\OrderStatus.xaml.cs">
       <DependentUpon>OrderStatus.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\UserControls\SearchBox.xaml.cs">
+    <Compile Include="Views\UserControls\SearchBox.xaml.cs">
       <DependentUpon>SearchBox.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\Wnds\LoginWnd.xaml.cs">
+    <Compile Include="Views\Wnds\LoginWnd.xaml.cs">
       <DependentUpon>LoginWnd.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\Wnds\WorkingWnd.xaml.cs">
+    <Compile Include="Views\Wnds\WorkingWnd.xaml.cs">
       <DependentUpon>WorkingWnd.xaml</DependentUpon>
     </Compile>
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="View\Pgs\MastersListPg.xaml">
+    <Page Include="Views\Pgs\MastersListPg.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\Pgs\OrderInfoPg.xaml">
+    <Page Include="Views\Pgs\OrderInfoPg.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\Pgs\OrdersListPg.xaml">
+    <Page Include="Views\Pgs\OrdersListPg.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\Styles\NormalState.xaml">
+    <Page Include="Views\Styles\NormalState.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\Styles\Styles.xaml">
+    <Page Include="Views\Styles\Styles.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\UserControls\LongMasterCard.xaml">
+    <Page Include="Views\UserControls\LongMasterCard.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\UserControls\LongOrderCard.xaml">
+    <Page Include="Views\UserControls\LongOrderCard.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\UserControls\MasterBuzyStatus.xaml">
+    <Page Include="Views\UserControls\MasterBuzyStatus.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\UserControls\OrderStatus.xaml">
+    <Page Include="Views\UserControls\OrderStatus.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\UserControls\SearchBox.xaml">
+    <Page Include="Views\UserControls\SearchBox.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\Wnds\LoginWnd.xaml">
+    <Page Include="Views\Wnds\LoginWnd.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\Wnds\WorkingWnd.xaml">
+    <Page Include="Views\Wnds\WorkingWnd.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -173,6 +173,9 @@
     <Resource Include="Resources\Icons\filterHover.png" />
     <Resource Include="Resources\Icons\filterNormal.png" />
     <Resource Include="Resources\Icons\filterPressed.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Infrastructure\Command\Base\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
