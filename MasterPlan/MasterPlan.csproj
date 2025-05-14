@@ -56,6 +56,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="ViewModel\Base\BaseViewModel.cs" />
+    <Compile Include="ViewModel\WorkingWndViewModel.cs" />
     <Compile Include="View\Pgs\MastersListPg.xaml.cs">
       <DependentUpon>MastersListPg.xaml</DependentUpon>
     </Compile>

@@ -4,23 +4,34 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MasterPlan.View.Wnds"
+        xmlns:vm="clr-namespace:MasterPlan.ViewModel"
         mc:Ignorable="d"
         Title="МастерПлан" 
         WindowState="Maximized"
         Height="700" 
         Width="1300">
+    <Window.DataContext>
+        <vm:WorkingWndViewModel/>
+    </Window.DataContext>
     <DockPanel Margin="10">
         <Grid DockPanel.Dock="Top"
               Height="75"
               Margin="5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
-                <ColumnDefinition/>
+                <ColumnDefinition Width="auto"/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
+            <TextBlock Text="МастерПлан"
+                       Grid.Column="0"
+                       VerticalAlignment="Center"/>
             <TextBlock Style="{StaticResource TBHeader}"
-                       Text="Заголовок"
+                       Text="{Binding Path=WorkingWndTitle}"
                        Grid.Column="1"/>
+            <TextBlock Text="Менеджер Погосян М.Э."
+                       Grid.Column="2"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"/>
             <Rectangle Fill="#C8B6FF"
                        Grid.ColumnSpan="3"
                        Panel.ZIndex="-1"
