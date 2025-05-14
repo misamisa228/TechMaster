@@ -58,6 +58,9 @@
     <Compile Include="View\Pgs\MastersListPg.xaml.cs">
       <DependentUpon>MastersListPg.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Pgs\OrderInfoPg.xaml.cs">
+      <DependentUpon>OrderInfoPg.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Pgs\OrdersListPg.xaml.cs">
       <DependentUpon>OrdersListPg.xaml</DependentUpon>
     </Compile>
@@ -87,6 +90,10 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="View\Pgs\MastersListPg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Pgs\OrderInfoPg.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
