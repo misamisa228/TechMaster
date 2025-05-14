@@ -55,11 +55,20 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="View\Pgs\MastersListPg.xaml.cs">
+      <DependentUpon>MastersListPg.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Pgs\OrdersListPg.xaml.cs">
       <DependentUpon>OrdersListPg.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\LongMasterCard.xaml.cs">
+      <DependentUpon>LongMasterCard.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\LongOrderCard.xaml.cs">
       <DependentUpon>LongOrderCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\MasterBuzyStatus.xaml.cs">
+      <DependentUpon>MasterBuzyStatus.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\OrderStatus.xaml.cs">
       <DependentUpon>OrderStatus.xaml</DependentUpon>
@@ -77,6 +86,10 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="View\Pgs\MastersListPg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\Pgs\OrdersListPg.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -89,7 +102,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\UserControls\LongMasterCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\UserControls\LongOrderCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\MasterBuzyStatus.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
