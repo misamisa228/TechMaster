@@ -55,6 +55,7 @@
                 <Button Content="Заказы"
                         Grid.Row="0"/>
                 <Button Content="Мастера"
+                        Command="{Binding Path=OpenMastersListPgCommand}"
                         Margin="15 0"
                         Grid.Row="1"/>
                 <Button Content="Расписание"

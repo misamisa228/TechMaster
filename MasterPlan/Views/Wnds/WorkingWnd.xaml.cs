@@ -23,6 +23,7 @@ namespace MasterPlan.View.Wnds
         {
             InitializeComponent();
             WorkingSpace.Navigate(new Pgs.OrdersListPg());
+            Infrastructure.Services.FrameNavigationService.NavigationService = WorkingSpace.NavigationService;
         }
     }
 }

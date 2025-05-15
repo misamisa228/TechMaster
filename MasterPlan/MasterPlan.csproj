@@ -55,6 +55,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Infrastructure\Commands\Base\BaseComand.cs" />
+    <Compile Include="Infrastructure\Commands\RelatedCommand.cs" />
+    <Compile Include="Infrastructure\Services\FrameNavigationService.cs" />
     <Compile Include="ViewModels\Base\BaseViewModel.cs" />
     <Compile Include="ViewModels\WorkingWndViewModel.cs" />
     <Compile Include="Views\Pgs\MastersListPg.xaml.cs">
@@ -174,8 +177,6 @@
     <Resource Include="Resources\Icons\filterNormal.png" />
     <Resource Include="Resources\Icons\filterPressed.png" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Infrastructure\Command\Base\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
