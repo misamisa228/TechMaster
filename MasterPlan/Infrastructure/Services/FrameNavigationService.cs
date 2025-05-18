@@ -12,6 +12,6 @@ namespace MasterPlan.Infrastructure.Services
 {
     internal class FrameNavigationService
     {
-        public static NavigationService NavigationService { get; set; }
+        public static Frame NavigationService { get; set; }
     }
 }

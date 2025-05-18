@@ -22,8 +22,8 @@ namespace MasterPlan.View.Wnds
         public WorkingWnd()
         {
             InitializeComponent();
-            WorkingSpace.Navigate(new Pgs.OrdersListPg());
-            Infrastructure.Services.FrameNavigationService.NavigationService = WorkingSpace.NavigationService;
+            Infrastructure.Services.FrameNavigationService.NavigationService = WorkingSpace;
+            DataContext = new ViewModels.WorkingWndViewModel();
         }
     }
 }
