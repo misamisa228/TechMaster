@@ -53,6 +53,7 @@
                     <RowDefinition/>
                 </Grid.RowDefinitions>
                 <Button Content="Заказы"
+                        Command="{Binding Path=OpenOrdersListPgCommand}"
                         Grid.Row="0"/>
                 <Button Content="Мастера"
                         Command="{Binding Path=OpenMastersListPgCommand}"

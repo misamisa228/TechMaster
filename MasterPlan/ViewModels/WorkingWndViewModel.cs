@@ -19,17 +19,23 @@ namespace MasterPlan.ViewModels
             set { Set(ref _workingWndTitle, value);}
         }
 
-        public ICommand OpenMastersListPgCommand { get; }
+        public RelatedCommand OpenMastersListPgCommand { get; }
+        public RelatedCommand OpenOrdersListPgCommand { get; }
 
-        private bool CanOpenMastersListPgCommandExecute(object p) => true;
+
         private void OnOpenMastersListPgCommandExecuted(object p)
         {
             Infrastructure.Services.FrameNavigationService.NavigationService.Navigate(new View.Pgs.MastersListPg());
         }
+        private void OnOpenOrdersListPgCommandExecuted(object p)
+        {
+            Infrastructure.Services.FrameNavigationService.NavigationService.Navigate(new View.Pgs.OrdersListPg());
+        }
 
         public WorkingWndViewModel()
         {
-            OpenMastersListPgCommand = new RelatedCommand(OnOpenMastersListPgCommandExecuted, CanOpenMastersListPgCommandExecute);
+            OpenMastersListPgCommand = new RelatedCommand(OnOpenMastersListPgCommandExecuted);
+            OpenOrdersListPgCommand = new RelatedCommand(OnOpenOrdersListPgCommandExecuted);
         }
     }
 }
