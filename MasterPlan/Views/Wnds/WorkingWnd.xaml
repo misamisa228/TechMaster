@@ -85,7 +85,7 @@
 
         </Grid>
         <Grid Margin="5">
-            <Frame x:Name="WorkingSpace"
+            <Frame x:Name="WorkingSpace" JournalOwnership="UsesParentJournal"
                    />
         </Grid>
     </DockPanel>

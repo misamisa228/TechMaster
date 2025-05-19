@@ -1,5 +1,6 @@
 ﻿using MasterPlan.Infrastructure.Commands;
 using MasterPlan.Infrastructure.Services;
+using MasterPlan.View.Pgs;
 using MasterPlan.ViewModels.Base;
 using System;
 using System.Collections.Generic;
@@ -33,6 +34,7 @@ namespace MasterPlan.ViewModels
             if (FrameNavigationService.NavigationService.Content == mastersListPg)
                 return;
             FrameNavigationService.NavigationService.Navigate(mastersListPg);
+            WorkingWndTitle = "Список мастеров";
         }
         private void OnOpenOrdersListPgCommandExecuted(object p)
         {
@@ -42,10 +44,12 @@ namespace MasterPlan.ViewModels
                 return;
 
             FrameNavigationService.NavigationService.Navigate(ordersListPg);
+            WorkingWndTitle = "Список заказов";
         }
 
         public WorkingWndViewModel()
         {
+            FrameNavigationService.NavigationService.Navigate(new OrdersListPg());
             OpenMastersListPgCommand = new RelatedCommand(OnOpenMastersListPgCommandExecuted);
             OpenOrdersListPgCommand = new RelatedCommand(OnOpenOrdersListPgCommandExecuted);
         }
