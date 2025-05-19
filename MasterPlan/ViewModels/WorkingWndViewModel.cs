@@ -1,4 +1,5 @@
 ﻿using MasterPlan.Infrastructure.Commands;
+using MasterPlan.Infrastructure.Services;
 using MasterPlan.ViewModels.Base;
 using System;
 using System.Collections.Generic;
@@ -18,18 +19,29 @@ namespace MasterPlan.ViewModels
             get { return _workingWndTitle; }
             set { Set(ref _workingWndTitle, value);}
         }
-
+        private View.Pgs.MastersListPg mastersListPg { get; set; }
+        private View.Pgs.OrdersListPg ordersListPg { get; set; }
+        
         public RelatedCommand OpenMastersListPgCommand { get; }
         public RelatedCommand OpenOrdersListPgCommand { get; }
 
 
         private void OnOpenMastersListPgCommandExecuted(object p)
         {
-            Infrastructure.Services.FrameNavigationService.NavigationService.Navigate(new View.Pgs.MastersListPg());
+            if (mastersListPg == null)
+                mastersListPg = new View.Pgs.MastersListPg();
+            if (FrameNavigationService.NavigationService.Content == mastersListPg)
+                return;
+            FrameNavigationService.NavigationService.Navigate(mastersListPg);
         }
         private void OnOpenOrdersListPgCommandExecuted(object p)
         {
-            Infrastructure.Services.FrameNavigationService.NavigationService.Navigate(new View.Pgs.OrdersListPg());
+            if (ordersListPg == null)
+                ordersListPg = new View.Pgs.OrdersListPg();
+            if (FrameNavigationService.NavigationService.Content == ordersListPg)
+                return;
+
+            FrameNavigationService.NavigationService.Navigate(ordersListPg);
         }
 
         public WorkingWndViewModel()

@@ -10,9 +10,6 @@
         WindowState="Maximized"
         Height="700" 
         Width="1300">
-    <!--<Window.DataContext>
-        <vm:WorkingWndViewModel/>
-    </Window.DataContext>-->
     <DockPanel Margin="10">
         <Grid DockPanel.Dock="Top"
               Height="75"
@@ -88,7 +85,8 @@
 
         </Grid>
         <Grid Margin="5">
-            <Frame x:Name="WorkingSpace"/>
+            <Frame x:Name="WorkingSpace"
+                   />
         </Grid>
     </DockPanel>
 </Window>
