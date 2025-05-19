@@ -71,10 +71,10 @@
                     <RowDefinition Height="auto"/>
                     <RowDefinition Height="auto"/>
                 </Grid.RowDefinitions>
-                <Button Content="Заказы"
+                <Button Content="Изменить"
                         Margin="15 0"
                         Grid.Row="1"/>
-                <Button Content="Мастера"
+                <Button Content="Добавить"
                         Grid.Row="2"/>
 
                 <Rectangle Fill="#BDE0FE"
