@@ -59,6 +59,7 @@
     <Compile Include="Infrastructure\Commands\RelatedCommand.cs" />
     <Compile Include="Infrastructure\Services\FrameNavigationService.cs" />
     <Compile Include="ViewModels\Base\BaseViewModel.cs" />
+    <Compile Include="ViewModels\OrderCardViewModel.cs" />
     <Compile Include="ViewModels\WorkingWndViewModel.cs" />
     <Compile Include="Views\Pgs\MastersListPg.xaml.cs">
       <DependentUpon>MastersListPg.xaml</DependentUpon>
