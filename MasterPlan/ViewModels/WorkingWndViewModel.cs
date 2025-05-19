@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Navigation;
 
 namespace MasterPlan.ViewModels
 {
@@ -20,8 +21,8 @@ namespace MasterPlan.ViewModels
             get { return _workingWndTitle; }
             set { Set(ref _workingWndTitle, value);}
         }
-        private View.Pgs.MastersListPg mastersListPg { get; set; }
-        private View.Pgs.OrdersListPg ordersListPg { get; set; }
+        private MastersListPg MastersListPg { get; set; }
+        private OrdersListPg OrdersListPg { get; set; }
         
         public RelatedCommand OpenMastersListPgCommand { get; }
         public RelatedCommand OpenOrdersListPgCommand { get; }
@@ -29,21 +30,21 @@ namespace MasterPlan.ViewModels
 
         private void OnOpenMastersListPgCommandExecuted(object p)
         {
-            if (mastersListPg == null)
-                mastersListPg = new View.Pgs.MastersListPg();
-            if (FrameNavigationService.NavigationService.Content == mastersListPg)
+            if (MastersListPg == null)
+                MastersListPg = new MastersListPg();
+            if (FrameNavigationService.NavigationService.Content == MastersListPg)
                 return;
-            FrameNavigationService.NavigationService.Navigate(mastersListPg);
+            FrameNavigationService.NavigationService.Navigate(MastersListPg);
             WorkingWndTitle = "Список мастеров";
         }
         private void OnOpenOrdersListPgCommandExecuted(object p)
         {
-            if (ordersListPg == null)
-                ordersListPg = new View.Pgs.OrdersListPg();
-            if (FrameNavigationService.NavigationService.Content == ordersListPg)
+            if (OrdersListPg == null)
+                OrdersListPg = new OrdersListPg();
+            if (FrameNavigationService.NavigationService.Content == OrdersListPg)
                 return;
 
-            FrameNavigationService.NavigationService.Navigate(ordersListPg);
+            FrameNavigationService.NavigationService.Navigate(OrdersListPg);
             WorkingWndTitle = "Список заказов";
         }
 
