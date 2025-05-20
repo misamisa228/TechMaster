@@ -20,10 +20,10 @@ namespace MasterPlan.View.UserControls
     /// </summary>
     public partial class LongOrderCard : UserControl
     {
-        public LongOrderCard()
+        public LongOrderCard(ViewModels.OrderCardViewModel orderCardViewModel)
         {
             InitializeComponent();
-            DataContext = new ViewModels.OrderCardViewModel();
+            DataContext = orderCardViewModel;
         }
 
         private void UserControl_MouseDoubleClick(object sender, MouseButtonEventArgs e)

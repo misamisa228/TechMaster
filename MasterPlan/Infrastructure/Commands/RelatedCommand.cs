@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace MasterPlan.Infrastructure.Commands
 {
-    internal class RelatedCommand : BaseComand
+    public class RelatedCommand : BaseComand
     {
         private readonly Action<object> execute;
         private readonly Func<object, bool> canExecute;

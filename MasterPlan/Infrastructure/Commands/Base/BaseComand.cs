@@ -7,7 +7,7 @@ using System.Windows.Input;
 
 namespace MasterPlan.Infrastructure.Commands.Base
 {
-    internal abstract class BaseComand : ICommand
+    public abstract class BaseComand : ICommand
     {
         public event EventHandler CanExecuteChanged 
         {  

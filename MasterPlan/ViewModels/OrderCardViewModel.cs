@@ -12,16 +12,18 @@ using System.Windows.Navigation;
 
 namespace MasterPlan.ViewModels
 {
-    internal class OrderCardViewModel : BaseViewModel
+    public class OrderCardViewModel : BaseViewModel
     {
+        private FrameNavigationService _frameNavigationService;
         public RelatedCommand OpenOrderInfoPg { get; }
 
         private void OnOpenOrderInfoPgCommandExecuted(object p)
         {
-            FrameNavigationService.NavigationService.Navigate(new OrderInfoPg());
+            _frameNavigationService.NavigateTo(new OrderInfoPg());
         }
-        public OrderCardViewModel()
+        public OrderCardViewModel(FrameNavigationService frameNavigationService)
         {
+            _frameNavigationService = frameNavigationService;
             OpenOrderInfoPg = new RelatedCommand(OnOpenOrderInfoPgCommandExecuted);
         }
     }

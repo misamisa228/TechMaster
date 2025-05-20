@@ -13,9 +13,12 @@ using System.Windows.Navigation;
 
 namespace MasterPlan.ViewModels
 {
-    internal class WorkingWndViewModel : BaseViewModel
+    public class WorkingWndViewModel : BaseViewModel
     {
         private string _workingWndTitle = "Список заказов";
+        private FrameNavigationService _frameNavigationService;
+        private OrdersListPg _ordersListPg;
+        private MastersListPg _mastersListPg;
         public string WorkingWndTitle
         {
             get { return _workingWndTitle; }
@@ -30,27 +33,27 @@ namespace MasterPlan.ViewModels
 
         private void OnOpenMastersListPgCommandExecuted(object p)
         {
-            if (MastersListPg == null)
-                MastersListPg = new MastersListPg();
-            if (FrameNavigationService.NavigationService.Content == MastersListPg)
+            if (_frameNavigationService.GetContent() == _mastersListPg)
                 return;
-            FrameNavigationService.NavigationService.Navigate(MastersListPg);
+
+            _frameNavigationService.NavigateTo(_mastersListPg);
             WorkingWndTitle = "Список мастеров";
         }
         private void OnOpenOrdersListPgCommandExecuted(object p)
         {
-            if (OrdersListPg == null)
-                OrdersListPg = new OrdersListPg();
-            if (FrameNavigationService.NavigationService.Content == OrdersListPg)
+            if (_frameNavigationService.GetContent() == _ordersListPg)
                 return;
 
-            FrameNavigationService.NavigationService.Navigate(OrdersListPg);
+            _frameNavigationService.NavigateTo(_ordersListPg);
             WorkingWndTitle = "Список заказов";
         }
 
-        public WorkingWndViewModel()
+        public WorkingWndViewModel(FrameNavigationService frameNavigationService,OrdersListPg ordersListPg,MastersListPg mastersListPg)
         {
-            FrameNavigationService.NavigationService.Navigate(new OrdersListPg());
+            _frameNavigationService = frameNavigationService;
+            _ordersListPg = ordersListPg;
+            _mastersListPg = mastersListPg;
+
             OpenMastersListPgCommand = new RelatedCommand(OnOpenMastersListPgCommandExecuted);
             OpenOrdersListPgCommand = new RelatedCommand(OnOpenOrdersListPgCommandExecuted);
         }

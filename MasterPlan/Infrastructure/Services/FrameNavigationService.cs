@@ -10,8 +10,25 @@ using System.Windows.Navigation;
 
 namespace MasterPlan.Infrastructure.Services
 {
-    internal class FrameNavigationService
+    public class FrameNavigationService
     {
-        public static Frame NavigationService { get; set; }
+        private Frame frame { get; set; }
+
+        public void Initialize(Frame frame)
+        {
+            this.frame = frame;
+        }
+        public void NavigateTo(Page pg)
+        {
+            frame.Navigate(pg);
+        }
+        public void NavigateGoBack()
+        {
+            frame.GoBack();
+        }
+        public object GetContent()
+        {
+            return frame.Content;
+        }
     }
 }

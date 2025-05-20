@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MasterPlan.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,11 +20,10 @@ namespace MasterPlan.View.Wnds
     /// </summary>
     public partial class WorkingWnd : Window
     {
-        public WorkingWnd()
+        public WorkingWnd(ViewModels.WorkingWndViewModel workingWndViewModel)
         {
             InitializeComponent();
-            Infrastructure.Services.FrameNavigationService.NavigationService = WorkingSpace;
-            DataContext = new ViewModels.WorkingWndViewModel();
+            DataContext = workingWndViewModel;
         }
     }
 }
