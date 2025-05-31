@@ -69,6 +69,7 @@
     </ApplicationDefinition>
     <Compile Include="Infrastructure\Commands\Base\BaseComand.cs" />
     <Compile Include="Infrastructure\Commands\RelatedCommand.cs" />
+    <Compile Include="Infrastructure\Services\EFDataService.cs" />
     <Compile Include="Infrastructure\Services\FrameNavigationService.cs" />
     <Compile Include="Models\ApplianceCategory.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
