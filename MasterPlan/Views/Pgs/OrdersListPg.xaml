@@ -6,6 +6,7 @@
       xmlns:local="clr-namespace:MasterPlan.View.Pgs"
       xmlns:uc="clr-namespace:MasterPlan.View.UserControls"
       xmlns:vm="clr-namespace:MasterPlan.ViewModels"
+      d:DataContext="{d:DesignInstance Type=vm:OrdersListViewModel}"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="1000"
       Title="OrdersListPg">
@@ -13,14 +14,19 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <uc:SearchBox Margin="0 10"/>
-        <uc:LongOrderCard Grid.Row="1" 
-                          Margin="20,20,20,5"              
-                          />
-        <uc:LongOrderCard Grid.Row="2" Margin="20,5,20,20"/>
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl ItemsSource="{Binding Path=OrdersCardList}"
+                          Margin="0 10">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <uc:LongOrderCard DataContext="{Binding}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
         <Rectangle Fill="#FFD6FF"
                    Grid.Row="1"
                    Grid.RowSpan="2"

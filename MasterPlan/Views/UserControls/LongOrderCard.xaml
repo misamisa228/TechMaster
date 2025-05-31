@@ -3,8 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:MasterPlan.View.UserControls"
-             xmlns:vm="clr-namespace:MasterPlan.ViewModels"
+             xmlns:local="clr-namespace:MasterPlan.View.UserControls" 
+             xmlns:viewmodels="clr-namespace:MasterPlan.ViewModels" 
+             d:DataContext="{d:DesignInstance Type=viewmodels:OrderCardViewModel}"
              MouseDoubleClick="UserControl_MouseDoubleClick"
              mc:Ignorable="d" 
              Margin="20 5"
@@ -20,17 +21,24 @@
             <ColumnDefinition/>
             <ColumnDefinition Width="auto"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Text="№ 000000001 13.05.2025"
+        <TextBlock Text="{Binding Path=OrderNumber, StringFormat={}№{0}}"
                    Foreground="#6E558C"
+                   HorizontalAlignment="Left"
                    FontSize="20"/>
-        <TextBlock Text="Абгирян М.Г."
+        <TextBlock Text="{Binding Path=Date}"
+                   Foreground="#6E558C"
+                   HorizontalAlignment="Right"
+                   FontSize="20"/>
+        <TextBlock Text="{Binding Path=ClientFullName}"
                    Grid.Row="1"/>
-        <TextBlock Text="машинка, холодильник, телевизор"
+        <TextBlock Text="{Binding Path=ApplianceCategories}"
                    Grid.Column="1"
                    Grid.RowSpan="2"
                    VerticalAlignment="Center"
+                   HorizontalAlignment="Center"
                    TextTrimming="CharacterEllipsis"/>
-        <local:OrderStatus Grid.Column="2"
+        <local:OrderStatus DataContext="{Binding Path=OrderStatus}" 
+                           Grid.Column="2"
                            Grid.RowSpan="2"/>
         <Rectangle Fill="#E7C6FF"
                    Grid.RowSpan="2"

@@ -23,7 +23,6 @@ namespace MasterPlan.View.UserControls
         public LongOrderCard()
         {
             InitializeComponent();
-            DataContext = new ViewModels.OrderCardViewModel();
         }
 
         private void UserControl_MouseDoubleClick(object sender, MouseButtonEventArgs e)

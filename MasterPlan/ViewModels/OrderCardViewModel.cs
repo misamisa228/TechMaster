@@ -14,14 +14,26 @@ namespace MasterPlan.ViewModels
 {
     internal class OrderCardViewModel : BaseViewModel
     {
+        private Models.Order order { get; set; }
+        public string ClientFullName => order.Client.Person.FullName;
+        public int OrderNumber => order.ID;
+        public DateTime Date => order.Date;
+        public string ApplianceCategories  => order.ApplianceCategory.Name;
+        public Models.OrderStatus OrderStatus => order.OrderFulfillment
+            .Where(of => of.OrderID == OrderNumber)
+            .OrderByDescending(of => of.Time)
+            .Select(of => of.OrderStatus)
+            .First();
+
         public RelatedCommand OpenOrderInfoPg { get; }
 
         private void OnOpenOrderInfoPgCommandExecuted(object p)
         {
             FrameNavigationService.NavigationService.Navigate(new OrderInfoPg());
         }
-        public OrderCardViewModel()
+        public OrderCardViewModel(Models.Order order)
         {
+            this.order = order;
             OpenOrderInfoPg = new RelatedCommand(OnOpenOrderInfoPgCommandExecuted);
         }
     }

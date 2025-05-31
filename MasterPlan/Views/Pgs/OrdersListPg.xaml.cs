@@ -23,6 +23,7 @@ namespace MasterPlan.View.Pgs
         public OrdersListPg()
         {
             InitializeComponent();
+            DataContext = new ViewModels.OrdersListViewModel();
         }
     }
 }
