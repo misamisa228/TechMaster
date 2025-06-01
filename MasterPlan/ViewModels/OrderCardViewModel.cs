@@ -28,8 +28,7 @@ namespace MasterPlan.ViewModels
         public DateTime Date => order.Date;
         public string ApplianceCategories  => order.ApplianceCategory.Name;
         public Models.OrderStatus OrderStatus => order.OrderFulfillment
-            .Where(of => of.OrderID == OrderNumber)
-            .OrderByDescending(of => of.Time)
+            .OrderByDescending(of => of.OrderStatusID)
             .Select(of => of.OrderStatus)
             .First();
 
