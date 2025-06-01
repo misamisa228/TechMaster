@@ -5,10 +5,13 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:MasterPlan.View.Pgs"
       xmlns:uc="clr-namespace:MasterPlan.View.UserControls" xmlns:viewmodels="clr-namespace:MasterPlan.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:OrderInfoPgViewModel}"
+      xmlns:services="clr-namespace:MasterPlan.Infrastructure.Services"
       mc:Ignorable="d" 
       d:DesignHeight="700" d:DesignWidth="1300"
       Title="OrderInfoPg">
-
+    <Page.Resources>
+        <services:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+    </Page.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
@@ -24,24 +27,26 @@
                 <ColumnDefinition Width="auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Text="{Binding Order.ID}"
+            <TextBlock Text="{Binding Order.ID, StringFormat={}№{0:D9}}"
                        VerticalAlignment="Center"
-                       FontSize="30"/>
-            <TextBlock Text="{Binding Order.Date}"
+                       Style="{StaticResource TBSubHeaderFaded}"/>
+            <TextBlock Text="{Binding Order.Date, StringFormat={}{0:dd.MM.yyyy}}"
                        Grid.Column="1"
                        VerticalAlignment="Center"
-                       FontSize="30"/>
+                       Style="{StaticResource TBSubHeaderFaded}"/>
             <uc:OrderStatus Grid.Column="2"
-                            HorizontalAlignment="Right"/>
+                            HorizontalAlignment="Right"
+                            DataContext="{Binding OrderStatus}"
+                            />
         </Grid>
         <StackPanel Grid.Row="1"
                     Margin="10">
             <TextBlock Text="Информация по клиенту"
-                       FontSize="30"/>
+                       Style="{StaticResource TBSubHeader}"/>
             <TextBlock Text="{Binding Client.Person.Surname, StringFormat={}Фамилия: {0}}"/>
             <TextBlock Text="{Binding Client.Person.FirstName, StringFormat={}Имя: {0}}"/>
             <TextBlock Text="{Binding Client.Person.Patronymic, StringFormat={}Отчество: {0}}"/>
-            <TextBlock Text="{Binding Client.Person.Phone, StringFormat={}+7 {0}}"/>
+            <TextBlock Text="{Binding ClientPhone}"/>
             <TextBlock Text="{Binding Client.Person.Locality.Name, StringFormat={}Населенный пункт: {0}}"/>
             <TextBlock Text="{Binding Client.Person.Street.Name, StringFormat={}Улица: {0}}"/>
             <TextBlock Text="{Binding Client.Person.House, StringFormat={}Номер дома: {0}}"/>
@@ -53,26 +58,33 @@
         <Grid Grid.Row="2"
               Grid.Column="1" Margin="0,0,5,0">
             <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
                 <RowDefinition/>
+                <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
             <StackPanel Margin="10">
                 <TextBlock Text="Информация по технике"
-                           FontSize="30"/>
+                           Style="{StaticResource TBSubHeader}"/>
                 <TextBlock Text="{Binding Order.ApplianceCategory.Name, StringFormat={}Тип техники: {0}}"/>
                 <TextBlock Text="{Binding Order.ApplianceModel, StringFormat={}Модель техники: {0}}"/>
-                <TextBlock Text="{Binding Order.Description, StringFormat={} Примечание к заказу: {0}}" 
+                <TextBlock Text="{Binding Order.Description, StringFormat={}Описание неисправности: {0}}" 
                            TextWrapping="Wrap"/>
             </StackPanel>
             <Rectangle Fill="#D0C6FF"
                        Margin="5" Panel.ZIndex="-1"/>
             <StackPanel Margin="10"
-                        Grid.Row="1">
+                        Grid.Row="1"
+                        Visibility="{Binding Master, Converter={StaticResource NullToVisibilityConverter}}"
+                        >
                 <TextBlock Text="Выполнение заказа"
-                           FontSize="30"/>
-                <TextBlock Text="{Binding Master, StringFormat={}Мастер: {0}}"/>
-                <TextBlock Text="Время начала: -"/>
-                <TextBlock Text="Время окончания: -"/>
+                           Style="{StaticResource TBSubHeader}"/>
+                <TextBlock Text="{Binding Master, StringFormat={}Мастер: {0}}"
+                           />
+                <TextBlock Text="{Binding StartTime, StringFormat={}Время начала: {0}}"
+                           Visibility="{Binding StartTime, Converter={StaticResource NullToVisibilityConverter}}"
+                           />
+                <TextBlock Text="{Binding EndTime, StringFormat={}Время окончания: {0}}"
+                           Visibility="{Binding EndTime, Converter={StaticResource NullToVisibilityConverter}}"
+                           />
             </StackPanel>
             <Rectangle Fill="#C6CFFF"
                        Grid.Row="1"
