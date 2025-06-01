@@ -17,16 +17,15 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <uc:SearchBox Margin="0 10"/>
-        <ScrollViewer Grid.Row="1">
-            <ItemsControl ItemsSource="{Binding Path=OrdersCardList}"
-                          Margin="0 10">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <uc:LongOrderCard DataContext="{Binding}"/>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </ScrollViewer>
+        <ListBox ItemsSource="{Binding Path=OrdersCardList}"
+                    Grid.Row="1"
+                    >
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <uc:LongOrderCard DataContext="{Binding}"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
         <Rectangle Fill="#FFD6FF"
                    Grid.Row="1"
                    Grid.RowSpan="2"

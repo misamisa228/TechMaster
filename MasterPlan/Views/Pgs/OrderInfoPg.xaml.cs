@@ -20,9 +20,10 @@ namespace MasterPlan.View.Pgs
     /// </summary>
     public partial class OrderInfoPg : Page
     {
-        public OrderInfoPg()
+        internal OrderInfoPg(ViewModels.OrderInfoPgViewModel orderInfoPgViewModel)
         {
             InitializeComponent();
+            DataContext = orderInfoPgViewModel;
         }
     }
 }

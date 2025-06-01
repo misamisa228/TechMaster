@@ -8,7 +8,6 @@
              d:DataContext="{d:DesignInstance Type=viewmodels:OrderCardViewModel}"
              MouseDoubleClick="UserControl_MouseDoubleClick"
              mc:Ignorable="d" 
-             Margin="20 5"
              d:DesignHeight="110" 
              d:DesignWidth="1300">
     <Grid>
@@ -21,23 +20,26 @@
             <ColumnDefinition/>
             <ColumnDefinition Width="auto"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Text="{Binding Path=OrderNumber, StringFormat={}№{0}}"
-                   Foreground="#6E558C"
-                   HorizontalAlignment="Left"
-                   FontSize="20"/>
-        <TextBlock Text="{Binding Path=Date}"
-                   Foreground="#6E558C"
-                   HorizontalAlignment="Right"
-                   FontSize="20"/>
-        <TextBlock Text="{Binding Path=ClientFullName}"
+        <StackPanel Grid.Column="0"
+                    Grid.Row="0"
+                    Orientation="Horizontal"
+                    >
+            <TextBlock Text="{Binding OrderNumber, StringFormat={}№{0:D9}}"
+                       Foreground="#6E558C"
+                       FontSize="20"/>
+            <TextBlock Text="{Binding Date, StringFormat={}{0:dd.MM.yyyy}}"
+                       Foreground="#6E558C"
+                       FontSize="20"/>
+        </StackPanel>
+        <TextBlock Text="{Binding SurnameNInitials}"
                    Grid.Row="1"/>
-        <TextBlock Text="{Binding Path=ApplianceCategories}"
+        <TextBlock Text="{Binding ApplianceCategories}"
                    Grid.Column="1"
                    Grid.RowSpan="2"
                    VerticalAlignment="Center"
                    HorizontalAlignment="Center"
                    TextTrimming="CharacterEllipsis"/>
-        <local:OrderStatus DataContext="{Binding Path=OrderStatus}" 
+        <local:OrderStatus DataContext="{Binding OrderStatus}" 
                            Grid.Column="2"
                            Grid.RowSpan="2"/>
         <Rectangle Fill="#E7C6FF"
