@@ -16,11 +16,25 @@ namespace MasterPlan.Infrastructure.Services
         }
         public List<Models.Order> GetOrders()
         {
-            return context.Order.ToList();
+            return context.Order
+                .Select(o => new
+                {
+                    Order = o,
+                    LastFulfillment = o.OrderFulfillment
+                                        .OrderByDescending(of => of.OrderStatusID)
+                                        .FirstOrDefault()
+                })
+                .OrderBy(x => x.LastFulfillment.OrderStatusID)
+                .Select(x => x.Order)
+                .ToList();
         }
-        public async Task<List<Models.Employee>> GetMastersAsync()
+        public List<Models.Employee> GetMasters()
         {
-            return await context.Employee.Where(e => e.PositionID == 1).ToListAsync();
+            return context.Employee.Where(e => e.PositionID == 1).ToList();
+        }
+        public List<Models.OrderStatus> GetOrderStatuses()
+        {
+            return context.OrderStatus.ToList();
         }
 
     }
