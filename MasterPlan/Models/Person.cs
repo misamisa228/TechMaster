@@ -22,7 +22,9 @@ namespace MasterPlan.Models
         }
     
         public int ID { get; set; }
-        public string FullName { get; set; }
+        public string Surname { get; set; }
+        public string FirstName { get; set; }
+        public string Patronymic { get; set; }
         public string Phone { get; set; }
         public int LocalityID { get; set; }
         public int StreetID { get; set; }

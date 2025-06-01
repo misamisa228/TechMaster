@@ -4,17 +4,17 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="b5ba89b20a984d0fa560f068c3ed600f" Name="Diagram1" ZoomLevel="64">
-        <EntityTypeShape EntityType="MasterPlanDBModel.ApplianceCategory" Width="1.5" PointX="7.5" PointY="9.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="MasterPlanDBModel.Client" Width="1.5" PointX="7.5" PointY="6.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="MasterPlanDBModel.Employee" Width="1.5" PointX="7.5" PointY="3.25" IsExpanded="true" />
+      <Diagram DiagramId="0242c2ae56324237b708592e0881b7e6" Name="Diagram1" ZoomLevel="52">
+        <EntityTypeShape EntityType="MasterPlanDBModel.ApplianceCategory" Width="1.5" PointX="7.5" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPlanDBModel.Client" Width="1.5" PointX="7.5" PointY="6.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPlanDBModel.Employee" Width="1.5" PointX="7.5" PointY="3.375" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Locality" Width="1.5" PointX="0.75" PointY="4.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="MasterPlanDBModel.Order" Width="1.5" PointX="9.75" PointY="6" IsExpanded="true" />
-        <EntityTypeShape EntityType="MasterPlanDBModel.OrderFulfillment" Width="1.5" PointX="12" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="MasterPlanDBModel.OrderStatus" Width="1.5" PointX="9.75" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPlanDBModel.Order" Width="1.5" PointX="9.75" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPlanDBModel.OrderFulfillment" Width="1.5" PointX="12" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPlanDBModel.OrderStatus" Width="1.5" PointX="9.75" PointY="3.25" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Person" Width="1.5" PointX="5.25" PointY="5.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="MasterPlanDBModel.Position" Width="1.5" PointX="5.25" PointY="2.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="MasterPlanDBModel.Street" Width="1.5" PointX="3" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPlanDBModel.Position" Width="1.5" PointX="5.25" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPlanDBModel.Street" Width="1.5" PointX="3" PointY="8.875" IsExpanded="true" />
         <AssociationConnector Association="MasterPlanDBModel.FK_Order_ApplianceCategory" ManuallyRouted="false" />
         <AssociationConnector Association="MasterPlanDBModel.FK_Client_Person" ManuallyRouted="false" />
         <AssociationConnector Association="MasterPlanDBModel.FK_Order_Client" ManuallyRouted="false" />
