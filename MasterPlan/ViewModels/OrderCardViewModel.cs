@@ -15,7 +15,15 @@ namespace MasterPlan.ViewModels
     internal class OrderCardViewModel : BaseViewModel
     {
         private Models.Order order { get; set; }
-        public string ClientFullName => order.Client.Person.FullName;
+        private Models.Client client { get; set; }
+        public string SurnameNInitials
+        {
+            get
+            {
+                string initials = client.Person.FirstName.First()+"."+ client.Person.Patronymic.First()+".";
+                return client.Person.Surname + " " + initials;
+            }
+        }
         public int OrderNumber => order.ID;
         public DateTime Date => order.Date;
         public string ApplianceCategories  => order.ApplianceCategory.Name;
@@ -29,11 +37,12 @@ namespace MasterPlan.ViewModels
 
         private void OnOpenOrderInfoPgCommandExecuted(object p)
         {
-            FrameNavigationService.NavigationService.Navigate(new OrderInfoPg());
+            FrameNavigationService.NavigationService.Navigate(new OrderInfoPg(new OrderInfoPgViewModel(order)));
         }
         public OrderCardViewModel(Models.Order order)
         {
             this.order = order;
+            this.client = order.Client;
             OpenOrderInfoPg = new RelatedCommand(OnOpenOrderInfoPgCommandExecuted);
         }
     }

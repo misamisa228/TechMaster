@@ -16,9 +16,9 @@ namespace MasterPlan.ViewModels
             Infrastructure.Services.EFDataService eFDataService = new Infrastructure.Services.EFDataService();
             ordersList = eFDataService.GetOrders();
             OrdersCardList = new ObservableCollection<OrderCardViewModel>();
-            LoadTours();
+            LoadOrders();
         }
-        private void LoadTours()
+        private void LoadOrders()
         {
             foreach(Models.Order order in ordersList)
             {
