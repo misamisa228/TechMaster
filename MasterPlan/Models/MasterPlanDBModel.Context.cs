@@ -35,5 +35,6 @@ namespace MasterPlan.Models
         public virtual DbSet<Person> Person { get; set; }
         public virtual DbSet<Position> Position { get; set; }
         public virtual DbSet<Street> Street { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
     }
 }

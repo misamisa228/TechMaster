@@ -16,7 +16,7 @@ namespace MasterPlan.Models
     {
         public int ID { get; set; }
         public int OrderID { get; set; }
-        public int EmployeeID { get; set; }
+        public Nullable<int> EmployeeID { get; set; }
         public int OrderStatusID { get; set; }
         public System.TimeSpan Time { get; set; }
     
