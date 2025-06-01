@@ -71,6 +71,7 @@
     <Compile Include="Infrastructure\Commands\RelatedCommand.cs" />
     <Compile Include="Infrastructure\Services\EFDataService.cs" />
     <Compile Include="Infrastructure\Services\FrameNavigationService.cs" />
+    <Compile Include="Infrastructure\Services\NullToVisibilityConverter.cs" />
     <Compile Include="Models\ApplianceCategory.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
@@ -114,6 +115,9 @@
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Street.cs">
+      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sysdiagrams.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ViewModels\Base\BaseViewModel.cs" />
@@ -252,8 +256,8 @@
   <ItemGroup>
     <Content Include="Models\MasterPlanDBModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>MasterPlanDBModel.Context.cs</LastGenOutput>
       <DependentUpon>MasterPlanDBModel.edmx</DependentUpon>
+      <LastGenOutput>MasterPlanDBModel.Context.cs</LastGenOutput>
     </Content>
     <Content Include="Models\MasterPlanDBModel.tt">
       <Generator>TextTemplatingFileGenerator</Generator>

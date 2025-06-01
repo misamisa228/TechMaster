@@ -25,11 +25,11 @@
                     Orientation="Horizontal"
                     >
             <TextBlock Text="{Binding OrderNumber, StringFormat={}№{0:D9}}"
-                       Foreground="#6E558C"
-                       FontSize="20"/>
+                       Style="{StaticResource TBFaded}"
+                       />
             <TextBlock Text="{Binding Date, StringFormat={}{0:dd.MM.yyyy}}"
-                       Foreground="#6E558C"
-                       FontSize="20"/>
+                       Style="{StaticResource TBFaded}"
+                       />
         </StackPanel>
         <TextBlock Text="{Binding SurnameNInitials}"
                    Grid.Row="1"/>

@@ -10,20 +10,37 @@
     <Style x:Key="TBBase"
            TargetType="TextBlock">
         <Setter Property="FontFamily" Value="Bezier Sans"/>
-        <Setter Property="FontSize" Value="25"/>
+        <Setter Property="FontSize" Value="20"/>
         <Setter Property="Foreground" Value="#1E0839"/>
+        <Setter Property="Margin" Value="20 10"/>
     </Style>
     <Style TargetType="TextBlock" 
            BasedOn="{StaticResource TBBase}">
-        <Setter Property="Margin" Value="20 10"/>
     </Style>
     <Style x:Key="TBHeader" 
            TargetType="TextBlock" 
            BasedOn="{StaticResource TBBase}">
-        <Setter Property="FontSize" Value="40"/>
+        <Setter Property="FontSize" Value="30"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
     </Style>
+    <Style x:Key="TBSubHeader" 
+           TargetType="TextBlock" 
+           BasedOn="{StaticResource TBBase}">
+        <Setter Property="FontSize" Value="25"/>
+    </Style>
+    <Style x:Key="TBFaded" 
+           TargetType="TextBlock" 
+           BasedOn="{StaticResource TBBase}">
+        <Setter Property="Foreground" Value="#6E558C"/>
+    </Style>
+    <Style x:Key="TBSubHeaderFaded" 
+           TargetType="TextBlock" 
+           BasedOn="{StaticResource TBBase}">
+        <Setter Property="FontSize" Value="25"/>
+        <Setter Property="Foreground" Value="#6E558C"/>
+    </Style>
+
     <Style x:Key="TBXBase" TargetType="TextBox">
         <Setter Property="Background" Value="#C8B6FF"/>
         <Setter Property="FontFamily" Value="Bezier Sans"/>
