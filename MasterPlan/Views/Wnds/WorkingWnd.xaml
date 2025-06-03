@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MasterPlan.View.Wnds"
-        xmlns:vm="clr-namespace:MasterPlan.ViewModels"
+        xmlns:vm="clr-namespace:MasterPlan.ViewModels" d:DataContext="{d:DesignInstance Type=vm:WorkingWndViewModel}"
         mc:Ignorable="d"
         Title="МастерПлан" 
         WindowState="Maximized"
@@ -50,13 +50,14 @@
                     <RowDefinition/>
                 </Grid.RowDefinitions>
                 <Button Content="Заказы"
-                        Command="{Binding Path=OpenOrdersListPgCommand}"
+                        Command="{Binding OpenOrdersListPgCommand}"
                         Grid.Row="0"/>
                 <Button Content="Мастера"
-                        Command="{Binding Path=OpenMastersListPgCommand}"
+                        Command="{Binding OpenMastersListPgCommand}"
                         Margin="15 0"
                         Grid.Row="1"/>
                 <Button Content="Расписание"
+                        Command="{Binding OpenTimetablePgCommand}"
                         Grid.Row="2"/>
                 <Rectangle Fill="#BDE0FE"
                            Grid.RowSpan="4"

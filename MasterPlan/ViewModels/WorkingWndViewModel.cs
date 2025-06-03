@@ -2,6 +2,7 @@
 using MasterPlan.Infrastructure.Services;
 using MasterPlan.View.Pgs;
 using MasterPlan.ViewModels.Base;
+using MasterPlan.Views.Pgs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,10 +24,11 @@ namespace MasterPlan.ViewModels
         }
         private MastersListPg MastersListPg { get; set; }
         private OrdersListPg OrdersListPg { get; set; }
-        
+        private TimetablePg TimetablePg { get; set; }
+
         public RelatedCommand OpenMastersListPgCommand { get; }
         public RelatedCommand OpenOrdersListPgCommand { get; }
-
+        public RelatedCommand OpenTimetablePgCommand { get; }
 
         private void OnOpenMastersListPgCommandExecuted(object p)
         {
@@ -47,12 +49,23 @@ namespace MasterPlan.ViewModels
             FrameNavigationService.NavigationService.Navigate(OrdersListPg);
             WorkingWndTitle = "Список заказов";
         }
+        private void OnOpenTimetablePgCommandExecuted(object p)
+        {
+            if (TimetablePg == null)
+                TimetablePg = new TimetablePg();
+            if (FrameNavigationService.NavigationService.Content == TimetablePg)
+                return;
+
+            FrameNavigationService.NavigationService.Navigate(TimetablePg);
+            WorkingWndTitle = "Расписание";
+        }
 
         public WorkingWndViewModel()
         {
             FrameNavigationService.NavigationService.Navigate(new OrdersListPg());
             OpenMastersListPgCommand = new RelatedCommand(OnOpenMastersListPgCommandExecuted);
             OpenOrdersListPgCommand = new RelatedCommand(OnOpenOrdersListPgCommandExecuted);
+            OpenTimetablePgCommand = new RelatedCommand(OnOpenTimetablePgCommandExecuted);
         }
     }
 }

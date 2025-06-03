@@ -84,6 +84,7 @@
     <Compile Include="Models\Locality.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\MasterEmployment.cs" />
     <Compile Include="Models\MasterPlanDBModel.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -121,9 +122,11 @@
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ViewModels\Base\BaseViewModel.cs" />
+    <Compile Include="ViewModels\MasterCardViewModel.cs" />
     <Compile Include="ViewModels\OrderCardViewModel.cs" />
     <Compile Include="ViewModels\OrderInfoPgViewModel.cs" />
     <Compile Include="ViewModels\OrdersListViewModel.cs" />
+    <Compile Include="ViewModels\TimetablePgViewModel.cs" />
     <Compile Include="ViewModels\WorkingWndViewModel.cs" />
     <Compile Include="Views\Pgs\MastersListPg.xaml.cs">
       <DependentUpon>MastersListPg.xaml</DependentUpon>
@@ -133,6 +136,9 @@
     </Compile>
     <Compile Include="Views\Pgs\OrdersListPg.xaml.cs">
       <DependentUpon>OrdersListPg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Pgs\TimetablePg.xaml.cs">
+      <DependentUpon>TimetablePg.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\UserControls\LongMasterCard.xaml.cs">
       <DependentUpon>LongMasterCard.xaml</DependentUpon>
@@ -168,6 +174,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Pgs\OrdersListPg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Pgs\TimetablePg.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
