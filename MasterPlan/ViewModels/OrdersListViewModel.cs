@@ -9,7 +9,7 @@ namespace MasterPlan.ViewModels
 {
     class OrdersListViewModel
     {
-        private List<Models.Order> ordersList;
+        private ObservableCollection<Models.Order> ordersList;
         public ObservableCollection<OrderCardViewModel> OrdersCardList { get; }
         public OrdersListViewModel()
         {
