@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Data.Entity;
 using System.Linq;
 using System.Text;
@@ -14,9 +15,9 @@ namespace MasterPlan.Infrastructure.Services
         {
             context = new Models.MasterPlanDBEntities();
         }
-        public List<Models.Order> GetOrders()
+        public ObservableCollection<Models.Order> GetOrders()
         {
-            return context.Order
+            return new ObservableCollection<Models.Order>(context.Order
                 .Select(o => new
                 {
                     Order = o,
@@ -26,7 +27,7 @@ namespace MasterPlan.Infrastructure.Services
                 })
                 .OrderBy(x => x.LastFulfillment.OrderStatusID)
                 .Select(x => x.Order)
-                .ToList();
+                .ToList());
         }
         public List<Models.Employee> GetMasters()
         {
