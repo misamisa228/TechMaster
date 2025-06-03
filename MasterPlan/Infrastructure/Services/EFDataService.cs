@@ -5,6 +5,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace MasterPlan.Infrastructure.Services
 {
@@ -29,14 +30,19 @@ namespace MasterPlan.Infrastructure.Services
                 .Select(x => x.Order)
                 .ToList());
         }
-        public List<Models.Employee> GetMasters()
+        public ObservableCollection<Models.Employee> GetMasters()
         {
-            return context.Employee.Where(e => e.PositionID == 1).ToList();
+            return new ObservableCollection<Models.Employee>(context.Employee.Where(e => e.PositionID == 1).ToList());
         }
         public List<Models.OrderStatus> GetOrderStatuses()
         {
             return context.OrderStatus.ToList();
         }
-
+        public ObservableCollection<Models.OrderFulfillment> GetOrderFulfillment()
+        {
+            return new ObservableCollection<Models.OrderFulfillment>(
+                context.OrderFulfillment.ToList()
+                );
+        }
     }
 }
