@@ -7,8 +7,8 @@
              mc:Ignorable="d" 
              d:DesignHeight="100" d:DesignWidth="200">
     <Grid Margin="20">
-        <Rectangle Fill="#2CDA26"/>
-        <TextBlock Text="50%"
+        <Rectangle Fill="{Binding Color}"/>
+        <TextBlock Text="{Binding Value, StringFormat={}{0}%}"
                    VerticalAlignment="Center"
                    HorizontalAlignment="Center"/>
     </Grid>

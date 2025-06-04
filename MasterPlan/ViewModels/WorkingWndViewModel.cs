@@ -24,7 +24,7 @@ namespace MasterPlan.ViewModels
         }
         private MastersListPg MastersListPg { get; set; }
         private OrdersListPg OrdersListPg { get; set; }
-        private TimetablePg TimetablePg { get; set; }
+        private ScheludePg TimetablePg { get; set; }
 
         public RelatedCommand OpenMastersListPgCommand { get; }
         public RelatedCommand OpenOrdersListPgCommand { get; }
@@ -52,7 +52,7 @@ namespace MasterPlan.ViewModels
         private void OnOpenTimetablePgCommandExecuted(object p)
         {
             if (TimetablePg == null)
-                TimetablePg = new TimetablePg();
+                TimetablePg = new ScheludePg();
             if (FrameNavigationService.NavigationService.Content == TimetablePg)
                 return;
 

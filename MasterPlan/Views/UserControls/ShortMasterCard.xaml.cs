@@ -13,17 +13,16 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace MasterPlan.Views.Pgs
+namespace MasterPlan.Views.UserControls
 {
     /// <summary>
-    /// Логика взаимодействия для TimetablePg.xaml
+    /// Логика взаимодействия для ShortMasterCard.xaml
     /// </summary>
-    public partial class TimetablePg : Page
+    public partial class ShortMasterCard : UserControl
     {
-        public TimetablePg()
+        public ShortMasterCard()
         {
             InitializeComponent();
-            DataContext = new ViewModels.TimetablePgViewModel();
         }
     }
 }

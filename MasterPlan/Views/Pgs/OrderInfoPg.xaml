@@ -10,7 +10,7 @@
       d:DesignHeight="700" d:DesignWidth="1300"
       Title="OrderInfoPg">
     <Page.Resources>
-        <services:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+        <services:NullToVisibilityConverters x:Key="NullToVisibilityConverter"/>
     </Page.Resources>
     <Grid>
         <Grid.RowDefinitions>

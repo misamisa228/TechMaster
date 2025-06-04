@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:MasterPlan.View.UserControls"
+             xmlns:local="clr-namespace:MasterPlan.View.UserControls" xmlns:viewmodels="clr-namespace:MasterPlan.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:MasterCardViewModel}"
              mc:Ignorable="d" 
              d:DesignHeight="110" d:DesignWidth="1300">
     <Grid>
@@ -12,18 +12,20 @@
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
-            <ColumnDefinition/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="auto"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Text="{Binding Name}"
+        <TextBlock Text="{Binding FullName}"
                    VerticalAlignment="Center"
                    />
-        <TextBlock Text="машинка, холодильник, телевизор"
+        <!--<TextBlock Text="машинка, холодильник, телевизор"
                    Grid.Column="1"
                    VerticalAlignment="Center"
-                   TextTrimming="CharacterEllipsis"/>
+                   TextTrimming="CharacterEllipsis"/>-->
         <local:MasterBuzyStatus Grid.Column="2"
-                           Grid.RowSpan="2"/>
+                                Grid.RowSpan="2"
+                                DataContext="{Binding Employment}"
+                                />
         <Rectangle Fill="#E7C6FF"
                    Grid.ColumnSpan="3"
                    Panel.ZIndex="-1"/>

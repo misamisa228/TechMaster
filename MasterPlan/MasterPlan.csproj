@@ -71,7 +71,7 @@
     <Compile Include="Infrastructure\Commands\RelatedCommand.cs" />
     <Compile Include="Infrastructure\Services\EFDataService.cs" />
     <Compile Include="Infrastructure\Services\FrameNavigationService.cs" />
-    <Compile Include="Infrastructure\Services\NullToVisibilityConverter.cs" />
+    <Compile Include="Infrastructure\Services\NullToVisibilityConverters.cs" />
     <Compile Include="Models\ApplianceCategory.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
@@ -81,6 +81,7 @@
     <Compile Include="Models\Employee.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Employment.cs" />
     <Compile Include="Models\Locality.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
@@ -125,7 +126,9 @@
     <Compile Include="ViewModels\MasterCardViewModel.cs" />
     <Compile Include="ViewModels\OrderCardViewModel.cs" />
     <Compile Include="ViewModels\OrderInfoPgViewModel.cs" />
+    <Compile Include="ViewModels\OrderScheduleCardViewModel.cs" />
     <Compile Include="ViewModels\OrdersListViewModel.cs" />
+    <Compile Include="ViewModels\ScheduleViewModel.cs" />
     <Compile Include="ViewModels\TimetablePgViewModel.cs" />
     <Compile Include="ViewModels\WorkingWndViewModel.cs" />
     <Compile Include="Views\Pgs\MastersListPg.xaml.cs">
@@ -137,8 +140,8 @@
     <Compile Include="Views\Pgs\OrdersListPg.xaml.cs">
       <DependentUpon>OrdersListPg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Pgs\TimetablePg.xaml.cs">
-      <DependentUpon>TimetablePg.xaml</DependentUpon>
+    <Compile Include="Views\Pgs\ScheludePg.xaml.cs">
+      <DependentUpon>ScheludePg.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\UserControls\LongMasterCard.xaml.cs">
       <DependentUpon>LongMasterCard.xaml</DependentUpon>
@@ -154,6 +157,9 @@
     </Compile>
     <Compile Include="Views\UserControls\SearchBox.xaml.cs">
       <DependentUpon>SearchBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\UserControls\ShortMasterCard.xaml.cs">
+      <DependentUpon>ShortMasterCard.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Wnds\LoginWnd.xaml.cs">
       <DependentUpon>LoginWnd.xaml</DependentUpon>
@@ -177,7 +183,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Pgs\TimetablePg.xaml">
+    <Page Include="Views\Pgs\ScheludePg.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -206,6 +212,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\UserControls\SearchBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\UserControls\ShortMasterCard.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

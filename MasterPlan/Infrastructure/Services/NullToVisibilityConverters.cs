@@ -9,7 +9,7 @@ using System.Windows.Data;
 
 namespace MasterPlan.Infrastructure.Services
 {
-    public class NullToVisibilityConverter : IValueConverter
+    public class NullToVisibilityConverters : IValueConverter
     {
         public bool Invert { get; set; } = false;
 

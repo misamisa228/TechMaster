@@ -17,7 +17,7 @@ namespace MasterPlan.Models
         public int EmployentValue { get { return employmentValue; } }
         private Infrastructure.Services.EFDataService efDataService { get; set; }
 
-        MasterEmployment(Employee employee)
+        internal MasterEmployment(Employee employee)
         {
             master = employee;
             efDataService = new Infrastructure.Services.EFDataService();
