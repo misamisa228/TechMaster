@@ -67,6 +67,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Data\OrderStatusList.cs" />
     <Compile Include="Infrastructure\Commands\Base\BaseComand.cs" />
     <Compile Include="Infrastructure\Commands\RelatedCommand.cs" />
     <Compile Include="Infrastructure\Services\EFDataService.cs" />
@@ -75,6 +76,7 @@
     <Compile Include="Models\ApplianceCategory.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\CalculationOrderStatus.cs" />
     <Compile Include="Models\Client.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
@@ -86,6 +88,7 @@
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\MasterEmployment.cs" />
+    <Compile Include="Models\MasterOrdersList.cs" />
     <Compile Include="Models\MasterPlanDBModel.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -107,9 +110,7 @@
     <Compile Include="Models\OrderFulfillment.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\OrderStatus.cs">
-      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
-    </Compile>
+    <Compile Include="Models\OrderStatus.cs" />
     <Compile Include="Models\Person.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
@@ -128,8 +129,7 @@
     <Compile Include="ViewModels\OrderInfoPgViewModel.cs" />
     <Compile Include="ViewModels\OrderScheduleCardViewModel.cs" />
     <Compile Include="ViewModels\OrdersListViewModel.cs" />
-    <Compile Include="ViewModels\ScheduleViewModel.cs" />
-    <Compile Include="ViewModels\TimetablePgViewModel.cs" />
+    <Compile Include="ViewModels\ScheludeViewModel.cs" />
     <Compile Include="ViewModels\WorkingWndViewModel.cs" />
     <Compile Include="Views\Pgs\MastersListPg.xaml.cs">
       <DependentUpon>MastersListPg.xaml</DependentUpon>
@@ -160,6 +160,9 @@
     </Compile>
     <Compile Include="Views\UserControls\ShortMasterCard.xaml.cs">
       <DependentUpon>ShortMasterCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\UserControls\ShortOrderCard.xaml.cs">
+      <DependentUpon>ShortOrderCard.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Wnds\LoginWnd.xaml.cs">
       <DependentUpon>LoginWnd.xaml</DependentUpon>
@@ -216,6 +219,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\UserControls\ShortMasterCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\UserControls\ShortOrderCard.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -16,12 +16,12 @@ namespace MasterPlan.Models
     {
         public int ID { get; set; }
         public int OrderID { get; set; }
-        public Nullable<int> EmployeeID { get; set; }
-        public int OrderStatusID { get; set; }
-        public System.TimeSpan Time { get; set; }
+        public int EmployeeID { get; set; }
+        public System.TimeSpan StartTime { get; set; }
+        public System.TimeSpan EndTime { get; set; }
+        public bool IsCanceled { get; set; }
     
         public virtual Employee Employee { get; set; }
         public virtual Order Order { get; set; }
-        public virtual OrderStatus OrderStatus { get; set; }
     }
 }

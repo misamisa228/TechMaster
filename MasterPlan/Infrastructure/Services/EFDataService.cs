@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MasterPlan.Models;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data.Entity;
@@ -9,40 +10,25 @@ using System.Windows.Input;
 
 namespace MasterPlan.Infrastructure.Services
 {
-    public class EFDataService
+    internal class EFDataService
     {
-        private Models.MasterPlanDBEntities context;
+        private MasterPlanDBEntities context { get; }
         public EFDataService()
         {
-            context = new Models.MasterPlanDBEntities();
+            context = new MasterPlanDBEntities();
         }
-        public ObservableCollection<Models.Order> GetOrders()
+        public ObservableCollection<Order> GetOrders()
         {
-            return new ObservableCollection<Models.Order>(context.Order
-                .Select(o => new
-                {
-                    Order = o,
-                    LastFulfillment = o.OrderFulfillment
-                                        .OrderByDescending(of => of.OrderStatusID)
-                                        .FirstOrDefault()
-                })
-                .OrderBy(x => x.LastFulfillment.OrderStatusID)
-                .Select(x => x.Order)
-                .ToList());
+            return new ObservableCollection<Order>(context.Order.ToList());
         }
-        public ObservableCollection<Models.Employee> GetMasters()
+        public ObservableCollection<Employee> GetMasters()
         {
-            return new ObservableCollection<Models.Employee>(context.Employee.Where(e => e.PositionID == 1).ToList());
+            return new ObservableCollection<Employee>(context.Employee.Where(e => e.PositionID == 1).ToList());
         }
-        public List<Models.OrderStatus> GetOrderStatuses()
+        
+        public ObservableCollection<OrderFulfillment> GetOrderFulfillment()
         {
-            return context.OrderStatus.ToList();
-        }
-        public ObservableCollection<Models.OrderFulfillment> GetOrderFulfillment()
-        {
-            return new ObservableCollection<Models.OrderFulfillment>(
-                context.OrderFulfillment.ToList()
-                );
+            return new ObservableCollection<OrderFulfillment>(context.OrderFulfillment.ToList());
         }
     }
 }

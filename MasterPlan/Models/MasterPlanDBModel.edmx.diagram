@@ -4,14 +4,13 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="7ea6337b5d4544168f79f3ea9c53be75" Name="Diagram1" ZoomLevel="40">
+      <Diagram DiagramId="ac7dd33757004ef19be17d8ec5d69d98" Name="Diagram1">
         <EntityTypeShape EntityType="MasterPlanDBModel.ApplianceCategory" Width="1.5" PointX="7.5" PointY="9.625" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Client" Width="1.5" PointX="7.5" PointY="6.625" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Employee" Width="1.5" PointX="7.5" PointY="3.375" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Locality" Width="1.5" PointX="0.75" PointY="4.5" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Order" Width="1.5" PointX="9.75" PointY="6.25" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.OrderFulfillment" Width="1.5" PointX="12" PointY="4.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="MasterPlanDBModel.OrderStatus" Width="1.5" PointX="9.75" PointY="3.25" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Person" Width="1.5" PointX="5.25" PointY="5.875" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Position" Width="1.5" PointX="5.25" PointY="2.75" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Street" Width="1.5" PointX="3" PointY="8.875" IsExpanded="true" />
@@ -24,7 +23,6 @@
         <AssociationConnector Association="MasterPlanDBModel.FK_OrderFulfillment_Employee" ManuallyRouted="false" />
         <AssociationConnector Association="MasterPlanDBModel.FK_Person_Locality" ManuallyRouted="false" />
         <AssociationConnector Association="MasterPlanDBModel.FK_OrderFulfillment_Order" ManuallyRouted="false" />
-        <AssociationConnector Association="MasterPlanDBModel.FK_OrderFulfillment_OrderStatus" ManuallyRouted="false" />
         <AssociationConnector Association="MasterPlanDBModel.FK_Person_Street" ManuallyRouted="false" />
         <AssociationConnector Association="MasterPlanDBModel.LocalityStreet" ManuallyRouted="false" />
       </Diagram>

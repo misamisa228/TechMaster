@@ -14,7 +14,7 @@ namespace MasterPlan.Models
         private int workingHours = 12; 
         private int employmentValue { get; set; }
 
-        public int EmployentValue { get { return employmentValue; } }
+        public int EmploymentValue { get { return employmentValue; } }
         private Infrastructure.Services.EFDataService efDataService { get; set; }
 
         internal MasterEmployment(Employee employee)
@@ -26,27 +26,23 @@ namespace MasterPlan.Models
 
         private void CalculateEmploymentValue()
         {
-            ObservableCollection<OrderFulfillment> orderFulfillments = efDataService.GetOrderFulfillment();
+            ObservableCollection<OrderFulfillment> orderFulfillments = new ObservableCollection<OrderFulfillment>(efDataService.GetOrderFulfillment().Where(of => of.EmployeeID == master.ID));
             TimeSpan totalDuration = GetTotalWorkDurationForMaster(orderFulfillments);
             employmentValue = (int)Math.Round(totalDuration.TotalHours / workingHours * 100);
         }
 
-        private TimeSpan GetTotalWorkDurationForMaster(ObservableCollection<OrderFulfillment> fulfillments)
+        private TimeSpan GetTotalWorkDurationForMaster(ObservableCollection<OrderFulfillment> orderFulfillments)
         {
-            var groupedByOrder = fulfillments
-                .Where(f => f.EmployeeID == master.ID)
-                .GroupBy(f => f.OrderID);
-
             TimeSpan totalDuration = TimeSpan.Zero;
 
-            foreach (var group in groupedByOrder)
+            foreach (OrderFulfillment orderFulfillment in orderFulfillments)
             {
-                var start = group.FirstOrDefault(f => f.OrderStatusID == 3); // В процессе
-                var end = group.FirstOrDefault(f => f.OrderStatusID == 4);   // Выполнен
+                TimeSpan startTime = orderFulfillment.StartTime;
+                TimeSpan endTime = orderFulfillment.EndTime;
 
-                if (start != null && end != null && end.Time > start.Time)
+                if (startTime != null && endTime != null && endTime > startTime)
                 {
-                    totalDuration += end.Time - start.Time;
+                    totalDuration += endTime - startTime;
                 }
             }
 

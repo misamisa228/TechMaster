@@ -10,19 +10,14 @@ namespace MasterPlan.ViewModels
 {
     internal class OrderInfoPgViewModel : Base.BaseViewModel
     {
-        private readonly Models.Order order;
-        private readonly Models.Employee master;
-        private readonly Models.Client client;
-        public Models.OrderStatus OrderStatus
-        {
-            get
-            {
-                return order.OrderFulfillment
-                .OrderByDescending(of => of.OrderStatusID)
-                .Select(of => of.OrderStatus)
-                .First();
-            }
-        }
+        private Models.Order order {  get; }
+        private Models.Employee master {  get; }
+        private Models.Client client { get; }
+        private Models.OrderStatus orderStatus { get; }
+        private TimeSpan startTime { get; }
+        private TimeSpan endTime { get; }
+
+        public Models.OrderStatus OrderStatus => orderStatus;
 
         public string ClientPhone
         {
@@ -33,54 +28,25 @@ namespace MasterPlan.ViewModels
             }
         }
 
-        public string StartTime
-        {
-            get
-            {
-                TimeSpan startTime = order.OrderFulfillment
-                    .Where(of => of.OrderStatusID == 3)
-                    .Select(of => of.Time)
-                    .FirstOrDefault();
-                if (startTime == TimeSpan.Zero)
-                {
-                    return null;
-                }
-                return startTime.ToString(@"hh\:mm");
-    }
-        }
-        public string EndTime
-        {
-            get
-            {
-                TimeSpan endTime = order.OrderFulfillment
-                    .Where(of => of.OrderStatusID == 4)
-                    .Select(of => of.Time)
-                    .FirstOrDefault();
-                if (endTime == TimeSpan.Zero)
-                {
-                    return null;
-                }
-                return endTime.ToString(@"hh\:mm");
-            }
-        }
-
+        public string StartTime { get { return startTime.ToString(@"hh\:mm"); } }
+        public string EndTime { get { return endTime.ToString(@"hh\:mm"); } }
         public Models.Order Order { get { return order; } }
-        public string Master 
-        { 
-            get 
-            { 
-                if (master == null)
-                    return null;
-                return $"{master.Person.Surname} {master.Person.FirstName} {master.Person.Patronymic}"; 
-            } 
-        }
+        public string Master { get { return $"{master.Person.Surname} {master.Person.FirstName} {master.Person.Patronymic}"; } }
         public Models.Client Client { get { return client; } }
 
         public OrderInfoPgViewModel(Models.Order order) 
         {
             this.order = order;
-            this.master = order.OrderFulfillment.OrderBy(of => of.OrderStatusID).Select(of => of.Employee).LastOrDefault();
-            this.client = order.Client;
+            master = order.OrderFulfillment.Select(of => of.Employee).FirstOrDefault();
+            client = order.Client;
+            Models.CalculationOrderStatus calculationOrderStatus = new Models.CalculationOrderStatus(order.OrderFulfillment.FirstOrDefault());
+            orderStatus = calculationOrderStatus.OrderStatus;
+            startTime = order.OrderFulfillment
+                .Select(of => of.StartTime)
+                .FirstOrDefault();
+            endTime = order.OrderFulfillment
+                .Select(of => of.EndTime)
+                .FirstOrDefault();
         }
     }
 }

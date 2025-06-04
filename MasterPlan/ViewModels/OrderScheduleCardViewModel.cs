@@ -1,6 +1,8 @@
 ﻿using MasterPlan.Models;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.Migrations.Builders;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,26 +11,23 @@ namespace MasterPlan.ViewModels
 {
     internal class OrderScheduleCardViewModel : OrderCardViewModel
     {
-        public TimeSpan OrderStart { get; }
-        public TimeSpan OrderEnd { get; }
-        public int? MasterID { get; }
-
-        public double CanvasLeft { get; set; }
-        public double CanvasTop { get; set; }
-        public double Width { get; set; }
-        public double Height { get; set; }
-        
+        private TimeSpan orderStart { get; }
+        private TimeSpan orderEnd { get; }
+        public string FulfillmentTime
+        {
+            get
+            {
+                return $"{orderStart.ToString(@"hh\:mm")} - {orderEnd.ToString(@"hh\:mm")}";
+            }
+        }
         public OrderScheduleCardViewModel(Order order)
             : base(order)
         {
-            MasterID = order.OrderFulfillment.Select(of => of.EmployeeID).First();
-            OrderStart = order.OrderFulfillment
-                              .Where(s => s.OrderStatusID == 3)
-                              .Select(s => s.Time)
+            orderStart = order.OrderFulfillment
+                              .Select(s => s.StartTime)
                               .FirstOrDefault();
-            OrderEnd = order.OrderFulfillment
-                            .Where(s => s.OrderStatusID == 4)
-                            .Select(s => s.Time)
+            orderEnd = order.OrderFulfillment
+                            .Select(s => s.EndTime)
                             .FirstOrDefault();
         }
     }

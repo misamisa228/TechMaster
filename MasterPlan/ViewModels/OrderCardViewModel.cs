@@ -1,7 +1,7 @@
 ﻿using MasterPlan.Infrastructure.Commands;
 using MasterPlan.Infrastructure.Services;
-using MasterPlan.View.Pgs;
-using MasterPlan.View.Wnds;
+using MasterPlan.Views.Pgs;
+using MasterPlan.Views.Wnds;
 using MasterPlan.ViewModels.Base;
 using System;
 using System.Collections.Generic;
@@ -16,6 +16,7 @@ namespace MasterPlan.ViewModels
     {
         private Models.Order order { get; set; }
         private Models.Client client { get; set; }
+        private Models.OrderStatus orderStatus { get; set; }
         public string SurnameNInitials
         {
             get
@@ -27,10 +28,7 @@ namespace MasterPlan.ViewModels
         public int OrderNumber => order.ID;
         public DateTime Date => order.Date;
         public string ApplianceCategories  => order.ApplianceCategory.Name;
-        public Models.OrderStatus OrderStatus => order.OrderFulfillment
-            .OrderByDescending(of => of.OrderStatusID)
-            .Select(of => of.OrderStatus)
-            .First();
+        public Models.OrderStatus OrderStatus => orderStatus;
 
         public RelatedCommand OpenOrderInfoPg { get; }
 
@@ -41,7 +39,9 @@ namespace MasterPlan.ViewModels
         public OrderCardViewModel(Models.Order order)
         {
             this.order = order;
-            this.client = order.Client;
+            client = order.Client;
+            Models.CalculationOrderStatus calculationOrderStatus = new Models.CalculationOrderStatus(order.OrderFulfillment.FirstOrDefault());
+            orderStatus = calculationOrderStatus.OrderStatus;
             OpenOrderInfoPg = new RelatedCommand(OnOpenOrderInfoPgCommandExecuted);
         }
     }

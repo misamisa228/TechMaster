@@ -31,7 +31,6 @@ namespace MasterPlan.Models
         public virtual DbSet<Locality> Locality { get; set; }
         public virtual DbSet<Order> Order { get; set; }
         public virtual DbSet<OrderFulfillment> OrderFulfillment { get; set; }
-        public virtual DbSet<OrderStatus> OrderStatus { get; set; }
         public virtual DbSet<Person> Person { get; set; }
         public virtual DbSet<Position> Position { get; set; }
         public virtual DbSet<Street> Street { get; set; }

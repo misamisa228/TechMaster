@@ -61,17 +61,10 @@
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="OrderID" Type="int" Nullable="false" />
-          <Property Name="EmployeeID" Type="int" />
-          <Property Name="OrderStatusID" Type="int" Nullable="false" />
-          <Property Name="Time" Type="time" Precision="7" Nullable="false" />
-        </EntityType>
-        <EntityType Name="OrderStatus">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="Color" Type="nchar" MaxLength="7" Nullable="false" />
+          <Property Name="EmployeeID" Type="int" Nullable="false" />
+          <Property Name="StartTime" Type="time" Precision="7" Nullable="false" />
+          <Property Name="EndTime" Type="time" Precision="7" Nullable="false" />
+          <Property Name="IsCanceled" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="Person">
           <Key>
@@ -196,7 +189,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_OrderFulfillment_Employee">
-          <End Role="Employee" Type="Self.Employee" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
           <End Role="OrderFulfillment" Type="Self.OrderFulfillment" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Employee">
@@ -216,18 +209,6 @@
             </Principal>
             <Dependent Role="OrderFulfillment">
               <PropertyRef Name="OrderID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_OrderFulfillment_OrderStatus">
-          <End Role="OrderStatus" Type="Self.OrderStatus" Multiplicity="1" />
-          <End Role="OrderFulfillment" Type="Self.OrderFulfillment" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="OrderStatus">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="OrderFulfillment">
-              <PropertyRef Name="OrderStatusID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -263,7 +244,6 @@
           <EntitySet Name="LocalityStreet" EntityType="Self.LocalityStreet" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Order" EntityType="Self.Order" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderFulfillment" EntityType="Self.OrderFulfillment" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="OrderStatus" EntityType="Self.OrderStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Person" EntityType="Self.Person" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Position" EntityType="Self.Position" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Street" EntityType="Self.Street" Schema="dbo" store:Type="Tables" />
@@ -302,10 +282,6 @@
           </AssociationSet>
           <AssociationSet Name="FK_OrderFulfillment_Order" Association="Self.FK_OrderFulfillment_Order">
             <End Role="Order" EntitySet="Order" />
-            <End Role="OrderFulfillment" EntitySet="OrderFulfillment" />
-          </AssociationSet>
-          <AssociationSet Name="FK_OrderFulfillment_OrderStatus" Association="Self.FK_OrderFulfillment_OrderStatus">
-            <End Role="OrderStatus" EntitySet="OrderStatus" />
             <End Role="OrderFulfillment" EntitySet="OrderFulfillment" />
           </AssociationSet>
           <AssociationSet Name="FK_Person_Locality" Association="Self.FK_Person_Locality">
@@ -381,21 +357,12 @@
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="OrderID" Type="Int32" Nullable="false" />
-          <Property Name="EmployeeID" Type="Int32" />
-          <Property Name="OrderStatusID" Type="Int32" Nullable="false" />
-          <Property Name="Time" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="EmployeeID" Type="Int32" Nullable="false" />
+          <Property Name="StartTime" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="EndTime" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="IsCanceled" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="Employee" Relationship="Self.FK_OrderFulfillment_Employee" FromRole="OrderFulfillment" ToRole="Employee" />
           <NavigationProperty Name="Order" Relationship="Self.FK_OrderFulfillment_Order" FromRole="OrderFulfillment" ToRole="Order" />
-          <NavigationProperty Name="OrderStatus" Relationship="Self.FK_OrderFulfillment_OrderStatus" FromRole="OrderFulfillment" ToRole="OrderStatus" />
-        </EntityType>
-        <EntityType Name="OrderStatus">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Color" Type="String" MaxLength="7" FixedLength="true" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="OrderFulfillment" Relationship="Self.FK_OrderFulfillment_OrderStatus" FromRole="OrderStatus" ToRole="OrderFulfillment" />
         </EntityType>
         <EntityType Name="Person">
           <Key>
@@ -503,7 +470,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_OrderFulfillment_Employee">
-          <End Role="Employee" Type="Self.Employee" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
           <End Role="OrderFulfillment" Type="Self.OrderFulfillment" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Employee">
@@ -538,18 +505,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_OrderFulfillment_OrderStatus">
-          <End Role="OrderStatus" Type="Self.OrderStatus" Multiplicity="1" />
-          <End Role="OrderFulfillment" Type="Self.OrderFulfillment" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="OrderStatus">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="OrderFulfillment">
-              <PropertyRef Name="OrderStatusID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_Person_Street">
           <End Role="Street" Type="Self.Street" Multiplicity="1" />
           <End Role="Person" Type="Self.Person" Multiplicity="*" />
@@ -573,7 +528,6 @@
           <EntitySet Name="Locality" EntityType="Self.Locality" />
           <EntitySet Name="Order" EntityType="Self.Order" />
           <EntitySet Name="OrderFulfillment" EntityType="Self.OrderFulfillment" />
-          <EntitySet Name="OrderStatus" EntityType="Self.OrderStatus" />
           <EntitySet Name="Person" EntityType="Self.Person" />
           <EntitySet Name="Position" EntityType="Self.Position" />
           <EntitySet Name="Street" EntityType="Self.Street" />
@@ -608,10 +562,6 @@
           </AssociationSet>
           <AssociationSet Name="FK_OrderFulfillment_Order" Association="Self.FK_OrderFulfillment_Order">
             <End Role="Order" EntitySet="Order" />
-            <End Role="OrderFulfillment" EntitySet="OrderFulfillment" />
-          </AssociationSet>
-          <AssociationSet Name="FK_OrderFulfillment_OrderStatus" Association="Self.FK_OrderFulfillment_OrderStatus">
-            <End Role="OrderStatus" EntitySet="OrderStatus" />
             <End Role="OrderFulfillment" EntitySet="OrderFulfillment" />
           </AssociationSet>
           <AssociationSet Name="FK_Person_Street" Association="Self.FK_Person_Street">
@@ -682,17 +632,9 @@
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="OrderID" ColumnName="OrderID" />
                 <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
-                <ScalarProperty Name="OrderStatusID" ColumnName="OrderStatusID" />
-                <ScalarProperty Name="Time" ColumnName="Time" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OrderStatus">
-            <EntityTypeMapping TypeName="MasterPlanDBModel.OrderStatus">
-              <MappingFragment StoreEntitySet="OrderStatus">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="Color" ColumnName="Color" />
+                <ScalarProperty Name="StartTime" ColumnName="StartTime" />
+                <ScalarProperty Name="EndTime" ColumnName="EndTime" />
+                <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

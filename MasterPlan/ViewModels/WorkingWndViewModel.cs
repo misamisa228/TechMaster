@@ -1,8 +1,7 @@
 ﻿using MasterPlan.Infrastructure.Commands;
 using MasterPlan.Infrastructure.Services;
-using MasterPlan.View.Pgs;
-using MasterPlan.ViewModels.Base;
 using MasterPlan.Views.Pgs;
+using MasterPlan.ViewModels.Base;
 using System;
 using System.Collections.Generic;
 using System.Linq;
