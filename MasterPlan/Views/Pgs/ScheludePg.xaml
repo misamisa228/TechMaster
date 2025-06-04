@@ -4,85 +4,33 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:MasterPlan.Views.Pgs"
-      xmlns:uc="clr-namespace:MasterPlan.View.UserControls" xmlns:viewmodels="clr-namespace:MasterPlan.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:ScheduleViewModel}"
-      xmlns:services="clr-namespace:MasterPlan.Infrastructure.Services"
+      xmlns:uc="clr-namespace:MasterPlan.Views.UserControls" xmlns:viewmodels="clr-namespace:MasterPlan.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:ScheludeViewModel}"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="ScheludePg">
-    <Page.Resources>
-        <services:MasterMatchMultiConverter x:Key="MasterMatchMultiConverter"/>
-    </Page.Resources>
 
-    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-        <Grid x:Name="ScheduleGrid">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <!-- Заголовки -->
-                <RowDefinition Height="*"/>
-                <!-- Контент -->
-            </Grid.RowDefinitions>
-
-            <!-- Заголовки временных слотов -->
-            <ItemsControl Grid.Row="0" ItemsSource="{Binding TimeSlots}" x:Name="TimeHeader">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal"/>
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border Background="#E7C6FF" Width="100" Height="40" Margin="2">
-                            <TextBlock Text="{Binding}" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-
-            <!-- Сетка расписания -->
-            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <!-- Мастера -->
-                        <ColumnDefinition Width="*"/>
-                        <!-- Расписание -->
-                    </Grid.ColumnDefinitions>
-
-                    <!-- Мастера -->
-                    <ItemsControl Grid.Column="0" ItemsSource="{Binding MasterCards}">
-                        <ItemsControl.ItemTemplate>
+    <ItemsControl ItemsSource="{Binding MastersCardList}">
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <DockPanel>
+                    <uc:ShortMasterCard DataContext="{Binding}"
+                                        DockPanel.Dock="Left"/>
+                    <ListBox ItemsSource="{Binding Path=OrderScheduleCards}"
+                             Style="{StaticResource HorisontalScrollListBox}"
+                             >
+                        <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <uc:LongMasterCard Margin="5"/>
+                                <uc:ShortOrderCard DataContext="{Binding}"/>
                             </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                        <ItemsControl.ItemsPanel>
+                        </ListBox.ItemTemplate>
+                        <ListBox.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <StackPanel Orientation="Vertical"/>
+                                <StackPanel Orientation="Horizontal"/>
                             </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                    </ItemsControl>
-
-                    <!-- Расписание заказов -->
-                    <ItemsControl Grid.Column="1" ItemsSource="{Binding OrderCards}">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <Canvas />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemContainerStyle>
-                            <Style TargetType="ContentPresenter">
-                                <Setter Property="Canvas.Left" Value="{Binding CanvasLeft}"/>
-                                <Setter Property="Canvas.Top" Value="{Binding CanvasTop}"/>
-                            </Style>
-                        </ItemsControl.ItemContainerStyle>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <uc:LongOrderCard Width="{Binding Width}" Height="{Binding Height}" />
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </Grid>
-            </ScrollViewer>
-        </Grid>
-    </ScrollViewer>
+                        </ListBox.ItemsPanel>
+                    </ListBox>
+                </DockPanel>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
 </Page>

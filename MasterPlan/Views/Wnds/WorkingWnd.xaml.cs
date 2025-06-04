@@ -12,7 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace MasterPlan.View.Wnds
+namespace MasterPlan.Views.Wnds
 {
     /// <summary>
     /// Логика взаимодействия для WorkingWnd.xaml

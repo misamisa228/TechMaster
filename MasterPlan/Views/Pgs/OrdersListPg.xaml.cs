@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace MasterPlan.View.Pgs
+namespace MasterPlan.Views.Pgs
 {
     /// <summary>
     /// Логика взаимодействия для OrdersListPg.xaml

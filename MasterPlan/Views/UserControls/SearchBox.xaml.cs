@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace MasterPlan.View.UserControls
+namespace MasterPlan.Views.UserControls
 {
     /// <summary>
     /// Логика взаимодействия для SearchBox.xaml

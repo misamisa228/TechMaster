@@ -9,22 +9,20 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="250"/>
         </Grid.ColumnDefinitions>
         <TextBlock Text="{Binding FullName}"
                    VerticalAlignment="Center"
                    />
-        <local:MasterBuzyStatus Grid.Column="2"
-                                Grid.RowSpan="2"
+        <local:MasterBuzyStatus Grid.Row="1"
                                 DataContext="{Binding Employment}"
                                 />
         <Rectangle Fill="#E7C6FF"
-                   Grid.ColumnSpan="3"
+                   Grid.RowSpan="2"
                    Panel.ZIndex="-1"/>
     </Grid>
 </UserControl>

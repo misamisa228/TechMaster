@@ -23,7 +23,7 @@ namespace MasterPlan.Views.Pgs
         public ScheludePg()
         {
             InitializeComponent();
-            DataContext = new ViewModels.ScheduleViewModel();
+            DataContext = new ViewModels.ScheludeViewModel();
         }
     }
 }
