@@ -123,6 +123,7 @@
     <Compile Include="Models\sysdiagrams.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ViewModels\AddOrderFulfillmentWndViewModel.cs" />
     <Compile Include="ViewModels\Base\BaseViewModel.cs" />
     <Compile Include="ViewModels\MasterCardViewModel.cs" />
     <Compile Include="ViewModels\OrderCardViewModel.cs" />
@@ -163,6 +164,9 @@
     </Compile>
     <Compile Include="Views\UserControls\ShortOrderCard.xaml.cs">
       <DependentUpon>ShortOrderCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Wnds\AddOrderFulfillmentWnd.xaml.cs">
+      <DependentUpon>AddOrderFulfillmentWnd.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Wnds\LoginWnd.xaml.cs">
       <DependentUpon>LoginWnd.xaml</DependentUpon>
@@ -223,6 +227,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\UserControls\ShortOrderCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Wnds\AddOrderFulfillmentWnd.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

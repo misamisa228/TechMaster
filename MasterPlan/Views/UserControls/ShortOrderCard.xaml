@@ -9,12 +9,9 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
+            <RowDefinition/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto"/>
-        </Grid.ColumnDefinitions>
         <StackPanel Grid.Row="0"
                     Orientation="Horizontal"
                     >
@@ -28,10 +25,8 @@
                     >
             <TextBlock Text="{Binding SurnameNInitials}"
                        Grid.Row="1"/>
-            <TextBlock Text="{Binding FulfillmentTime}" />
-
         </StackPanel>
-        <Rectangle Fill="{Binding OrderStatus.Color}"
+        <Rectangle Fill="#E7C6FF"
                    Grid.RowSpan="2"
                    Grid.ColumnSpan="3"
                    Panel.ZIndex="-1"/>

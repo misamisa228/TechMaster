@@ -31,7 +31,15 @@ namespace MasterPlan.ViewModels
         public string StartTime { get { return startTime.ToString(@"hh\:mm"); } }
         public string EndTime { get { return endTime.ToString(@"hh\:mm"); } }
         public Models.Order Order { get { return order; } }
-        public string Master { get { return $"{master.Person.Surname} {master.Person.FirstName} {master.Person.Patronymic}"; } }
+        public string Master 
+        { 
+            get 
+            { 
+                if (master != null)
+                    return $"{master.Person.Surname} {master.Person.FirstName} {master.Person.Patronymic}";
+                return null;
+            } 
+        }
         public Models.Client Client { get { return client; } }
 
         public OrderInfoPgViewModel(Models.Order order) 

@@ -25,6 +25,7 @@ namespace MasterPlan.ViewModels
                 return client.Person.Surname + " " + initials;
             }
         }
+        public Models.Order Order => order;
         public int OrderNumber => order.ID;
         public DateTime Date => order.Date;
         public string ApplianceCategories  => order.ApplianceCategory.Name;

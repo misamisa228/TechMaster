@@ -9,28 +9,70 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="ScheludePg">
 
-    <ItemsControl ItemsSource="{Binding MastersCardList}">
-        <ItemsControl.ItemTemplate>
-            <DataTemplate>
-                <DockPanel>
-                    <uc:ShortMasterCard DataContext="{Binding}"
-                                        DockPanel.Dock="Left"/>
-                    <ListBox ItemsSource="{Binding Path=OrderScheduleCards}"
-                             Style="{StaticResource HorisontalScrollListBox}"
-                             >
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <uc:ShortOrderCard DataContext="{Binding}"/>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                        <ListBox.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <StackPanel Orientation="Horizontal"/>
-                            </ItemsPanelTemplate>
-                        </ListBox.ItemsPanel>
-                    </ListBox>
-                </DockPanel>
-            </DataTemplate>
-        </ItemsControl.ItemTemplate>
-    </ItemsControl>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding MastersCardList}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Width="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ActualWidth}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <uc:LongMasterCard DataContext="{Binding}"
+                                                       Grid.Column="0"
+                                                       Margin="0 10"
+                                                       />
+                                    <Button Content="Добавить"
+                                            Command="{Binding DataContext.AddOrderToMasterCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                            CommandParameter="{Binding}"
+                                            Grid.Column="1"/>
+                                </Grid>
+                            </Expander.Header>
+                            <ListBox ItemsSource="{Binding Path=OrderScheduleCards}"
+                                     >
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <uc:LongOrderCard DataContext="{Binding}"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Expander>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </ScrollViewer>
+        <Rectangle Fill="#FFD6FF"
+                   Grid.Row="0"
+                   Panel.ZIndex="-1"/>
+        <GridSplitter Grid.Row="1"
+                      ShowsPreview="False"
+                      Height="10"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Center"/>
+        <ListBox ItemsSource="{Binding Path=OrdersCardList}"
+                 SelectedItem="{Binding SelectedItem}"
+                 Grid.Row="2">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <uc:LongOrderCard DataContext="{Binding}"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <Rectangle Fill="#FFD6FF"
+                   Grid.Row="2"
+                   Panel.ZIndex="-1"/>
+    </Grid>
 </Page>

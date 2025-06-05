@@ -5,29 +5,27 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MasterPlan.Views.UserControls" xmlns:viewmodels="clr-namespace:MasterPlan.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:MasterCardViewModel}"
              mc:Ignorable="d" 
+             HorizontalAlignment="Stretch"
+             MinWidth="0"
              d:DesignHeight="110" d:DesignWidth="1300">
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition/>
-        </Grid.RowDefinitions>
+    <Grid HorizontalAlignment="Stretch">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition/>
             <ColumnDefinition Width="auto"/>
         </Grid.ColumnDefinitions>
         <TextBlock Text="{Binding FullName}"
+                   Grid.Column="0"
                    VerticalAlignment="Center"
                    />
         <!--<TextBlock Text="машинка, холодильник, телевизор"
                    Grid.Column="1"
                    VerticalAlignment="Center"
                    TextTrimming="CharacterEllipsis"/>-->
-        <local:MasterBuzyStatus Grid.Column="2"
-                                Grid.RowSpan="2"
+        <local:MasterBuzyStatus Grid.Column="1"
                                 DataContext="{Binding Employment}"
                                 />
         <Rectangle Fill="#E7C6FF"
-                   Grid.ColumnSpan="3"
+                   Grid.ColumnSpan="2"
                    Panel.ZIndex="-1"/>
     </Grid>
 </UserControl>

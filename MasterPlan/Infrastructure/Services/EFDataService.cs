@@ -6,6 +6,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 
 namespace MasterPlan.Infrastructure.Services
@@ -29,6 +30,26 @@ namespace MasterPlan.Infrastructure.Services
         public ObservableCollection<OrderFulfillment> GetOrderFulfillment()
         {
             return new ObservableCollection<OrderFulfillment>(context.OrderFulfillment.ToList());
+        }
+
+        public void AddOrderFulfillment(int orderID, int masterID, TimeSpan startTime, TimeSpan endTime)
+        {
+            OrderFulfillment orderFulfillment = new OrderFulfillment();
+            orderFulfillment.OrderID = orderID;
+            orderFulfillment.EmployeeID = masterID;
+            orderFulfillment.StartTime = startTime;
+            orderFulfillment.EndTime = endTime;
+            orderFulfillment.IsCanceled = false;
+            context.OrderFulfillment.Add(orderFulfillment);
+            try
+            {
+                context.SaveChanges();
+                MessageBox.Show("Успешно добавлено!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }
