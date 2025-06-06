@@ -36,26 +36,30 @@ namespace MasterPlan.ViewModels
             MastersCardList = new ObservableCollection<MasterCardViewModel>();
             ordersList = EFDataService.GetOrders();
             OrdersCardList = new ObservableCollection<OrderCardViewModel>();
-            LoadOrders();
-            LoadMasters();
+            OrdersCardList = LoadOrders();
+            MastersCardList = LoadMasters();
             AddOrderToMasterCommand = new RelatedCommand(OnAddOrderToMasterCommandExecuted);
         }
-        private void LoadMasters()
+        private ObservableCollection<MasterCardViewModel> LoadMasters()
         {
+            ObservableCollection<MasterCardViewModel> masters = new ObservableCollection<MasterCardViewModel>();
             foreach (Models.Employee master in mastersList)
             {
                 MasterCardViewModel masterCardViewModel = new MasterCardViewModel(master);
-                MastersCardList.Add(masterCardViewModel);
+                masters.Add(masterCardViewModel);
             }
+            return new ObservableCollection<MasterCardViewModel>(masters.OrderBy(m => m.EmploymentValue));
         }
-        private void LoadOrders()
+        private ObservableCollection<OrderCardViewModel> LoadOrders()
         {
+            ObservableCollection<OrderCardViewModel> orders = new ObservableCollection<OrderCardViewModel>();
             foreach (Models.Order order in ordersList)
             {
                 OrderCardViewModel orderCardViewModel = new OrderCardViewModel(order);
                 if(orderCardViewModel.OrderStatus == Data.OrderStatusList.GetOrderStatuses.Where(os => os.ID == 1).First())
-                    OrdersCardList.Add(orderCardViewModel);
+                    orders.Add(orderCardViewModel);
             }
+            return new ObservableCollection<OrderCardViewModel>(orders.OrderBy(o => o.Date));
         }
 
         private void OnAddOrderToMasterCommandExecuted(object p)

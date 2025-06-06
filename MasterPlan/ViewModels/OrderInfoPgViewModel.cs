@@ -14,6 +14,7 @@ namespace MasterPlan.ViewModels
         private Models.Employee master {  get; }
         private Models.Client client { get; }
         private Models.OrderStatus orderStatus { get; }
+        private DateTime dateFulfillment { get; }
         private TimeSpan startTime { get; }
         private TimeSpan endTime { get; }
 
@@ -28,6 +29,7 @@ namespace MasterPlan.ViewModels
             }
         }
 
+        public string DateFulfillment { get { return dateFulfillment.ToString(@"dd.MM.yyyy"); } }
         public string StartTime { get { return startTime.ToString(@"hh\:mm"); } }
         public string EndTime { get { return endTime.ToString(@"hh\:mm"); } }
         public Models.Order Order { get { return order; } }
@@ -49,6 +51,9 @@ namespace MasterPlan.ViewModels
             client = order.Client;
             Models.CalculationOrderStatus calculationOrderStatus = new Models.CalculationOrderStatus(order.OrderFulfillment.FirstOrDefault());
             orderStatus = calculationOrderStatus.OrderStatus;
+            dateFulfillment = order.OrderFulfillment
+                .Select(of => of.Date)
+                .FirstOrDefault();
             startTime = order.OrderFulfillment
                 .Select(of => of.StartTime)
                 .FirstOrDefault();

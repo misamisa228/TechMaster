@@ -79,11 +79,10 @@
                            Style="{StaticResource TBSubHeader}"/>
                 <TextBlock Text="{Binding Master, StringFormat={}Мастер: {0}}"
                            />
+                <TextBlock Text="{Binding DateFulfillment, StringFormat={}Дата выполнения: {0}}"/>
                 <TextBlock Text="{Binding StartTime, StringFormat={}Время начала: {0}}"
-                           Visibility="{Binding StartTime, Converter={StaticResource NullToVisibilityConverter}}"
                            />
                 <TextBlock Text="{Binding EndTime, StringFormat={}Время окончания: {0}}"
-                           Visibility="{Binding EndTime, Converter={StaticResource NullToVisibilityConverter}}"
                            />
             </StackPanel>
             <Rectangle Fill="#C6CFFF"

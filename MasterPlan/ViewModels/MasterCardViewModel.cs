@@ -49,16 +49,18 @@ namespace MasterPlan.ViewModels
                 .Select(of => of.Order)
                 );
             OrderScheduleCards = new ObservableCollection<OrderScheduleCardViewModel>();
-            LoadOrders();
+            OrderScheduleCards = LoadOrders();
             AddOrderToMasterCommand = new RelatedCommand(OnAddOrderToMasterCommandExecuted);
         }
-        private void LoadOrders()
+        private ObservableCollection<OrderScheduleCardViewModel> LoadOrders()
         {
+            ObservableCollection<OrderScheduleCardViewModel> orders = new ObservableCollection<OrderScheduleCardViewModel>();
             foreach (Order order in ordersList)
             {
                 OrderScheduleCardViewModel orderCardViewModel = new OrderScheduleCardViewModel(order);
-                OrderScheduleCards.Add(orderCardViewModel);
+                orders.Add(orderCardViewModel);
             }
+            return new ObservableCollection<OrderScheduleCardViewModel>(orders.OrderBy(o => o.Date).OrderBy(o => o.OrderStatus.ID));
         }
         private void OnAddOrderToMasterCommandExecuted(object p)
         {

@@ -15,6 +15,7 @@ namespace MasterPlan.ViewModels
         private Models.Order order { get; set; }
         private MasterCardViewModel masterCardViewModel { get; set; }
         private OrderScheduleCardViewModel orderScheduleCardViewModel { get; set; }
+        private DateTime dateFulfillmment { get; set; }
         private TimeSpan startTime { get; set; }
         private TimeSpan endTime { get; set; }
 
@@ -25,6 +26,11 @@ namespace MasterPlan.ViewModels
         public OrderScheduleCardViewModel Order
         {
             get { return orderScheduleCardViewModel; }
+        }
+        public DateTime DateFulfillment
+        {
+            get { return dateFulfillmment; }
+            set { dateFulfillmment = value; }
         }
         public TimeSpan StartTime
         {
@@ -52,11 +58,11 @@ namespace MasterPlan.ViewModels
         private void OnAddOrderFulfillmentCommandExecuted(object p)
         {
             Infrastructure.Services.EFDataService eFDataService = new Infrastructure.Services.EFDataService();
-            if (master != null && order != null && startTime != null && endTime != null && endTime > startTime)
-                eFDataService.AddOrderFulfillment(order.ID, master.ID, startTime, endTime);
+            if (master != null && order != null && dateFulfillmment != null && startTime != null && endTime != null && endTime > startTime && (dateFulfillmment + startTime) > DateTime.Now)
+                eFDataService.AddOrderFulfillment(order.ID, master.ID, dateFulfillmment, startTime, endTime);
             else
             {
-                MessageBox.Show("Введите все данные!");
+                MessageBox.Show("Введите все данные правильно!");
                 return;
             }
             AddOrderFulfillmentWnd.Close();

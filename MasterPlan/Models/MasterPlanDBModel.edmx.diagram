@@ -4,13 +4,13 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="ac7dd33757004ef19be17d8ec5d69d98" Name="Diagram1">
+      <Diagram DiagramId="43c3a89728cb4942a23c9ab3cdf6000a" Name="Diagram1">
         <EntityTypeShape EntityType="MasterPlanDBModel.ApplianceCategory" Width="1.5" PointX="7.5" PointY="9.625" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Client" Width="1.5" PointX="7.5" PointY="6.625" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Employee" Width="1.5" PointX="7.5" PointY="3.375" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Locality" Width="1.5" PointX="0.75" PointY="4.5" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Order" Width="1.5" PointX="9.75" PointY="6.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="MasterPlanDBModel.OrderFulfillment" Width="1.5" PointX="12" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPlanDBModel.OrderFulfillment" Width="1.5" PointX="12" PointY="4.75" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Person" Width="1.5" PointX="5.25" PointY="5.875" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Position" Width="1.5" PointX="5.25" PointY="2.75" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Street" Width="1.5" PointX="3" PointY="8.875" IsExpanded="true" />

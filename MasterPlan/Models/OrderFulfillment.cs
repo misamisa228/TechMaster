@@ -17,6 +17,7 @@ namespace MasterPlan.Models
         public int ID { get; set; }
         public int OrderID { get; set; }
         public int EmployeeID { get; set; }
+        public System.DateTime Date { get; set; }
         public System.TimeSpan StartTime { get; set; }
         public System.TimeSpan EndTime { get; set; }
         public bool IsCanceled { get; set; }

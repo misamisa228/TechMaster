@@ -32,11 +32,12 @@ namespace MasterPlan.Infrastructure.Services
             return new ObservableCollection<OrderFulfillment>(context.OrderFulfillment.ToList());
         }
 
-        public void AddOrderFulfillment(int orderID, int masterID, TimeSpan startTime, TimeSpan endTime)
+        public void AddOrderFulfillment(int orderID, int masterID, DateTime date, TimeSpan startTime, TimeSpan endTime)
         {
             OrderFulfillment orderFulfillment = new OrderFulfillment();
             orderFulfillment.OrderID = orderID;
             orderFulfillment.EmployeeID = masterID;
+            orderFulfillment.Date = date;
             orderFulfillment.StartTime = startTime;
             orderFulfillment.EndTime = endTime;
             orderFulfillment.IsCanceled = false;

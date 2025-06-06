@@ -27,7 +27,7 @@
     <Style x:Key="TBSubHeader" 
            TargetType="TextBlock" 
            BasedOn="{StaticResource TBBase}">
-        <Setter Property="FontSize" Value="25"/>
+        <Setter Property="FontSize" Value="20"/>
     </Style>
     <Style x:Key="TBFaded" 
            TargetType="TextBlock" 

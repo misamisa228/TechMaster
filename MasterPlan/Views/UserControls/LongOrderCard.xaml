@@ -31,9 +31,9 @@
                        Style="{StaticResource TBFaded}"
                        />
         </StackPanel>
-        <TextBlock Text="{Binding SurnameNInitials}"
+        <TextBlock Text="{Binding SurnameNInitials, StringFormat={}Клиент: {0}}"
                    Grid.Row="1"/>
-        <TextBlock Text="{Binding ApplianceCategories}"
+        <TextBlock Text="{Binding ApplianceCategories, StringFormat={}Категория: {0}}"
                    Grid.Column="1"
                    Grid.RowSpan="2"
                    VerticalAlignment="Center"
