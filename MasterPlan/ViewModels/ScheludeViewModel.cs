@@ -15,43 +15,52 @@ namespace MasterPlan.ViewModels
     internal class ScheludeViewModel : Base.BaseViewModel
     {
         private  ObservableCollection<Models.Employee> mastersList { get; set; }
-        public ObservableCollection<MasterCardViewModel> MastersCardList { get; }
-        private ObservableCollection<Models.Order> ordersList { get; set; }
-        public ObservableCollection<OrderCardViewModel> OrdersCardList { get; }
-        private EFDataService EFDataService { get; }
+        private ObservableCollection<MasterCardViewModel> mastersCardList;
+        public ObservableCollection<MasterCardViewModel> MastersCardList
+        {
+            get => mastersCardList; 
+            private set => Set(ref mastersCardList, value);
+        }
 
-        private OrderCardViewModel selectedItem { get; set; }
+        private ObservableCollection<Models.Order> ordersList { get; set; }
+        private ObservableCollection<OrderCardViewModel> ordersCardList;
+        public ObservableCollection<OrderCardViewModel > OrdersCardList
+        {
+            get => ordersCardList;
+            private set => Set(ref ordersCardList, value);
+        }
+        private EFDataService efDataService { get; }
+
+        private OrderCardViewModel selectedItem;
         public OrderCardViewModel SelectedItem 
         {
-            get { return selectedItem; }
-            set { selectedItem = value; }
+            get => selectedItem;
+            set => Set(ref selectedItem, value);
         }
 
         public RelatedCommand AddOrderToMasterCommand { get; }
 
         public ScheludeViewModel()
         {
-            EFDataService = new EFDataService();
-            mastersList = EFDataService.GetMasters();
-            MastersCardList = new ObservableCollection<MasterCardViewModel>();
-            ordersList = EFDataService.GetOrders();
-            OrdersCardList = new ObservableCollection<OrderCardViewModel>();
-            OrdersCardList = LoadOrders();
-            MastersCardList = LoadMasters();
+            efDataService = new EFDataService();
+            LoadMasters();
+            LoadOrders();
             AddOrderToMasterCommand = new RelatedCommand(OnAddOrderToMasterCommandExecuted);
         }
-        private ObservableCollection<MasterCardViewModel> LoadMasters()
+        public void LoadMasters()
         {
+            mastersList = efDataService.GetMasters();
             ObservableCollection<MasterCardViewModel> masters = new ObservableCollection<MasterCardViewModel>();
             foreach (Models.Employee master in mastersList)
             {
                 MasterCardViewModel masterCardViewModel = new MasterCardViewModel(master);
                 masters.Add(masterCardViewModel);
             }
-            return new ObservableCollection<MasterCardViewModel>(masters.OrderBy(m => m.EmploymentValue));
+            MastersCardList = new ObservableCollection<MasterCardViewModel>(masters.OrderBy(m => m.EmploymentValue));
         }
-        private ObservableCollection<OrderCardViewModel> LoadOrders()
+        public void LoadOrders()
         {
+            ordersList = efDataService.GetOrders();
             ObservableCollection<OrderCardViewModel> orders = new ObservableCollection<OrderCardViewModel>();
             foreach (Models.Order order in ordersList)
             {
@@ -59,17 +68,18 @@ namespace MasterPlan.ViewModels
                 if(orderCardViewModel.OrderStatus == Data.OrderStatusList.GetOrderStatuses.Where(os => os.ID == 1).First())
                     orders.Add(orderCardViewModel);
             }
-            return new ObservableCollection<OrderCardViewModel>(orders.OrderBy(o => o.Date));
+            OrdersCardList = new ObservableCollection<OrderCardViewModel>(orders.OrderBy(o => o.Order.Date));
         }
 
         private void OnAddOrderToMasterCommandExecuted(object p)
         {
+            MasterCardViewModel masterCardViewModel = (MasterCardViewModel)p;
             if (selectedItem == null)
             {
                 MessageBox.Show("Выберите заказ!");
                 return;
             }
-            Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd = new Views.Wnds.AddOrderFulfillmentWnd(selectedItem.Order, (p as MasterCardViewModel).Master);
+            Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd = new Views.Wnds.AddOrderFulfillmentWnd(selectedItem.Order, masterCardViewModel.Master);
             addOrderFulfillmentWnd.Show();
         }
     }

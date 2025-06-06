@@ -52,5 +52,9 @@ namespace MasterPlan.Infrastructure.Services
                 MessageBox.Show(ex.Message);
             }
         }
+        public void ReloadData()
+        {
+            context.ChangeTracker.Entries().ToList().ForEach(e => e.Reload());
+        }
     }
 }

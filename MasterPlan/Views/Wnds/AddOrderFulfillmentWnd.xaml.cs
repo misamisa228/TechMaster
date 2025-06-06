@@ -20,7 +20,7 @@ namespace MasterPlan.Views.Wnds
     /// </summary>
     public partial class AddOrderFulfillmentWnd : Window
     {
-        public AddOrderFulfillmentWnd(Models.Order order, Models.Employee master)
+        internal AddOrderFulfillmentWnd(Models.Order order, Models.Employee master)
         {
             InitializeComponent();
             DataContext = new ViewModels.AddOrderFulfillmentWndViewModel(this, order, master);

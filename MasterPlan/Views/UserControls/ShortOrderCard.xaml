@@ -15,9 +15,9 @@
         <StackPanel Grid.Row="0"
                     Orientation="Horizontal"
                     >
-            <TextBlock Text="{Binding OrderNumber, StringFormat={}№{0:D9}}"
+            <TextBlock Text="{Binding Order.ID, StringFormat={}№{0:D9}}"
                        />
-            <TextBlock Text="{Binding Date, StringFormat={}{0:dd.MM.yyyy}}"
+            <TextBlock Text="{Binding Order.Date, StringFormat={}{0:dd.MM.yyyy}}"
                        />
         </StackPanel>
         <StackPanel Grid.Row="1"

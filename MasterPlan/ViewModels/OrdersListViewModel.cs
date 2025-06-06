@@ -7,18 +7,24 @@ using System.Threading.Tasks;
 
 namespace MasterPlan.ViewModels
 {
-    class OrdersListViewModel
+    class OrdersListViewModel : Base.BaseViewModel
     {
         private ObservableCollection<Models.Order> ordersList;
-        public ObservableCollection<OrderCardViewModel> OrdersCardList { get; }
+        private ObservableCollection<OrderCardViewModel> ordersCardList;
+        public ObservableCollection<OrderCardViewModel> OrdersCardList 
+        { 
+            get => ordersCardList;
+            set => Set(ref ordersCardList, value);
+        }
+
         public OrdersListViewModel()
         {
             Infrastructure.Services.EFDataService eFDataService = new Infrastructure.Services.EFDataService();
             ordersList = eFDataService.GetOrders();
             OrdersCardList = new ObservableCollection<OrderCardViewModel>();
-            OrdersCardList = LoadOrders();
+            LoadOrders();
         }
-        private ObservableCollection<OrderCardViewModel> LoadOrders()
+        private void LoadOrders()
         {
             ObservableCollection<OrderCardViewModel> orders = new ObservableCollection<OrderCardViewModel>();
             foreach(Models.Order order in ordersList)
@@ -26,7 +32,7 @@ namespace MasterPlan.ViewModels
                 OrderCardViewModel orderCardViewModel = new OrderCardViewModel(order);
                 orders.Add(orderCardViewModel);
             }
-            return new ObservableCollection<OrderCardViewModel>(orders.OrderBy(o => o.Date).OrderBy(o => o.OrderStatus.ID));
+            OrdersCardList = new ObservableCollection<OrderCardViewModel>(orders.OrderBy(o => o.Order.Date).OrderBy(o => o.OrderStatus.ID));
         }
     }
 }

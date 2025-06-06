@@ -9,14 +9,38 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Navigation;
+using System.Diagnostics;
 
 namespace MasterPlan.ViewModels
 {
     internal class OrderCardViewModel : BaseViewModel
     {
-        private Models.Order order { get; set; }
-        private Models.Client client { get; set; }
-        private Models.OrderStatus orderStatus { get; set; }
+        private Models.Order order;
+        public Models.Order Order => order;
+
+        private Models.Client client;
+        public Models.Client Client => client;
+        
+        private Models.OrderStatus orderStatus;
+        public Models.OrderStatus OrderStatus => orderStatus;
+
+        private DateTime dateFulfillment;
+        public DateTime DateFulfillment => dateFulfillment;
+
+        private TimeSpan startTime;
+        public TimeSpan StartTime => startTime;
+
+        private TimeSpan endTime;
+        public TimeSpan EndTime => endTime;
+
+        public string DateTimeFulfillment
+        {
+            get
+            {
+                return $"{DateFulfillment.ToString(@"dd.MM.yyyy")} {StartTime.ToString(@"hh\:mm")} - {EndTime.ToString(@"hh\:mm")}";
+            }
+        }
+
         public string SurnameNInitials
         {
             get
@@ -25,11 +49,6 @@ namespace MasterPlan.ViewModels
                 return client.Person.Surname + " " + initials;
             }
         }
-        public Models.Order Order => order;
-        public int OrderNumber => order.ID;
-        public DateTime Date => order.Date;
-        public string ApplianceCategories  => order.ApplianceCategory.Name;
-        public Models.OrderStatus OrderStatus => orderStatus;
 
         public RelatedCommand OpenOrderInfoPg { get; }
 
@@ -40,6 +59,15 @@ namespace MasterPlan.ViewModels
         public OrderCardViewModel(Models.Order order)
         {
             this.order = order;
+            dateFulfillment = order.OrderFulfillment
+                  .Select(s => s.Date)
+                  .FirstOrDefault();
+            startTime = order.OrderFulfillment
+                  .Select(s => s.StartTime)
+                  .FirstOrDefault();
+            endTime = order.OrderFulfillment
+                            .Select(s => s.EndTime)
+                            .FirstOrDefault();
             client = order.Client;
             Models.CalculationOrderStatus calculationOrderStatus = new Models.CalculationOrderStatus(order.OrderFulfillment.FirstOrDefault());
             orderStatus = calculationOrderStatus.OrderStatus;

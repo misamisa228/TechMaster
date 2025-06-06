@@ -18,10 +18,10 @@
             <ColumnDefinition/>
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
-        <uc:ShortMasterCard DataContext="{Binding Master}"
+        <uc:ShortMasterCard DataContext="{Binding MasterCardViewModel}"
                             Grid.Column="0"
                             Grid.Row="0"/>
-        <uc:ShortOrderCard DataContext="{Binding Order}"
+        <uc:ShortOrderCard DataContext="{Binding OrderCardViewModel}"
                            Grid.Column="1"
                            Grid.Row="0"/>
         <TextBox Grid.Column="0" 

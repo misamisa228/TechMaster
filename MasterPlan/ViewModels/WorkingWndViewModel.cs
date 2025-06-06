@@ -31,7 +31,6 @@ namespace MasterPlan.ViewModels
 
         private void OnOpenMastersListPgCommandExecuted(object p)
         {
-            if (MastersListPg == null)
                 MastersListPg = new MastersListPg();
             if (FrameNavigationService.NavigationService.Content == MastersListPg)
                 return;
@@ -40,7 +39,6 @@ namespace MasterPlan.ViewModels
         }
         private void OnOpenOrdersListPgCommandExecuted(object p)
         {
-            if (OrdersListPg == null)
                 OrdersListPg = new OrdersListPg();
             if (FrameNavigationService.NavigationService.Content == OrdersListPg)
                 return;
@@ -50,7 +48,6 @@ namespace MasterPlan.ViewModels
         }
         private void OnOpenTimetablePgCommandExecuted(object p)
         {
-            if (TimetablePg == null)
                 TimetablePg = new ScheludePg();
             if (FrameNavigationService.NavigationService.Content == TimetablePg)
                 return;

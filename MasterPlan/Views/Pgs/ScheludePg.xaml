@@ -16,8 +16,6 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <DatePicker Grid.Row="0"
-                           />
         <ScrollViewer Grid.Row="1">
             <ItemsControl ItemsSource="{Binding MastersCardList}">
                 <ItemsControl.ItemTemplate>
@@ -39,14 +37,14 @@
                                             Grid.Column="1"/>
                                 </Grid>
                             </Expander.Header>
-                            <ListBox ItemsSource="{Binding Path=OrderScheduleCards}"
+                            <ItemsControl ItemsSource="{Binding OrderCards}"
                                      >
-                                <ListBox.ItemTemplate>
+                                <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <uc:LongOrderCard DataContext="{Binding}"/>
                                     </DataTemplate>
-                                </ListBox.ItemTemplate>
-                            </ListBox>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
                         </Expander>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

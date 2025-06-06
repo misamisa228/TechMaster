@@ -17,18 +17,40 @@ namespace MasterPlan.ViewModels
 {
     internal class MasterCardViewModel : BaseViewModel
     {
-        private Employee master { get; set; }
-        private int employmentValue { get; set; }
-        private Employment employment { get; set; }
-        private ObservableCollection<Order> ordersList { get; set; }
-        public ObservableCollection<OrderScheduleCardViewModel> OrderScheduleCards { get; }
-        public Employee Master => master;
-        public int ID
+        private Employee master;
+        public Employee Master
         {
-            get { return master.ID; }
+            get => master;
         }
-        public int EmploymentValue { get { return employmentValue; } }
-        public Employment Employment { get { return employment; } }
+
+        private Employment employment;        
+        public Employment Employment 
+        { 
+            get => employment;
+            private set => Set(ref employment, value);
+        }
+
+        private int employmentValue;        
+        public int EmploymentValue 
+        { 
+            get => employmentValue;
+            private set => employmentValue = value;
+        }
+
+        private ObservableCollection<Order> ordersList;
+        public ObservableCollection<Order> OrdersList
+        {
+            get => ordersList;
+            private set => Set(ref ordersList, value);
+        }
+
+        private ObservableCollection<OrderCardViewModel> orderCards;
+        public ObservableCollection<OrderCardViewModel> OrderCards 
+        { 
+            get => orderCards;
+            private set => Set(ref orderCards, value);
+        }
+
         public string FullName
         {
             get
@@ -36,36 +58,28 @@ namespace MasterPlan.ViewModels
                 return $"{master.Person.Surname} {master.Person.FirstName.First()}.{master.Person.Patronymic.First()}.";
             }
         }
-        public RelatedCommand AddOrderToMasterCommand { get; }
 
         public MasterCardViewModel(Employee master)
         {
             this.master = master;
             MasterEmployment masterEmployment = new MasterEmployment(master);
-            employmentValue = masterEmployment.EmploymentValue;
-            employment = new Employment(EmploymentValue);
-            ordersList = new ObservableCollection<Order>(
-                this.master.OrderFulfillment
-                .Select(of => of.Order)
-                );
-            OrderScheduleCards = new ObservableCollection<OrderScheduleCardViewModel>();
-            OrderScheduleCards = LoadOrders();
-            AddOrderToMasterCommand = new RelatedCommand(OnAddOrderToMasterCommandExecuted);
+            EmploymentValue = masterEmployment.EmploymentValue;
+            Employment = new Employment(EmploymentValue);
+            LoadOrders();
         }
-        private ObservableCollection<OrderScheduleCardViewModel> LoadOrders()
+        private void LoadOrders()
         {
+            OrdersList = new ObservableCollection<Order>(
+                        master.OrderFulfillment
+                        .Select(of => of.Order)
+                        );
             ObservableCollection<OrderScheduleCardViewModel> orders = new ObservableCollection<OrderScheduleCardViewModel>();
             foreach (Order order in ordersList)
             {
                 OrderScheduleCardViewModel orderCardViewModel = new OrderScheduleCardViewModel(order);
                 orders.Add(orderCardViewModel);
             }
-            return new ObservableCollection<OrderScheduleCardViewModel>(orders.OrderBy(o => o.Date).OrderBy(o => o.OrderStatus.ID));
+            OrderCards = new ObservableCollection<OrderCardViewModel>(orders.OrderBy(o => o.Order.Date).OrderBy(o => o.OrderStatus.ID));
         }
-        private void OnAddOrderToMasterCommandExecuted(object p)
-        {
-            MessageBox.Show("ахахах");
-        }
-
     }
 }

@@ -5,11 +5,15 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MasterPlan.Views.UserControls" 
              xmlns:viewmodels="clr-namespace:MasterPlan.ViewModels" 
+             xmlns:services="clr-namespace:MasterPlan.Infrastructure.Services"
              d:DataContext="{d:DesignInstance Type=viewmodels:OrderCardViewModel}"
              MouseDoubleClick="UserControl_MouseDoubleClick"
              mc:Ignorable="d" 
              d:DesignHeight="110" 
              d:DesignWidth="1300">
+    <UserControl.Resources>
+        <services:DateTimeConverter x:Key="DateTimeConverter"/>
+    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition/>
@@ -17,34 +21,41 @@
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
-            <ColumnDefinition/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="auto"/>
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0"
                     Grid.Row="0"
                     Orientation="Horizontal"
                     >
-            <TextBlock Text="{Binding OrderNumber, StringFormat={}№{0:D9}}"
+            <TextBlock Text="{Binding Order.ID, StringFormat={}№{0:D9}}"
                        Style="{StaticResource TBFaded}"
                        />
-            <TextBlock Text="{Binding Date, StringFormat={}{0:dd.MM.yyyy}}"
+            <TextBlock Text="{Binding Order.Date, StringFormat={}{0:dd.MM.yyyy}}"
                        Style="{StaticResource TBFaded}"
                        />
         </StackPanel>
         <TextBlock Text="{Binding SurnameNInitials, StringFormat={}Клиент: {0}}"
-                   Grid.Row="1"/>
-        <TextBlock Text="{Binding ApplianceCategories, StringFormat={}Категория: {0}}"
+                   Grid.Row="1" Margin="15,5,15,5"/>
+        <TextBlock Text="{Binding Order.ApplianceCategory.Name, StringFormat={}Категория: {0}}"
                    Grid.Column="1"
                    Grid.RowSpan="2"
                    VerticalAlignment="Center"
-                   HorizontalAlignment="Center"
-                   TextTrimming="CharacterEllipsis"/>
+                   HorizontalAlignment="Left"/>
+        <TextBlock Text="{Binding DateTimeFulfillment, StringFormat={}Дата и время выполнения: {0}}"
+                   Grid.Column="2"
+                   Grid.RowSpan="2"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Left"
+                   Visibility="{Binding DateFulfillment, Converter={StaticResource DateTimeConverter}}"
+                   />
         <local:OrderStatus DataContext="{Binding OrderStatus}" 
-                           Grid.Column="2"
+                           Grid.Column="3"
                            Grid.RowSpan="2"/>
         <Rectangle Fill="#E7C6FF"
                    Grid.RowSpan="2"
-                   Grid.ColumnSpan="3"
+                   Grid.ColumnSpan="4"
                    Panel.ZIndex="-1"/>
     </Grid>
 </UserControl>

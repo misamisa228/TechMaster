@@ -1,4 +1,5 @@
 ﻿using MasterPlan.Infrastructure.Commands;
+using MasterPlan.Infrastructure.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,62 +11,125 @@ namespace MasterPlan.ViewModels
 {
     internal class AddOrderFulfillmentWndViewModel : Base.BaseViewModel
     {
-        private Views.Wnds.AddOrderFulfillmentWnd AddOrderFulfillmentWnd {  get; }
-        private Models.Employee master { get; set; }
-        private Models.Order order { get; set; }
-        private MasterCardViewModel masterCardViewModel { get; set; }
-        private OrderScheduleCardViewModel orderScheduleCardViewModel { get; set; }
-        private DateTime dateFulfillmment { get; set; }
-        private TimeSpan startTime { get; set; }
-        private TimeSpan endTime { get; set; }
+        private Views.Wnds.AddOrderFulfillmentWnd AddOrderFulfillmentWnd;
 
-        public MasterCardViewModel Master 
-        { 
-            get {  return masterCardViewModel; } 
-        }
-        public OrderScheduleCardViewModel Order
+        private Models.Employee master;
+        private MasterCardViewModel masterCardViewModel;
+        public MasterCardViewModel MasterCardViewModel
         {
-            get { return orderScheduleCardViewModel; }
+            get => masterCardViewModel;
+            private set => Set(ref masterCardViewModel, value);
         }
+
+
+        private Models.Order order;
+        private OrderCardViewModel orderCardViewModel;
+        public OrderCardViewModel OrderCardViewModel
+        {
+            get => orderCardViewModel;
+            private set => Set(ref orderCardViewModel, value);
+        }
+
+        private DateTime dateFulfillmment;
         public DateTime DateFulfillment
         {
-            get { return dateFulfillmment; }
-            set { dateFulfillmment = value; }
+            get => dateFulfillmment;
+            set => Set(ref dateFulfillmment, value);
         }
+
+        private TimeSpan startTime;
         public TimeSpan StartTime
         {
             get { return startTime; }
-            set { startTime = value; }
+            set => Set(ref startTime, value);
         }
+
+        private TimeSpan endTime;
         public TimeSpan EndTime 
         { 
             get { return endTime; }
-            set { endTime = value; }
+            set => Set(ref endTime, value);
         }
+
+        private EFDataService efDataService;
+        
 
         public RelatedCommand AddOrderFulfillmentCommand { get; }
 
         public AddOrderFulfillmentWndViewModel(Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd, Models.Order order, Models.Employee master)
         {
+            efDataService = new EFDataService();
             AddOrderFulfillmentWnd = addOrderFulfillmentWnd;
             this.master = master;
             this.order = order;
-            masterCardViewModel = new MasterCardViewModel(master);
-            orderScheduleCardViewModel = new OrderScheduleCardViewModel(order);
+            MasterCardViewModel = new MasterCardViewModel(master);
+            OrderCardViewModel = new OrderCardViewModel(order);
             AddOrderFulfillmentCommand = new RelatedCommand(OnAddOrderFulfillmentCommandExecuted);
         }
 
         private void OnAddOrderFulfillmentCommandExecuted(object p)
         {
-            Infrastructure.Services.EFDataService eFDataService = new Infrastructure.Services.EFDataService();
-            if (master != null && order != null && dateFulfillmment != null && startTime != null && endTime != null && endTime > startTime && (dateFulfillmment + startTime) > DateTime.Now)
-                eFDataService.AddOrderFulfillment(order.ID, master.ID, dateFulfillmment, startTime, endTime);
-            else
+            StringBuilder errors = new StringBuilder();
+            if (master == null)
             {
-                MessageBox.Show("Введите все данные правильно!");
+                errors.AppendLine("Мастера не существует");
+            }
+            if (order == null)
+            {
+                errors.AppendLine("Заказа не существует");
+            }
+            if (dateFulfillmment == null)
+            {
+                errors.AppendLine("Дата выполнения не указана");
+            }
+            if (startTime == null)
+            {
+                errors.AppendLine("Время начала выполнения не указана");
+            }
+            if (endTime == null)
+            {
+                errors.AppendLine("Время окончания выполнения не указана");
+            }
+            if (endTime <= startTime)
+            {
+                errors.AppendLine("Время начала больше или равно времени окончания выполнения");
+            }
+            if (dateFulfillmment < order.Date)
+            {
+                errors.AppendLine("Дата начала выполнения меньше даты регистрации заказа");
+            }
+            if ((dateFulfillmment + startTime) < DateTime.Now)
+            {
+                errors.AppendLine("Дата начала выполнения меньше текущей даты");
+            }
+            foreach(OrderCardViewModel order in MasterCardViewModel.OrderCards)
+            {
+                if(OrderCardViewModel.StartTime < order.StartTime & OrderCardViewModel.EndTime > order.EndTime)
+                {
+                    errors.AppendLine("На данное время уже назначен заказ");
+                    return;
+                }
+                if (OrderCardViewModel.EndTime > (order.StartTime - TimeSpan.FromMinutes(30)) & OrderCardViewModel.EndTime < (order.EndTime + TimeSpan.FromMinutes(30)))
+                {
+                    errors.AppendLine("На данное время уже назначен заказ");
+                    return;
+                }
+                if (OrderCardViewModel.StartTime > (order.StartTime - TimeSpan.FromMinutes(30)) & OrderCardViewModel.StartTime < (order.EndTime + TimeSpan.FromMinutes(30)))
+                {
+                    errors.AppendLine("На данное время уже назначен заказ");
+                    return;
+                }
+            }
+            if(errors.Length > 0)
+            {
+                MessageBox.Show(errors.ToString());
                 return;
             }
+
+            efDataService.AddOrderFulfillment(order.ID, master.ID, dateFulfillmment, startTime, endTime);
+            efDataService.ReloadData();
             AddOrderFulfillmentWnd.Close();
+            FrameNavigationService.NavigationService.Content = new Views.Pgs.ScheludePg();
         }
     }
 }
