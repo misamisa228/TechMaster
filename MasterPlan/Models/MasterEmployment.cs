@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MasterPlan.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -10,6 +11,7 @@ namespace MasterPlan.Models
     internal class MasterEmployment
     {
         private Employee master { get; set; }
+        private MasterCardViewModel currentMasterCardViewModel { get; set; }
 
         private int workingHours = 12; 
         private int employmentValue { get; set; }
@@ -17,25 +19,26 @@ namespace MasterPlan.Models
         public int EmploymentValue { get { return employmentValue; } }
         private Infrastructure.Services.EFDataService efDataService { get; set; }
 
-        internal MasterEmployment(Employee employee)
+        internal MasterEmployment(MasterCardViewModel masterCardViewModel)
         {
-            master = employee;
+            master = masterCardViewModel.Master;
+            this.currentMasterCardViewModel = masterCardViewModel;
             efDataService = new Infrastructure.Services.EFDataService();
             CalculateEmploymentValue();
         }
 
         private void CalculateEmploymentValue()
         {
-            ObservableCollection<OrderFulfillment> orderFulfillments = new ObservableCollection<OrderFulfillment>(efDataService.GetOrderFulfillment().Where(of => of.EmployeeID == master.ID));
-            TimeSpan totalDuration = GetTotalWorkDurationForMaster(orderFulfillments);
+            ObservableCollection<OrderCardViewModel> orderCardViewModels = currentMasterCardViewModel.OrderCards;
+            TimeSpan totalDuration = GetTotalWorkDurationForMaster(orderCardViewModels);
             employmentValue = (int)Math.Round(totalDuration.TotalHours / workingHours * 100);
         }
 
-        private TimeSpan GetTotalWorkDurationForMaster(ObservableCollection<OrderFulfillment> orderFulfillments)
+        private TimeSpan GetTotalWorkDurationForMaster(ObservableCollection<OrderCardViewModel> orderCardViewModels)
         {
             TimeSpan totalDuration = TimeSpan.Zero;
 
-            foreach (OrderFulfillment orderFulfillment in orderFulfillments)
+            foreach (OrderCardViewModel orderFulfillment in orderCardViewModels)
             {
                 TimeSpan startTime = orderFulfillment.StartTime;
                 TimeSpan endTime = orderFulfillment.EndTime;

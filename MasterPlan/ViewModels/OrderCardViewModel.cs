@@ -25,13 +25,25 @@ namespace MasterPlan.ViewModels
         public Models.OrderStatus OrderStatus => orderStatus;
 
         private DateTime dateFulfillment;
-        public DateTime DateFulfillment => dateFulfillment;
+        public DateTime DateFulfillment
+        {
+            get => dateFulfillment;
+            set => Set(ref dateFulfillment, value);
+        }
 
         private TimeSpan startTime;
-        public TimeSpan StartTime => startTime;
+        public TimeSpan StartTime
+        {
+            get => startTime; 
+            set => Set(ref startTime, value);
+        }
 
         private TimeSpan endTime;
-        public TimeSpan EndTime => endTime;
+        public TimeSpan EndTime
+        {
+            get => endTime;
+            set => Set(ref endTime, value);
+        }
 
         public string DateTimeFulfillment
         {

@@ -16,6 +16,7 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
+        <DatePicker SelectedDate="{Binding SelectedDate}"/>
         <ScrollViewer Grid.Row="1">
             <ItemsControl ItemsSource="{Binding MastersCardList}">
                 <ItemsControl.ItemTemplate>

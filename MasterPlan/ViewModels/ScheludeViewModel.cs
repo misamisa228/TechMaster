@@ -29,7 +29,6 @@ namespace MasterPlan.ViewModels
             get => ordersCardList;
             private set => Set(ref ordersCardList, value);
         }
-        private EFDataService efDataService { get; }
 
         private OrderCardViewModel selectedItem;
         public OrderCardViewModel SelectedItem 
@@ -37,14 +36,26 @@ namespace MasterPlan.ViewModels
             get => selectedItem;
             set => Set(ref selectedItem, value);
         }
+        private DateTime selectedDate;
+        public DateTime SelectedDate
+        {
+            get => selectedDate;
+            set 
+            {
+                Set(ref selectedDate, value);
+                ReloadData();
+            }
+        }
 
+        private EFDataService efDataService { get; }
         public RelatedCommand AddOrderToMasterCommand { get; }
+        public RelatedCommand SelectedDateChangeCommand{ get; }
 
         public ScheludeViewModel()
         {
             efDataService = new EFDataService();
-            LoadMasters();
-            LoadOrders();
+            selectedDate = DateTime.Now.Date;
+            ReloadData();
             AddOrderToMasterCommand = new RelatedCommand(OnAddOrderToMasterCommandExecuted);
         }
         public void LoadMasters()
@@ -53,7 +64,7 @@ namespace MasterPlan.ViewModels
             ObservableCollection<MasterCardViewModel> masters = new ObservableCollection<MasterCardViewModel>();
             foreach (Models.Employee master in mastersList)
             {
-                MasterCardViewModel masterCardViewModel = new MasterCardViewModel(master);
+                MasterCardViewModel masterCardViewModel = new MasterCardViewModel(master, SelectedDate);
                 masters.Add(masterCardViewModel);
             }
             MastersCardList = new ObservableCollection<MasterCardViewModel>(masters.OrderBy(m => m.EmploymentValue));
@@ -79,8 +90,13 @@ namespace MasterPlan.ViewModels
                 MessageBox.Show("Выберите заказ!");
                 return;
             }
-            Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd = new Views.Wnds.AddOrderFulfillmentWnd(selectedItem.Order, masterCardViewModel.Master);
+            Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd = new Views.Wnds.AddOrderFulfillmentWnd(selectedItem.Order, masterCardViewModel, SelectedDate);
             addOrderFulfillmentWnd.Show();
+        }
+        private void ReloadData()
+        {
+            LoadMasters();
+            LoadOrders();
         }
     }
 }

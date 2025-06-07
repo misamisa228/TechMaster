@@ -17,6 +17,12 @@ namespace MasterPlan.ViewModels
 {
     internal class MasterCardViewModel : BaseViewModel
     {
+        private DateTime currentDate;
+        public DateTime CurrentDate
+        {
+            get => currentDate;
+            private set => Set(ref currentDate, value);
+        }
         private Employee master;
         public Employee Master
         {
@@ -59,24 +65,26 @@ namespace MasterPlan.ViewModels
             }
         }
 
-        public MasterCardViewModel(Employee master)
+        public MasterCardViewModel(Employee master, DateTime date)
         {
             this.master = master;
-            MasterEmployment masterEmployment = new MasterEmployment(master);
+            CurrentDate = date;
+            LoadOrders();
+            MasterEmployment masterEmployment = new MasterEmployment(this);
             EmploymentValue = masterEmployment.EmploymentValue;
             Employment = new Employment(EmploymentValue);
-            LoadOrders();
         }
         private void LoadOrders()
         {
             OrdersList = new ObservableCollection<Order>(
                         master.OrderFulfillment
+                        .Where(of => of.Date == CurrentDate)
                         .Select(of => of.Order)
                         );
-            ObservableCollection<OrderScheduleCardViewModel> orders = new ObservableCollection<OrderScheduleCardViewModel>();
-            foreach (Order order in ordersList)
+            ObservableCollection<OrderCardViewModel> orders = new ObservableCollection<OrderCardViewModel>();
+            foreach (Order order in OrdersList)
             {
-                OrderScheduleCardViewModel orderCardViewModel = new OrderScheduleCardViewModel(order);
+                OrderCardViewModel orderCardViewModel = new OrderCardViewModel(order);
                 orders.Add(orderCardViewModel);
             }
             OrderCards = new ObservableCollection<OrderCardViewModel>(orders.OrderBy(o => o.Order.Date).OrderBy(o => o.OrderStatus.ID));

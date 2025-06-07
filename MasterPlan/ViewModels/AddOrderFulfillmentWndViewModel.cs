@@ -1,5 +1,6 @@
 ﻿using MasterPlan.Infrastructure.Commands;
 using MasterPlan.Infrastructure.Services;
+using MasterPlan.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,7 @@ namespace MasterPlan.ViewModels
     {
         private Views.Wnds.AddOrderFulfillmentWnd AddOrderFulfillmentWnd;
 
-        private Models.Employee master;
+        private Employee master;
         private MasterCardViewModel masterCardViewModel;
         public MasterCardViewModel MasterCardViewModel
         {
@@ -22,7 +23,7 @@ namespace MasterPlan.ViewModels
         }
 
 
-        private Models.Order order;
+        private Order order;
         private OrderCardViewModel orderCardViewModel;
         public OrderCardViewModel OrderCardViewModel
         {
@@ -34,7 +35,7 @@ namespace MasterPlan.ViewModels
         public DateTime DateFulfillment
         {
             get => dateFulfillmment;
-            set => Set(ref dateFulfillmment, value);
+            private set => Set(ref dateFulfillmment, value);
         }
 
         private TimeSpan startTime;
@@ -56,14 +57,21 @@ namespace MasterPlan.ViewModels
 
         public RelatedCommand AddOrderFulfillmentCommand { get; }
 
-        public AddOrderFulfillmentWndViewModel(Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd, Models.Order order, Models.Employee master)
+        public AddOrderFulfillmentWndViewModel(Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd, Order order, MasterCardViewModel masterCardViewModel, DateTime selectedDate)
         {
             efDataService = new EFDataService();
             AddOrderFulfillmentWnd = addOrderFulfillmentWnd;
-            this.master = master;
+
+            master = masterCardViewModel.Master;
             this.order = order;
-            MasterCardViewModel = new MasterCardViewModel(master);
+
+            DateFulfillment = selectedDate.Date;
+            StartTime = DateTime.Now.TimeOfDay;
+            EndTime = DateTime.Now.TimeOfDay + new TimeSpan(0,30,0);
+            
+            MasterCardViewModel = masterCardViewModel;
             OrderCardViewModel = new OrderCardViewModel(order);
+            
             AddOrderFulfillmentCommand = new RelatedCommand(OnAddOrderFulfillmentCommandExecuted);
         }
 
@@ -102,25 +110,42 @@ namespace MasterPlan.ViewModels
             {
                 errors.AppendLine("Дата начала выполнения меньше текущей даты");
             }
-            foreach(OrderCardViewModel order in MasterCardViewModel.OrderCards)
+            DateTime selectedOrderStartTime = dateFulfillmment + startTime;
+            DateTime selectedOrderEndTime = dateFulfillmment + endTime;
+
+            foreach (OrderCardViewModel order in MasterCardViewModel.OrderCards)
             {
-                if(OrderCardViewModel.StartTime < order.StartTime & OrderCardViewModel.EndTime > order.EndTime)
+                DateTime startTime = (order.DateFulfillment + order.StartTime).AddMinutes(-30);
+                DateTime endTime = (order.DateFulfillment + order.EndTime).AddMinutes(30);
+
+                if(selectedOrderStartTime < startTime & selectedOrderEndTime > endTime)
                 {
                     errors.AppendLine("На данное время уже назначен заказ");
-                    return;
+                    break;
                 }
-                if (OrderCardViewModel.EndTime > (order.StartTime - TimeSpan.FromMinutes(30)) & OrderCardViewModel.EndTime < (order.EndTime + TimeSpan.FromMinutes(30)))
+                if (selectedOrderEndTime > startTime & selectedOrderEndTime < endTime)
                 {
                     errors.AppendLine("На данное время уже назначен заказ");
-                    return;
+                    break;
                 }
-                if (OrderCardViewModel.StartTime > (order.StartTime - TimeSpan.FromMinutes(30)) & OrderCardViewModel.StartTime < (order.EndTime + TimeSpan.FromMinutes(30)))
+                if (selectedOrderStartTime > startTime & selectedOrderStartTime < endTime)
                 {
                     errors.AppendLine("На данное время уже назначен заказ");
-                    return;
+                    break;
                 }
             }
-            if(errors.Length > 0)
+            OrderCardViewModel newOrder = OrderCardViewModel;
+            newOrder.StartTime = StartTime;
+            newOrder.EndTime = EndTime;
+            newOrder.DateFulfillment = DateFulfillment;
+            MasterCardViewModel currentMaster = new MasterCardViewModel(MasterCardViewModel.Master, MasterCardViewModel.CurrentDate);
+            currentMaster.OrderCards.Add(newOrder);
+            MasterEmployment masterEmployment = new MasterEmployment(currentMaster);
+            if (masterEmployment.EmploymentValue > 90)
+            {
+                errors.AppendLine("Загруженность мастера превышает 90%");
+            }
+            if (errors.Length > 0)
             {
                 MessageBox.Show(errors.ToString());
                 return;

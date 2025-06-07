@@ -128,7 +128,6 @@
     <Compile Include="ViewModels\MasterCardViewModel.cs" />
     <Compile Include="ViewModels\OrderCardViewModel.cs" />
     <Compile Include="ViewModels\OrderInfoPgViewModel.cs" />
-    <Compile Include="ViewModels\OrderScheduleCardViewModel.cs" />
     <Compile Include="ViewModels\OrdersListViewModel.cs" />
     <Compile Include="ViewModels\ScheludeViewModel.cs" />
     <Compile Include="ViewModels\WorkingWndViewModel.cs" />
