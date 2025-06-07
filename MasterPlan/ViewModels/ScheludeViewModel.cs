@@ -58,7 +58,7 @@ namespace MasterPlan.ViewModels
             ReloadData();
             AddOrderToMasterCommand = new RelatedCommand(OnAddOrderToMasterCommandExecuted);
         }
-        public void LoadMasters()
+        private void LoadMasters()
         {
             mastersList = efDataService.GetMasters();
             ObservableCollection<MasterCardViewModel> masters = new ObservableCollection<MasterCardViewModel>();
@@ -69,7 +69,7 @@ namespace MasterPlan.ViewModels
             }
             MastersCardList = new ObservableCollection<MasterCardViewModel>(masters.OrderBy(m => m.EmploymentValue));
         }
-        public void LoadOrders()
+        private void LoadOrders()
         {
             ordersList = efDataService.GetOrders();
             ObservableCollection<OrderCardViewModel> orders = new ObservableCollection<OrderCardViewModel>();
@@ -90,10 +90,10 @@ namespace MasterPlan.ViewModels
                 MessageBox.Show("Выберите заказ!");
                 return;
             }
-            Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd = new Views.Wnds.AddOrderFulfillmentWnd(selectedItem.Order, masterCardViewModel, SelectedDate);
+            Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd = new Views.Wnds.AddOrderFulfillmentWnd(this, selectedItem.Order, masterCardViewModel, SelectedDate);
             addOrderFulfillmentWnd.Show();
         }
-        private void ReloadData()
+        public void ReloadData()
         {
             LoadMasters();
             LoadOrders();

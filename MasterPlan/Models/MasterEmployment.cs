@@ -13,7 +13,7 @@ namespace MasterPlan.Models
         private Employee master { get; set; }
         private MasterCardViewModel currentMasterCardViewModel { get; set; }
 
-        private int workingHours = 12; 
+        private int workingHours = (int)(Data.WorkingDay.EndWorkingDay - Data.WorkingDay.StartWorkingDay).TotalHours; 
         private int employmentValue { get; set; }
 
         public int EmploymentValue { get { return employmentValue; } }

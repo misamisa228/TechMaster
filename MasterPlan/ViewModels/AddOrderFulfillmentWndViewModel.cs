@@ -1,4 +1,5 @@
-﻿using MasterPlan.Infrastructure.Commands;
+﻿using MasterPlan.Data;
+using MasterPlan.Infrastructure.Commands;
 using MasterPlan.Infrastructure.Services;
 using MasterPlan.Models;
 using System;
@@ -35,7 +36,7 @@ namespace MasterPlan.ViewModels
         public DateTime DateFulfillment
         {
             get => dateFulfillmment;
-            private set => Set(ref dateFulfillmment, value);
+            set => Set(ref dateFulfillmment, value);
         }
 
         private TimeSpan startTime;
@@ -52,22 +53,24 @@ namespace MasterPlan.ViewModels
             set => Set(ref endTime, value);
         }
 
+        private ScheludeViewModel currentSchelude;
         private EFDataService efDataService;
         
 
         public RelatedCommand AddOrderFulfillmentCommand { get; }
 
-        public AddOrderFulfillmentWndViewModel(Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd, Order order, MasterCardViewModel masterCardViewModel, DateTime selectedDate)
+        public AddOrderFulfillmentWndViewModel(ScheludeViewModel scheludeViewModel, Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd, Order order, MasterCardViewModel masterCardViewModel, DateTime selectedDate)
         {
             efDataService = new EFDataService();
+            currentSchelude = scheludeViewModel;
             AddOrderFulfillmentWnd = addOrderFulfillmentWnd;
 
             master = masterCardViewModel.Master;
             this.order = order;
 
             DateFulfillment = selectedDate.Date;
-            StartTime = DateTime.Now.TimeOfDay;
-            EndTime = DateTime.Now.TimeOfDay + new TimeSpan(0,30,0);
+            StartTime = DateTime.Now.TimeOfDay + new TimeSpan(0, 10, 0);
+            EndTime = DateTime.Now.TimeOfDay + new TimeSpan(0,40,0);
             
             MasterCardViewModel = masterCardViewModel;
             OrderCardViewModel = new OrderCardViewModel(order);
@@ -76,6 +79,19 @@ namespace MasterPlan.ViewModels
         }
 
         private void OnAddOrderFulfillmentCommandExecuted(object p)
+        {
+            StringBuilder errors = CheckDateTime();
+            if (errors.Length > 0)
+            {
+                MessageBox.Show(errors.ToString());
+                return;
+            }
+            efDataService.AddOrderFulfillment(order.ID, master.ID, dateFulfillmment, startTime, endTime);
+            efDataService.ReloadData();
+            currentSchelude.ReloadData();
+            AddOrderFulfillmentWnd.Close();
+        }
+        private StringBuilder CheckDateTime()
         {
             StringBuilder errors = new StringBuilder();
             if (master == null)
@@ -89,6 +105,10 @@ namespace MasterPlan.ViewModels
             if (dateFulfillmment == null)
             {
                 errors.AppendLine("Дата выполнения не указана");
+            }
+            if (dateFulfillmment == null)
+            {
+                errors.AppendLine("Дата начала выполнения не указана");
             }
             if (startTime == null)
             {
@@ -110,6 +130,14 @@ namespace MasterPlan.ViewModels
             {
                 errors.AppendLine("Дата начала выполнения меньше текущей даты");
             }
+            if (startTime < WorkingDay.StartWorkingDay)
+            {
+                errors.AppendLine("Начало рабочего дня - 10:00");
+            }
+            if (endTime > WorkingDay.EndWorkingDay)
+            {
+                errors.AppendLine("Конец рабочего дня - 22:00");
+            }
             DateTime selectedOrderStartTime = dateFulfillmment + startTime;
             DateTime selectedOrderEndTime = dateFulfillmment + endTime;
 
@@ -118,7 +146,7 @@ namespace MasterPlan.ViewModels
                 DateTime startTime = (order.DateFulfillment + order.StartTime).AddMinutes(-30);
                 DateTime endTime = (order.DateFulfillment + order.EndTime).AddMinutes(30);
 
-                if(selectedOrderStartTime < startTime & selectedOrderEndTime > endTime)
+                if (selectedOrderStartTime < startTime & selectedOrderEndTime > endTime)
                 {
                     errors.AppendLine("На данное время уже назначен заказ");
                     break;
@@ -145,16 +173,7 @@ namespace MasterPlan.ViewModels
             {
                 errors.AppendLine("Загруженность мастера превышает 90%");
             }
-            if (errors.Length > 0)
-            {
-                MessageBox.Show(errors.ToString());
-                return;
-            }
-
-            efDataService.AddOrderFulfillment(order.ID, master.ID, dateFulfillmment, startTime, endTime);
-            efDataService.ReloadData();
-            AddOrderFulfillmentWnd.Close();
-            FrameNavigationService.NavigationService.Content = new Views.Pgs.ScheludePg();
+            return errors;
         }
     }
 }

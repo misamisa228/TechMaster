@@ -68,6 +68,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Data\OrderStatusList.cs" />
+    <Compile Include="Data\WorkingDay.cs" />
     <Compile Include="Infrastructure\Commands\Base\BaseComand.cs" />
     <Compile Include="Infrastructure\Commands\RelatedCommand.cs" />
     <Compile Include="Infrastructure\Services\EFDataService.cs" />

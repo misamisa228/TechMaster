@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MasterPlan.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,10 +21,10 @@ namespace MasterPlan.Views.Wnds
     /// </summary>
     public partial class AddOrderFulfillmentWnd : Window
     {
-        internal AddOrderFulfillmentWnd(Models.Order order, ViewModels.MasterCardViewModel masterCardViewModel, DateTime selectedDate)
+        internal AddOrderFulfillmentWnd(ScheludeViewModel scheludeViewModel, Models.Order order, ViewModels.MasterCardViewModel masterCardViewModel, DateTime selectedDate)
         {
             InitializeComponent();
-            DataContext = new ViewModels.AddOrderFulfillmentWndViewModel(this, order, masterCardViewModel, selectedDate);
+            DataContext = new ViewModels.AddOrderFulfillmentWndViewModel(scheludeViewModel, this, order, masterCardViewModel, selectedDate);
         }
     }
 }

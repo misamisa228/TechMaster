@@ -22,7 +22,11 @@ namespace MasterPlan.ViewModels
         public Models.Client Client => client;
         
         private Models.OrderStatus orderStatus;
-        public Models.OrderStatus OrderStatus => orderStatus;
+        public Models.OrderStatus OrderStatus
+        {
+            get => orderStatus; 
+            set => Set(ref orderStatus, value);
+        }
 
         private DateTime dateFulfillment;
         public DateTime DateFulfillment
@@ -82,7 +86,7 @@ namespace MasterPlan.ViewModels
                             .FirstOrDefault();
             client = order.Client;
             Models.CalculationOrderStatus calculationOrderStatus = new Models.CalculationOrderStatus(order.OrderFulfillment.FirstOrDefault());
-            orderStatus = calculationOrderStatus.OrderStatus;
+            OrderStatus = calculationOrderStatus.OrderStatus;
             OpenOrderInfoPg = new RelatedCommand(OnOpenOrderInfoPgCommandExecuted);
         }
     }

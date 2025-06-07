@@ -24,10 +24,10 @@
         <uc:ShortOrderCard DataContext="{Binding OrderCardViewModel}"
                            Grid.Column="1"
                            Grid.Row="0"/>
-        <TextBlock Grid.Column="0" 
+        <DatePicker Grid.Column="0" 
                  Grid.Row="1"
                  Grid.ColumnSpan="2"
-                 Text="{Binding DateFulfillment, StringFormat={}{0:dd.MM.yyyy}}"
+                 SelectedDate="{Binding DateFulfillment}"
                  VerticalAlignment="Center"/>
         <TextBox Grid.Column="0" 
                  Grid.Row="2"

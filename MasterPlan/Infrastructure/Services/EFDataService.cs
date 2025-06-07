@@ -13,22 +13,25 @@ namespace MasterPlan.Infrastructure.Services
 {
     internal class EFDataService
     {
-        private MasterPlanDBEntities context { get; }
+        private MasterPlanDBEntities context;
         public EFDataService()
         {
             context = new MasterPlanDBEntities();
         }
         public ObservableCollection<Order> GetOrders()
         {
+            ReloadData();
             return new ObservableCollection<Order>(context.Order.ToList());
         }
         public ObservableCollection<Employee> GetMasters()
         {
+            ReloadData();
             return new ObservableCollection<Employee>(context.Employee.Where(e => e.PositionID == 1).ToList());
         }
         
         public ObservableCollection<OrderFulfillment> GetOrderFulfillment()
         {
+            ReloadData();
             return new ObservableCollection<OrderFulfillment>(context.OrderFulfillment.ToList());
         }
 
@@ -54,7 +57,7 @@ namespace MasterPlan.Infrastructure.Services
         }
         public void ReloadData()
         {
-            context.ChangeTracker.Entries().ToList().ForEach(e => e.Reload());
+            context = new MasterPlanDBEntities();
         }
     }
 }
