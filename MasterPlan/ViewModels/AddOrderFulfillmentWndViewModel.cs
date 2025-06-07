@@ -57,7 +57,8 @@ namespace MasterPlan.ViewModels
         private EFDataService efDataService;
         
 
-        public RelatedCommand AddOrderFulfillmentCommand { get; }
+        public RelatedCommand AddCommand { get; }
+        public RelatedCommand CancelCommand { get; }
 
         public AddOrderFulfillmentWndViewModel(ScheludeViewModel scheludeViewModel, Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd, Order order, MasterCardViewModel masterCardViewModel, DateTime selectedDate)
         {
@@ -74,10 +75,15 @@ namespace MasterPlan.ViewModels
             
             MasterCardViewModel = masterCardViewModel;
             OrderCardViewModel = new OrderCardViewModel(order);
-            
-            AddOrderFulfillmentCommand = new RelatedCommand(OnAddOrderFulfillmentCommandExecuted);
+
+            CancelCommand = new RelatedCommand(OnCancelCommandExecuted);
+            AddCommand = new RelatedCommand(OnAddOrderFulfillmentCommandExecuted);
         }
 
+        private void OnCancelCommandExecuted(object p)
+        {
+            AddOrderFulfillmentWnd.Close();
+        }
         private void OnAddOrderFulfillmentCommandExecuted(object p)
         {
             StringBuilder errors = CheckDateTime();

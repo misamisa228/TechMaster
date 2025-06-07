@@ -61,7 +61,7 @@ namespace MasterPlan.ViewModels
         {
             get
             {
-                return $"{master.Person.Surname} {master.Person.FirstName.First()}.{master.Person.Patronymic.First()}.";
+                return $"{master.Person.Surname} {master.Person.FirstName} {master.Person.Patronymic}";
             }
         }
 

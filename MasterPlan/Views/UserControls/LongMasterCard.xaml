@@ -17,12 +17,9 @@
                    Grid.Column="0"
                    VerticalAlignment="Center"
                    />
-        <!--<TextBlock Text="машинка, холодильник, телевизор"
-                   Grid.Column="1"
-                   VerticalAlignment="Center"
-                   TextTrimming="CharacterEllipsis"/>-->
         <local:MasterBuzyStatus Grid.Column="1"
                                 DataContext="{Binding Employment}"
+                                Margin="20"
                                 />
         <Rectangle Fill="#E7C6FF"
                    Grid.ColumnSpan="2"

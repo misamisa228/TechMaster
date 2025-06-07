@@ -42,11 +42,11 @@
     </Style>
 
     <Style x:Key="TBXBase" TargetType="TextBox">
-        <Setter Property="Background" Value="#C8B6FF"/>
+        <Setter Property="Background" Value="#E7C6FF"/>
         <Setter Property="FontFamily" Value="Bezier Sans"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="Foreground" Value="#1E0839"/>
-        <Setter Property="FontSize" Value="25"/>
+        <Setter Property="FontSize" Value="15"/>
         <Setter Property="Padding" Value="5"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -105,11 +105,13 @@
     </Style>
     <Style TargetType="TextBox" 
            BasedOn="{StaticResource TBXBase}"/>
+    
+    
     <Style x:Key="TBXSearch" TargetType="TextBox">
         <Setter Property="Background" Value="#FFD6FF"/>
         <Setter Property="FontFamily" Value="Bezier Sans"/>
         <Setter Property="Foreground" Value="#1E0839"/>
-        <Setter Property="FontSize" Value="25"/>
+        <Setter Property="FontSize" Value="15"/>
         <Setter Property="Padding" Value="5"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -117,12 +119,13 @@
                     <Grid>
                         <!-- Внешний бордер -->
                         <Border x:Name="border" 
+                                CornerRadius="10"
                                 Background="{TemplateBinding Background}"
                                 >
                             <!-- Внутренний контент -->
                             <ScrollViewer x:Name="PART_ContentHost"
                                           Margin="{TemplateBinding Padding}"
-                                          VerticalAlignment="Stretch"/>
+                                          VerticalAlignment="Center"/>
                         </Border>
 
                         <!-- Плейсхолдер -->
@@ -135,7 +138,6 @@
                                    Visibility="Collapsed"
                                    IsHitTestVisible="False"/>
                     </Grid>
-
                     <ControlTemplate.Triggers>
                         <!-- Показ плейсхолдера -->
                         <Trigger Property="Text" Value="">
@@ -148,7 +150,7 @@
     </Style>
 
     <Style x:Key="BtnBase" TargetType="Button">
-        <Setter Property="Background" Value="#B8C0FF"/>
+        <Setter Property="Background" Value="#C8B6FF"/>
         <Setter Property="Foreground" Value="#1E0839"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="Padding" Value="20 10"/>
@@ -157,7 +159,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="border" 
-                            CornerRadius="20"
+                            CornerRadius="10"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
@@ -241,9 +243,96 @@
     </Style>
 
     <Style TargetType="Rectangle">
-        <Setter Property="RadiusX" Value="20"/>
-        <Setter Property="RadiusY" Value="20"/>
+        <Setter Property="RadiusX" Value="10"/>
+        <Setter Property="RadiusY" Value="10"/>
     </Style>
+
+    <Style TargetType="DatePicker">
+        <Setter Property="Background" Value="#E7C6FF"/>
+        <Setter Property="FontFamily" Value="Bezier Sans"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#1E0839"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="Padding" Value="5"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DatePicker">
+                    <Grid>
+                        <!-- Основной контейнер -->
+                        <Grid x:Name="PART_Root">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <!-- Текстовое поле -->
+                            <Grid Grid.Column="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                </Grid.ColumnDefinitions>
+                                <DatePickerTextBox x:Name="PART_TextBox"
+                                                   Style="{StaticResource TBXSearch}"
+                                                   Background="Transparent"
+                                                   Grid.Column="0"
+                                                   IsReadOnly="True" />
+                                <!-- Кнопка календаря -->
+                                <ToggleButton x:Name="PART_Button"
+                                              Grid.Column="1"
+                                              Width="30"
+                                              Focusable="False"
+                                              Background="Transparent"
+                                              BorderThickness="0"
+                                              Margin="0"
+                                              IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                            <Image Source="/Resources/Icons/filterHover.png"
+                                                    Width="16" Height="16"/>
+                                </ToggleButton>
+                                <Rectangle Grid.ColumnSpan="2"
+                                           Panel.ZIndex="-1"
+                                           Fill="{TemplateBinding Background}"/>
+                            </Grid>
+                            <!-- Выпадающий календарь -->
+                            <Popup x:Name="PART_Popup"
+                                   Grid.ColumnSpan="2"
+                                   AllowsTransparency="True"
+                                   Placement="Bottom"
+                                   IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                                   PopupAnimation="Slide">
+                                <Border CornerRadius="10"
+                                        Background="#FFFCFC"
+                                        Padding="5">
+                                    <Calendar x:Name="PART_Calendar"
+                                              Background="#FFFCFC"
+                                              BorderThickness="0"
+                                              DisplayMode="Month"
+                                              SelectionMode="SingleDate"/>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <!-- Изменение цвета при наведении -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="PART_TextBox" Property="BorderBrush" Value="#9F86FF"/>
+                        </Trigger>
+
+                        <!-- Стиль для отключенного состояния -->
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="PART_TextBox" Property="Background" Value="#F0F0F0"/>
+                            <Setter TargetName="PART_TextBox" Property="Foreground" Value="#888888"/>
+                        </Trigger>
+
+                        <!-- Стиль при фокусе -->
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="PART_TextBox" Property="BorderBrush" Value="#6366F1"/>
+                            <Setter TargetName="PART_TextBox" Property="BorderThickness" Value="2"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
 
     <Style TargetType="ListBox"
            x:Key="ListBoxBase">

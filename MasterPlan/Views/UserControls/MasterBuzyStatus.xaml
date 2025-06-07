@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:MasterPlan.Views.UserControls"
              mc:Ignorable="d" 
              d:DesignHeight="100" d:DesignWidth="200">
-    <Grid Margin="20">
+    <Grid>
         <Rectangle Fill="{Binding Color}"/>
         <TextBlock Text="{Binding Value, StringFormat={}{0}%}"
                    VerticalAlignment="Center"

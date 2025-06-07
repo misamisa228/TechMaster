@@ -42,7 +42,8 @@
                    Grid.Column="1"
                    Grid.RowSpan="2"
                    VerticalAlignment="Center"
-                   HorizontalAlignment="Left"/>
+                   HorizontalAlignment="Left"
+                   TextTrimming="CharacterEllipsis"/>
         <TextBlock Text="{Binding DateTimeFulfillment, StringFormat={}Дата и время выполнения: {0}}"
                    Grid.Column="2"
                    Grid.RowSpan="2"

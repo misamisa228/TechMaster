@@ -1,10 +1,14 @@
-﻿using System;
+﻿using MasterPlan.Infrastructure.Commands;
+using MasterPlan.Infrastructure.Commands.Base;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.Entity.Core.Common.CommandTrees.ExpressionBuilder;
 using System.IO.MemoryMappedFiles;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Navigation;
 
 namespace MasterPlan.ViewModels
 {
@@ -44,6 +48,7 @@ namespace MasterPlan.ViewModels
         }
         public Models.Client Client { get { return client; } }
 
+        public RelatedCommand GoBackComand { get; }
         public OrderInfoPgViewModel(Models.Order order) 
         {
             this.order = order;
@@ -60,6 +65,12 @@ namespace MasterPlan.ViewModels
             endTime = order.OrderFulfillment
                 .Select(of => of.EndTime)
                 .FirstOrDefault();
+            GoBackComand = new RelatedCommand(OnGoBackCommandExecuted);
+        }
+
+        private void OnGoBackCommandExecuted(object p)
+        {
+            Infrastructure.Services.FrameNavigationService.NavigationService.GoBack();
         }
     }
 }

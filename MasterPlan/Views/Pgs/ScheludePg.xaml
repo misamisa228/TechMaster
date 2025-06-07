@@ -16,9 +16,11 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <DatePicker SelectedDate="{Binding SelectedDate}"/>
+        <DatePicker SelectedDate="{Binding SelectedDate}"
+                    Margin="10"/>
         <ScrollViewer Grid.Row="1">
-            <ItemsControl ItemsSource="{Binding MastersCardList}">
+            <ItemsControl ItemsSource="{Binding MastersCardList}"
+                          Margin="10">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Expander>
@@ -27,19 +29,21 @@
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition Width="30"/>
                                     </Grid.ColumnDefinitions>
                                     <uc:LongMasterCard DataContext="{Binding}"
                                                        Grid.Column="0"
-                                                       Margin="0 10"
+                                                       Margin="5"
                                                        />
                                     <Button Content="Добавить"
                                             Command="{Binding DataContext.AddOrderToMasterCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                             CommandParameter="{Binding}"
+                                            Margin="5"
                                             Grid.Column="1"/>
                                 </Grid>
                             </Expander.Header>
                             <ItemsControl ItemsSource="{Binding OrderCards}"
-                                     >
+                                          Margin="40 10">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <uc:LongOrderCard DataContext="{Binding}"/>
@@ -66,7 +70,7 @@
                       VerticalAlignment="Center"/>
         <ListBox ItemsSource="{Binding Path=OrdersCardList}"
                  SelectedItem="{Binding SelectedItem}"
-                 Grid.Row="3" Margin="10,10,10,10">
+                 Grid.Row="3" Margin="10">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <uc:LongOrderCard DataContext="{Binding}"/>

@@ -91,7 +91,7 @@ namespace MasterPlan.ViewModels
                 return;
             }
             Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd = new Views.Wnds.AddOrderFulfillmentWnd(this, selectedItem.Order, masterCardViewModel, SelectedDate);
-            addOrderFulfillmentWnd.Show();
+            addOrderFulfillmentWnd.ShowDialog();
         }
         public void ReloadData()
         {

@@ -14,6 +14,7 @@
         </Grid.RowDefinitions>
         <TextBlock Text="{Binding FullName}"
                    VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis"
                    />
         <local:MasterBuzyStatus Grid.Row="1"
                                 DataContext="{Binding Employment}"

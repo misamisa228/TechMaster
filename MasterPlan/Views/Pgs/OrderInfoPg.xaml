@@ -21,26 +21,39 @@
             <ColumnDefinition/>
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
-        <Grid Grid.ColumnSpan="2">
+        <Grid Grid.ColumnSpan="2"
+              Margin="20">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
                 <ColumnDefinition Width="auto"/>
                 <ColumnDefinition Width="auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
+            <Button Command="{Binding GoBackComand}"
+                    Grid.Column="0"
+                    Background="Transparent"
+                    Margin="0" 
+                    Padding="0"
+                    Height="40">
+                <Image Source="/Resources/Icons/LeftArrowIcon.png"/>
+            </Button>
             <TextBlock Text="{Binding Order.ID, StringFormat={}№{0:D9}}"
                        VerticalAlignment="Center"
-                       Style="{StaticResource TBSubHeaderFaded}"/>
+                       Style="{StaticResource TBSubHeaderFaded}" 
+                       Grid.Column="1"/>
             <TextBlock Text="{Binding Order.Date, StringFormat={}{0:dd.MM.yyyy}}"
-                       Grid.Column="1"
+                       Grid.Column="2"
                        VerticalAlignment="Center"
-                       Style="{StaticResource TBSubHeaderFaded}"/>
-            <uc:OrderStatus Grid.Column="2"
+                       Style="{StaticResource TBSubHeaderFaded}" 
+                       />
+            <uc:OrderStatus Grid.Column="3"
                             HorizontalAlignment="Right"
                             DataContext="{Binding OrderStatus}"
+                            Margin="0"
                             />
         </Grid>
         <StackPanel Grid.Row="1"
-                    Margin="10">
+                    Margin="20,20,10,20">
             <TextBlock Text="Информация по клиенту"
                        Style="{StaticResource TBSubHeader}"/>
             <TextBlock Text="{Binding Client.Person.Surname, StringFormat={}Фамилия: {0}}"/>
@@ -54,14 +67,15 @@
         </StackPanel>
         <Rectangle Fill="#E7C6FF"
                    Grid.Row="1"
-                   Margin="10,5,5,5" Panel.ZIndex="-1"/>
+                   Margin="20,20,10,20"
+                   Panel.ZIndex="-1"/>
         <Grid Grid.Row="2"
               Grid.Column="1" Margin="0,0,5,0">
             <Grid.RowDefinitions>
                 <RowDefinition/>
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
-            <StackPanel Margin="10">
+            <StackPanel Margin="10,20,20,20">
                 <TextBlock Text="Информация по технике"
                            Style="{StaticResource TBSubHeader}"/>
                 <TextBlock Text="{Binding Order.ApplianceCategory.Name, StringFormat={}Тип техники: {0}}"/>
@@ -69,9 +83,10 @@
                 <TextBlock Text="{Binding Order.Description, StringFormat={}Описание неисправности: {0}}" 
                            TextWrapping="Wrap"/>
             </StackPanel>
-            <Rectangle Fill="#D0C6FF"
-                       Margin="5" Panel.ZIndex="-1"/>
-            <StackPanel Margin="10"
+            <Rectangle Fill="#E7C6FF"
+                       Margin="10,20,20,20" 
+                       Panel.ZIndex="-1"/>
+            <StackPanel Margin="10,-0.4,20,20"
                         Grid.Row="1"
                         Visibility="{Binding Master, Converter={StaticResource NullToVisibilityConverter}}"
                         >
@@ -85,9 +100,10 @@
                 <TextBlock Text="{Binding EndTime, StringFormat={}Время окончания: {0}}"
                            />
             </StackPanel>
-            <Rectangle Fill="#C6CFFF"
+            <Rectangle Fill="#E7C6FF"
                        Grid.Row="1"
-                       Margin="5" Panel.ZIndex="-1"/>
+                       Margin="10,0,20,20" 
+                       Panel.ZIndex="-1"/>
         </Grid>
         <Rectangle Fill="#FFD6FF"
                    Grid.ColumnSpan="2"

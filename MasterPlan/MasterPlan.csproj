@@ -299,6 +299,8 @@
       <DependentUpon>MasterPlanDBModel.edmx</DependentUpon>
       <LastGenOutput>MasterPlanDBModel.cs</LastGenOutput>
     </Content>
+    <Resource Include="Resources\Icons\LeftArrowIcon.png" />
+    <Resource Include="Resources\Icons\MasterPlanIcon.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

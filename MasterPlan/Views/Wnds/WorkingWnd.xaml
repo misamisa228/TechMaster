@@ -8,6 +8,8 @@
         mc:Ignorable="d"
         Title="МастерПлан" 
         WindowState="Maximized"
+        MinHeight="500"
+        MinWidth="1200"
         Height="700" 
         Width="1300">
     <DockPanel Margin="10">
@@ -19,9 +21,17 @@
                 <ColumnDefinition Width="auto"/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
-            <TextBlock Text="МастерПлан"
-                       Grid.Column="0"
-                       VerticalAlignment="Center"/>
+            <StackPanel Grid.Column="0" 
+                        Orientation="Horizontal"
+                        Margin="20 0"
+                        VerticalAlignment="Center">
+                <Image Source="/Resources/Icons/MasterPlanIcon.png"
+                       Height="50"/>
+                <TextBlock Text="МастерПлан"
+                           Style="{StaticResource TBSubHeader}"
+                           Grid.Column="0"
+                           VerticalAlignment="Bottom"/>
+            </StackPanel>
             <TextBlock Style="{StaticResource TBHeader}"
                        Text="{Binding Path=WorkingWndTitle}"
                        Grid.Column="1"/>
@@ -29,7 +39,7 @@
                        Grid.Column="2"
                        HorizontalAlignment="Right"
                        VerticalAlignment="Center"/>
-            <Rectangle Fill="#C8B6FF"
+            <Rectangle Fill="#E7C6FF"
                        Grid.ColumnSpan="3"
                        Panel.ZIndex="-1"
                        />
@@ -39,7 +49,6 @@
               >
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="0.7*"/>
             </Grid.RowDefinitions>
             <Grid Grid.Row="0"
                   Margin="5">
@@ -59,34 +68,17 @@
                 <Button Content="Расписание"
                         Command="{Binding OpenTimetablePgCommand}"
                         Grid.Row="2"/>
-                <Rectangle Fill="#BDE0FE"
+                <Rectangle Fill="#E7C6FF"
                            Grid.RowSpan="4"
                            Panel.ZIndex="-1"
                            />
 
             </Grid>
-            <Grid Grid.Row="1"
-                  Margin="5">
-                <Grid.RowDefinitions>
-                    <RowDefinition/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                </Grid.RowDefinitions>
-                <Button Content="Изменить"
-                        Margin="15 0"
-                        Grid.Row="1"/>
-                <Button Content="Добавить"
-                        Grid.Row="2"/>
-
-                <Rectangle Fill="#BDE0FE"
-                           Grid.RowSpan="3"
-                           Panel.ZIndex="-1"/>
-
-            </Grid>
-
         </Grid>
         <Grid Margin="5">
-            <Frame x:Name="WorkingSpace" JournalOwnership="UsesParentJournal"
+            <Frame x:Name="WorkingSpace" 
+                   JournalOwnership="OwnsJournal" 
+                   NavigationUIVisibility="Hidden"
                    />
         </Grid>
     </DockPanel>
