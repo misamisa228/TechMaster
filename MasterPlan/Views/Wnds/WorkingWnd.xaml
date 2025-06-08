@@ -62,7 +62,7 @@
                         Command="{Binding OpenOrdersListPgCommand}"
                         Grid.Row="0"/>
                 <Button Content="Расписание"
-                        Command="{Binding OpenTimetablePgCommand}"
+                        Command="{Binding OpenScheludePgCommand}"
                         Grid.Row="1" Margin="15,0,15,15"/>
                 <Rectangle Fill="#E7C6FF"
                            Grid.RowSpan="4"

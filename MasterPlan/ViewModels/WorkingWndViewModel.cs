@@ -27,7 +27,7 @@ namespace MasterPlan.ViewModels
         private ScheludePg TimetablePg { get; set; }
 
         public RelatedCommand OpenOrdersListPgCommand { get; }
-        public RelatedCommand OpenTimetablePgCommand { get; }
+        public RelatedCommand OpenScheludePgCommand { get; }
 
         private void OnOpenOrdersListPgCommandExecuted(object p)
         {
@@ -37,7 +37,7 @@ namespace MasterPlan.ViewModels
 
             FrameNavigationService.NavigateTo(OrdersListPg);
         }
-        private void OnOpenTimetablePgCommandExecuted(object p)
+        private void OnOpenScheludePgCommandExecuted(object p)
         {
                 TimetablePg = new ScheludePg();
             if (FrameNavigationService.Frame.Content == TimetablePg)
@@ -51,7 +51,7 @@ namespace MasterPlan.ViewModels
             Manager.workingWnd = this;
             FrameNavigationService.Frame.Navigate(new OrdersListPg());
             OpenOrdersListPgCommand = new RelatedCommand(OnOpenOrdersListPgCommandExecuted);
-            OpenTimetablePgCommand = new RelatedCommand(OnOpenTimetablePgCommandExecuted);
+            OpenScheludePgCommand = new RelatedCommand(OnOpenScheludePgCommandExecuted);
         }
     }
 }

@@ -166,9 +166,6 @@
     <Compile Include="Views\Wnds\AddOrderFulfillmentWnd.xaml.cs">
       <DependentUpon>AddOrderFulfillmentWnd.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Wnds\LoginWnd.xaml.cs">
-      <DependentUpon>LoginWnd.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Views\Wnds\WorkingWnd.xaml.cs">
       <DependentUpon>WorkingWnd.xaml</DependentUpon>
     </Compile>
@@ -221,10 +218,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Wnds\AddOrderFulfillmentWnd.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\Wnds\LoginWnd.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
