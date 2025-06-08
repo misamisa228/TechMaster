@@ -9,14 +9,14 @@
       d:DataContext="{d:DesignInstance Type=vm:OrdersListViewModel}"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="1000"
-      Title="OrdersListPg">
+      Title="Список заказов">
 
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <uc:SearchBox Margin="0 10"/>
+        <uc:SearchBox Margin="0,0,0,10"/>
         <ListBox ItemsSource="{Binding Path=OrdersCardList}"
                     Grid.Row="1"
                     >

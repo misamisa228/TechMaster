@@ -22,7 +22,7 @@ namespace MasterPlan.Views.Wnds
         public WorkingWnd()
         {
             InitializeComponent();
-            Infrastructure.Services.FrameNavigationService.NavigationService = WorkingSpace;
+            Infrastructure.Services.FrameNavigationService.Frame = WorkingSpace;
             DataContext = new ViewModels.WorkingWndViewModel();
         }
     }

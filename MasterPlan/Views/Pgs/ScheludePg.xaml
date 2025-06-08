@@ -7,7 +7,7 @@
       xmlns:uc="clr-namespace:MasterPlan.Views.UserControls" xmlns:viewmodels="clr-namespace:MasterPlan.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:ScheludeViewModel}"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="ScheludePg">
+      Title="Расписание">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -35,7 +35,7 @@
                                                        Grid.Column="0"
                                                        Margin="5"
                                                        />
-                                    <Button Content="Добавить"
+                                    <Button Content="Назначить"
                                             Command="{Binding DataContext.AddOrderToMasterCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                             CommandParameter="{Binding}"
                                             Margin="5"

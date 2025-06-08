@@ -171,8 +171,7 @@
                     <ControlTemplate.Triggers>
                          <!--Эффект при наведении--> 
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="#D1E9FF"/>
-                            <Setter TargetName="border" Property="BorderBrush" Value="#1E0839"/>
+                            <Setter TargetName="border" Property="Background" Value="#FFD6FF"/>
                         </Trigger>
 
                          <!--Эффект при нажатии--> 
@@ -180,7 +179,6 @@
                             <Setter TargetName="border" Property="Background" Value="#E7C6FF"/>
                             
                         </Trigger>
-                        
                         <!--Эффект при отключении--> 
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="border" Property="Opacity" Value="0.5"/>
@@ -193,55 +191,6 @@
     <Style TargetType="Button"
            BasedOn="{StaticResource BtnBase}">
     </Style>
-    <Style x:Key="FilterBtn" TargetType="Button">
-        <Setter Property="Margin" Value="20 10"/>
-        <Setter Property="Background">
-            <Setter.Value>
-                <ImageBrush ImageSource="/Resources/Icons/filterNormal.png" Stretch="Uniform" />
-            </Setter.Value>
-        </Setter>
-        <Setter Property="Width" Value="50"/>
-        <Setter Property="Height" Value="50"/>
-        <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border x:Name="border" 
-                            Background="{TemplateBinding Background}"
-                            >
-                        <ContentPresenter Margin="{TemplateBinding Padding}"
-                                          HorizontalAlignment="Center"
-                                          VerticalAlignment="Center"/>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <!--Эффект при наведении-->
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background">
-                                <Setter.Value>
-                                    <ImageBrush ImageSource="/Resources/Icons/filterHover.png" Stretch="Uniform"/>
-                                </Setter.Value>
-                            </Setter>
-                        </Trigger>
-
-                        <!--Эффект при нажатии-->
-                        <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="border" Property="Background">
-                                <Setter.Value>
-                                    <ImageBrush ImageSource="/Resources/Icons/filterPressed.png" Stretch="Uniform"/>
-                                </Setter.Value>
-                            </Setter>
-                        </Trigger>
-
-                        <!--Эффект при отключении-->
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="border" Property="Opacity" Value="0.5"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
     <Style TargetType="Rectangle">
         <Setter Property="RadiusX" Value="10"/>
         <Setter Property="RadiusY" Value="10"/>
@@ -279,13 +228,14 @@
                                 <ToggleButton x:Name="PART_Button"
                                               Grid.Column="1"
                                               Width="30"
+                                              Height="30"
                                               Focusable="False"
                                               Background="Transparent"
                                               BorderThickness="0"
-                                              Margin="0"
+                                              Margin="10 0"
                                               IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
-                                            <Image Source="/Resources/Icons/filterHover.png"
-                                                    Width="16" Height="16"/>
+                                            <Image Source="/Resources/Icons/CalendarIcon.png"
+                                                    Width="30" Height="30"/>
                                 </ToggleButton>
                                 <Rectangle Grid.ColumnSpan="2"
                                            Panel.ZIndex="-1"

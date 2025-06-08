@@ -1,5 +1,6 @@
 ﻿using MasterPlan.Infrastructure.Commands;
 using MasterPlan.Infrastructure.Commands.Base;
+using MasterPlan.Infrastructure.Services;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -8,6 +9,7 @@ using System.IO.MemoryMappedFiles;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Controls;
 using System.Windows.Navigation;
 
 namespace MasterPlan.ViewModels
@@ -70,7 +72,8 @@ namespace MasterPlan.ViewModels
 
         private void OnGoBackCommandExecuted(object p)
         {
-            Infrastructure.Services.FrameNavigationService.NavigationService.GoBack();
+            FrameNavigationService.Frame.GoBack();
+            Manager.workingWnd.WorkingWndTitle = FrameNavigationService.PreviousPage.Title;
         }
     }
 }

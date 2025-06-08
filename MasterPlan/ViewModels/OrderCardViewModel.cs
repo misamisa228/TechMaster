@@ -1,15 +1,16 @@
 ﻿using MasterPlan.Infrastructure.Commands;
 using MasterPlan.Infrastructure.Services;
+using MasterPlan.ViewModels.Base;
 using MasterPlan.Views.Pgs;
 using MasterPlan.Views.Wnds;
-using MasterPlan.ViewModels.Base;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Controls;
 using System.Windows.Navigation;
-using System.Diagnostics;
 
 namespace MasterPlan.ViewModels
 {
@@ -70,7 +71,9 @@ namespace MasterPlan.ViewModels
 
         private void OnOpenOrderInfoPgCommandExecuted(object p)
         {
-            FrameNavigationService.NavigationService.Navigate(new OrderInfoPg(new OrderInfoPgViewModel(order)));
+            FrameNavigationService.NavigateTo(new OrderInfoPg(new OrderInfoPgViewModel(order)));
+            //FrameNavigationService.Frame.Navigate(new OrderInfoPg(new OrderInfoPgViewModel(order)));
+            //Manager.workingWnd.WorkingWndTitle = ;
         }
         public OrderCardViewModel(Models.Order order)
         {

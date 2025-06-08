@@ -8,8 +8,9 @@
         mc:Ignorable="d"
         AllowsTransparency="True"
         Background="Transparent"
-        Title="AddOrderFulfillmentWnd" Height="360" Width="580"
+        Title="Назначение заказа" Height="470" Width="580"
         ResizeMode="NoResize"
+        Icon="/Resources/Icons/MasterPlanIcon.png"
         WindowStartupLocation="CenterScreen" 
         WindowStyle="None">
     <Border Background="#FFD6FF" 
@@ -19,6 +20,7 @@
             Padding="10">
         <Grid>
             <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
                 <RowDefinition Height="2*"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
@@ -28,40 +30,49 @@
                 <ColumnDefinition/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
+            <TextBlock Text="Назначение заказа"
+                       HorizontalAlignment="Center"
+                       Style="{StaticResource TBSubHeader}"
+                       Grid.ColumnSpan="2"
+                       Margin="20"/>
+            <Rectangle Fill="#E7C6FF"
+                       Grid.ColumnSpan="2"
+                       Panel.ZIndex="-1"
+                       Margin="10"/>
             <uc:ShortMasterCard DataContext="{Binding MasterCardViewModel}"
                                 Grid.Column="0"
-                                Grid.Row="0"
+                                Grid.Row="1"
                                 Margin="10"/>
             <uc:ShortOrderCard DataContext="{Binding OrderCardViewModel}"
                                Grid.Column="1"
-                               Grid.Row="0"
+                               Grid.Row="1"
                                Margin="10"/>
             <DatePicker Grid.Column="0" 
-                        Grid.Row="1"
+                        Grid.Row="2"
                         Grid.ColumnSpan="2"
                         SelectedDate="{Binding DateFulfillment}"
                         VerticalAlignment="Center"
                         Margin="10"/>
             <TextBox Grid.Column="0" 
-                     Grid.Row="2"
+                     Grid.Row="3"
                      Tag="Введите время начала..."
                      Text="{Binding StartTime, StringFormat={}{0:hh\\:mm}}"
                      VerticalAlignment="Center"
                      Margin="10"/>
             <TextBox Grid.Column="1"
-                     Grid.Row="2"
+                     Grid.Row="3"
                      Tag="Введите время окончания..."
                      Text="{Binding EndTime, StringFormat={}{0:hh\\:mm}}"
                      VerticalAlignment="Center"
                      Margin="10"/>
             <Button Content="Отмена"
                     Grid.Column="0"
-                    Grid.Row="3"
+                    Grid.Row="4"
                     Command="{Binding CancelCommand}"
                     HorizontalAlignment="Left"/>
-            <Button Content="Добавить запись"
+            <Button Content="Подтвердить"
                     Grid.Column="1"
-                    Grid.Row="3"
+                    Grid.Row="4"
                     Command="{Binding AddCommand}"
                     HorizontalAlignment="Right"/>
         </Grid>

@@ -73,6 +73,7 @@
     <Compile Include="Infrastructure\Commands\RelatedCommand.cs" />
     <Compile Include="Infrastructure\Services\EFDataService.cs" />
     <Compile Include="Infrastructure\Services\FrameNavigationService.cs" />
+    <Compile Include="Infrastructure\Services\Manager.cs" />
     <Compile Include="Infrastructure\Services\NullToVisibilityConverters.cs" />
     <Compile Include="Models\ApplianceCategory.cs">
       <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
@@ -132,9 +133,6 @@
     <Compile Include="ViewModels\OrdersListViewModel.cs" />
     <Compile Include="ViewModels\ScheludeViewModel.cs" />
     <Compile Include="ViewModels\WorkingWndViewModel.cs" />
-    <Compile Include="Views\Pgs\MastersListPg.xaml.cs">
-      <DependentUpon>MastersListPg.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Views\Pgs\OrderInfoPg.xaml.cs">
       <DependentUpon>OrderInfoPg.xaml</DependentUpon>
     </Compile>
@@ -178,10 +176,6 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="Views\Pgs\MastersListPg.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Views\Pgs\OrderInfoPg.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -281,11 +275,6 @@
     <Resource Include="Resources\Icons\SearchIcon.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Resources\Icons\filterHover.png" />
-    <Resource Include="Resources\Icons\filterNormal.png" />
-    <Resource Include="Resources\Icons\filterPressed.png" />
-  </ItemGroup>
-  <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
@@ -299,6 +288,7 @@
       <DependentUpon>MasterPlanDBModel.edmx</DependentUpon>
       <LastGenOutput>MasterPlanDBModel.cs</LastGenOutput>
     </Content>
+    <Resource Include="Resources\Icons\CalendarIcon.png" />
     <Resource Include="Resources\Icons\LeftArrowIcon.png" />
     <Resource Include="Resources\Icons\MasterPlanIcon.png" />
   </ItemGroup>

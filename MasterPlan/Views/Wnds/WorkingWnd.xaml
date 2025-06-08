@@ -7,6 +7,7 @@
         xmlns:vm="clr-namespace:MasterPlan.ViewModels" d:DataContext="{d:DesignInstance Type=vm:WorkingWndViewModel}"
         mc:Ignorable="d"
         Title="МастерПлан" 
+        Icon="/Resources/Icons/MasterPlanIcon.png"
         WindowState="Maximized"
         MinHeight="500"
         MinWidth="1200"
@@ -55,19 +56,14 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="auto"/>
                     <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
                     <RowDefinition/>
                 </Grid.RowDefinitions>
                 <Button Content="Заказы"
                         Command="{Binding OpenOrdersListPgCommand}"
                         Grid.Row="0"/>
-                <Button Content="Мастера"
-                        Command="{Binding OpenMastersListPgCommand}"
-                        Margin="15 0"
-                        Grid.Row="1"/>
                 <Button Content="Расписание"
                         Command="{Binding OpenTimetablePgCommand}"
-                        Grid.Row="2"/>
+                        Grid.Row="1" Margin="15,0,15,15"/>
                 <Rectangle Fill="#E7C6FF"
                            Grid.RowSpan="4"
                            Panel.ZIndex="-1"

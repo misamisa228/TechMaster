@@ -8,7 +8,7 @@
       xmlns:services="clr-namespace:MasterPlan.Infrastructure.Services"
       mc:Ignorable="d" 
       d:DesignHeight="700" d:DesignWidth="1300"
-      Title="OrderInfoPg">
+      Title="Заказ">
     <Page.Resources>
         <services:NullToVisibilityConverters x:Key="NullToVisibilityConverter"/>
     </Page.Resources>
@@ -22,7 +22,7 @@
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <Grid Grid.ColumnSpan="2"
-              Margin="20">
+              Margin="20,20,20,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="auto"/>
                 <ColumnDefinition Width="auto"/>
@@ -34,7 +34,7 @@
                     Background="Transparent"
                     Margin="0" 
                     Padding="0"
-                    Height="40">
+                    Height="30">
                 <Image Source="/Resources/Icons/LeftArrowIcon.png"/>
             </Button>
             <TextBlock Text="{Binding Order.ID, StringFormat={}№{0:D9}}"
@@ -70,12 +70,13 @@
                    Margin="20,20,10,20"
                    Panel.ZIndex="-1"/>
         <Grid Grid.Row="2"
-              Grid.Column="1" Margin="0,0,5,0">
+              Grid.Column="1"
+              Margin="10,20,20,20">
             <Grid.RowDefinitions>
                 <RowDefinition/>
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
-            <StackPanel Margin="10,20,20,20">
+            <StackPanel>
                 <TextBlock Text="Информация по технике"
                            Style="{StaticResource TBSubHeader}"/>
                 <TextBlock Text="{Binding Order.ApplianceCategory.Name, StringFormat={}Тип техники: {0}}"/>
@@ -84,11 +85,10 @@
                            TextWrapping="Wrap"/>
             </StackPanel>
             <Rectangle Fill="#E7C6FF"
-                       Margin="10,20,20,20" 
                        Panel.ZIndex="-1"/>
-            <StackPanel Margin="10,-0.4,20,20"
-                        Grid.Row="1"
-                        Visibility="{Binding Master, Converter={StaticResource NullToVisibilityConverter}}"
+            <StackPanel Grid.Row="1"
+                        Margin="0,20,0,0"
+                        Visibility="{Binding Master, Converter={StaticResource NullToVisibilityConverter}}" 
                         >
                 <TextBlock Text="Выполнение заказа"
                            Style="{StaticResource TBSubHeader}"/>
@@ -102,7 +102,8 @@
             </StackPanel>
             <Rectangle Fill="#E7C6FF"
                        Grid.Row="1"
-                       Margin="10,0,20,20" 
+                       Margin="0,20,0,0" 
+                       Visibility="{Binding Master, Converter={StaticResource NullToVisibilityConverter}}"
                        Panel.ZIndex="-1"/>
         </Grid>
         <Rectangle Fill="#FFD6FF"

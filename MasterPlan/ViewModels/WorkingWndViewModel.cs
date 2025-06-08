@@ -1,13 +1,15 @@
 ﻿using MasterPlan.Infrastructure.Commands;
 using MasterPlan.Infrastructure.Services;
-using MasterPlan.Views.Pgs;
+using MasterPlan.Models;
 using MasterPlan.ViewModels.Base;
+using MasterPlan.Views.Pgs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Navigation;
 
@@ -21,45 +23,33 @@ namespace MasterPlan.ViewModels
             get { return _workingWndTitle; }
             set { Set(ref _workingWndTitle, value);}
         }
-        private MastersListPg MastersListPg { get; set; }
         private OrdersListPg OrdersListPg { get; set; }
         private ScheludePg TimetablePg { get; set; }
 
-        public RelatedCommand OpenMastersListPgCommand { get; }
         public RelatedCommand OpenOrdersListPgCommand { get; }
         public RelatedCommand OpenTimetablePgCommand { get; }
 
-        private void OnOpenMastersListPgCommandExecuted(object p)
-        {
-                MastersListPg = new MastersListPg();
-            if (FrameNavigationService.NavigationService.Content == MastersListPg)
-                return;
-            FrameNavigationService.NavigationService.Navigate(MastersListPg);
-            WorkingWndTitle = "Список мастеров";
-        }
         private void OnOpenOrdersListPgCommandExecuted(object p)
         {
                 OrdersListPg = new OrdersListPg();
-            if (FrameNavigationService.NavigationService.Content == OrdersListPg)
+            if (FrameNavigationService.Frame.Content == OrdersListPg)
                 return;
 
-            FrameNavigationService.NavigationService.Navigate(OrdersListPg);
-            WorkingWndTitle = "Список заказов";
+            FrameNavigationService.NavigateTo(OrdersListPg);
         }
         private void OnOpenTimetablePgCommandExecuted(object p)
         {
                 TimetablePg = new ScheludePg();
-            if (FrameNavigationService.NavigationService.Content == TimetablePg)
+            if (FrameNavigationService.Frame.Content == TimetablePg)
                 return;
 
-            FrameNavigationService.NavigationService.Navigate(TimetablePg);
-            WorkingWndTitle = "Расписание";
+            FrameNavigationService.NavigateTo(TimetablePg);
         }
 
         public WorkingWndViewModel()
         {
-            FrameNavigationService.NavigationService.Navigate(new OrdersListPg());
-            OpenMastersListPgCommand = new RelatedCommand(OnOpenMastersListPgCommandExecuted);
+            Manager.workingWnd = this;
+            FrameNavigationService.Frame.Navigate(new OrdersListPg());
             OpenOrdersListPgCommand = new RelatedCommand(OnOpenOrdersListPgCommandExecuted);
             OpenTimetablePgCommand = new RelatedCommand(OnOpenTimetablePgCommandExecuted);
         }

@@ -12,6 +12,19 @@ namespace MasterPlan.Infrastructure.Services
 {
     internal class FrameNavigationService
     {
-        public static Frame NavigationService { get; set; }
+        public static Frame Frame { get; set; }
+        private static Page previousPage;
+        public static Page PreviousPage => previousPage;
+        //public static void SetFrame(Frame setFrame)
+        //{
+        //    frame = setFrame;
+        //}
+
+        public static void NavigateTo(Page newPage)
+        {
+            Manager.workingWnd.WorkingWndTitle = newPage.Title;
+            previousPage = Frame.Content as Page;
+            Frame.Navigate(newPage);
+        }
     }
 }
