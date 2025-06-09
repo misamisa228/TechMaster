@@ -11,7 +11,7 @@ namespace MasterPlan.Infrastructure.Services
 {
     public class NullToVisibilityConverters : IValueConverter
     {
-        public bool Invert { get; set; } = false;
+        private bool Invert { get; set; } = false;
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
@@ -56,6 +56,26 @@ namespace MasterPlan.Infrastructure.Services
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotImplementedException();
+        }
+    }
+    public class BooleanToVisibilityConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            bool flag = false;
+
+            if (value is bool)
+                flag = (bool)value;
+
+            if (parameter != null && parameter.ToString().ToLower() == "false")
+                flag = !flag;
+
+            return flag ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return (value is Visibility visibility) && visibility == Visibility.Visible;
         }
     }
 }

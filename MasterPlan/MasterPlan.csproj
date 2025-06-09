@@ -130,14 +130,10 @@
     <Compile Include="ViewModels\MasterCardViewModel.cs" />
     <Compile Include="ViewModels\OrderCardViewModel.cs" />
     <Compile Include="ViewModels\OrderInfoPgViewModel.cs" />
-    <Compile Include="ViewModels\OrdersListViewModel.cs" />
     <Compile Include="ViewModels\ScheludeViewModel.cs" />
     <Compile Include="ViewModels\WorkingWndViewModel.cs" />
     <Compile Include="Views\Pgs\OrderInfoPg.xaml.cs">
       <DependentUpon>OrderInfoPg.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\Pgs\OrdersListPg.xaml.cs">
-      <DependentUpon>OrdersListPg.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Pgs\ScheludePg.xaml.cs">
       <DependentUpon>ScheludePg.xaml</DependentUpon>
@@ -174,10 +170,6 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="Views\Pgs\OrderInfoPg.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\Pgs\OrdersListPg.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

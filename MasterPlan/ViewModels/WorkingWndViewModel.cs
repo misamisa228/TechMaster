@@ -17,26 +17,16 @@ namespace MasterPlan.ViewModels
 {
     internal class WorkingWndViewModel : BaseViewModel
     {
-        private string _workingWndTitle = "Список заказов";
+        private string _workingWndTitle = "Расписание";
         public string WorkingWndTitle
         {
             get { return _workingWndTitle; }
             set { Set(ref _workingWndTitle, value);}
         }
-        private OrdersListPg OrdersListPg { get; set; }
         private ScheludePg TimetablePg { get; set; }
 
-        public RelatedCommand OpenOrdersListPgCommand { get; }
         public RelatedCommand OpenScheludePgCommand { get; }
 
-        private void OnOpenOrdersListPgCommandExecuted(object p)
-        {
-                OrdersListPg = new OrdersListPg();
-            if (FrameNavigationService.Frame.Content == OrdersListPg)
-                return;
-
-            FrameNavigationService.NavigateTo(OrdersListPg);
-        }
         private void OnOpenScheludePgCommandExecuted(object p)
         {
                 TimetablePg = new ScheludePg();
@@ -49,8 +39,7 @@ namespace MasterPlan.ViewModels
         public WorkingWndViewModel()
         {
             Manager.workingWnd = this;
-            FrameNavigationService.Frame.Navigate(new OrdersListPg());
-            OpenOrdersListPgCommand = new RelatedCommand(OnOpenOrdersListPgCommandExecuted);
+            FrameNavigationService.Frame.Navigate(new ScheludePg());
             OpenScheludePgCommand = new RelatedCommand(OnOpenScheludePgCommandExecuted);
         }
     }

@@ -14,7 +14,7 @@
         WindowStartupLocation="CenterScreen" 
         WindowStyle="None">
     <Border Background="#FFD6FF" 
-            BorderBrush="#E7C6FF"
+            BorderBrush="#1E0839"
             BorderThickness="1"
             CornerRadius="10" 
             Padding="10">

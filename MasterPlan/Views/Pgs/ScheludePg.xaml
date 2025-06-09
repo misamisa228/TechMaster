@@ -5,10 +5,14 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:MasterPlan.Views.Pgs"
       xmlns:uc="clr-namespace:MasterPlan.Views.UserControls" xmlns:viewmodels="clr-namespace:MasterPlan.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:ScheludeViewModel}"
+      xmlns:converters="clr-namespace:MasterPlan.Infrastructure.Services"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="Расписание">
 
+    <Page.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Page.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
@@ -19,48 +23,66 @@
         <DatePicker SelectedDate="{Binding SelectedDate}"
                     Margin="10"/>
         <ScrollViewer Grid.Row="1">
-            <ItemsControl ItemsSource="{Binding MastersCardList}"
-                          Margin="10">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Expander>
-                            <Expander.Header>
-                                <Grid Width="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ActualWidth}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="auto"/>
-                                        <ColumnDefinition Width="30"/>
-                                    </Grid.ColumnDefinitions>
-                                    <uc:LongMasterCard DataContext="{Binding}"
-                                                       Grid.Column="0"
-                                                       Margin="5"
-                                                       />
-                                    <Button Content="Назначить"
-                                            Command="{Binding DataContext.AddOrderToMasterCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                                            CommandParameter="{Binding}"
-                                            Margin="5"
-                                            Grid.Column="1"/>
+            <Grid>
+                <ItemsControl ItemsSource="{Binding MastersCardList}"
+                              x:Name="MastersList"
+                              Margin="10">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Expander>
+                                <Expander.Header>
+                                    <Grid Width="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=ActualWidth}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition Width="30"/>
+                                        </Grid.ColumnDefinitions>
+                                        <uc:LongMasterCard DataContext="{Binding}"
+                                                           Grid.Column="0"
+                                                           Margin="5"
+                                                           />
+                                        <Button Content="Назначить"
+                                                Command="{Binding DataContext.AddOrderToMasterCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                CommandParameter="{Binding}"
+                                                Margin="5"
+                                                Grid.Column="1"/>
+                                    </Grid>
+                                </Expander.Header>
+                                <Grid>
+                                    <ItemsControl ItemsSource="{Binding OrderCards}"
+                                                  x:Name="OrdersList"
+                                                  Margin="40 10">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <uc:LongOrderCard DataContext="{Binding}"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="Нет назначенных заказов"
+                                               HorizontalAlignment="Center"
+                                               Visibility="{Binding ElementName=OrdersList,
+                                                            Path=HasItems,
+                                                            Converter={StaticResource BooleanToVisibilityConverter}, 
+                                                            ConverterParameter=False}"/>
                                 </Grid>
-                            </Expander.Header>
-                            <ItemsControl ItemsSource="{Binding OrderCards}"
-                                          Margin="40 10">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <uc:LongOrderCard DataContext="{Binding}"/>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </Expander>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel/>
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-            </ItemsControl>
+                            </Expander>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+                <TextBlock Text="Нет мастеров"
+                                           HorizontalAlignment="Center"
+                                           Visibility="{Binding ElementName=MastersList,
+                                                        Path=HasItems,
+                                                        Converter={StaticResource BooleanToVisibilityConverter}, 
+                                                        ConverterParameter=False}"/>
+            </Grid>
         </ScrollViewer>
-        <Rectangle Fill="#FFD6FF"
+        <Rectangle Fill="#FCE0FC"
                    Grid.Row="0"
                    Panel.ZIndex="-1" Grid.RowSpan="2"/>
         <GridSplitter Grid.Row="2"
@@ -68,16 +90,26 @@
                       Height="10"
                       HorizontalAlignment="Stretch"
                       VerticalAlignment="Center"/>
-        <ListBox ItemsSource="{Binding Path=OrdersCardList}"
-                 SelectedItem="{Binding SelectedItem}"
-                 Grid.Row="3" Margin="10">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <uc:LongOrderCard DataContext="{Binding}"/>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-        <Rectangle Fill="#FFD6FF"
+        <Grid Grid.Row="3">
+            <ListBox ItemsSource="{Binding Path=OrdersCardList}"
+                     SelectedItem="{Binding SelectedItem}"
+                     x:Name="FreeOrdersList"
+                     Grid.Row="3" Margin="10">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <uc:LongOrderCard DataContext="{Binding}"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Text="Нет свободных заказов"
+                                           HorizontalAlignment="Center"
+                                           Visibility="{Binding ElementName=FreeOrdersList,
+                                                        Path=HasItems,
+                                                        Converter={StaticResource BooleanToVisibilityConverter}, 
+                                                        ConverterParameter=False}"/>
+
+        </Grid>
+        <Rectangle Fill="#FCE0FC"
                    Grid.Row="2"
                    Panel.ZIndex="-1" Margin="0,10,0,0" Grid.RowSpan="2"/>
     </Grid>

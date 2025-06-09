@@ -65,7 +65,7 @@
             <TextBlock Text="{Binding Client.Person.House, StringFormat={}Номер дома: {0}}"/>
             <TextBlock Text="{Binding Client.Person.Apartment, StringFormat={}Номер квартиры: {0}}"/>
         </StackPanel>
-        <Rectangle Fill="#E7C6FF"
+        <Rectangle Fill="#E3C5FA"
                    Grid.Row="1"
                    Margin="20,20,10,20"
                    Panel.ZIndex="-1"/>
@@ -84,7 +84,7 @@
                 <TextBlock Text="{Binding Order.Description, StringFormat={}Описание неисправности: {0}}" 
                            TextWrapping="Wrap"/>
             </StackPanel>
-            <Rectangle Fill="#E7C6FF"
+            <Rectangle Fill="#E3C5FA"
                        Panel.ZIndex="-1"/>
             <StackPanel Grid.Row="1"
                         Margin="0,20,0,0"
@@ -100,13 +100,13 @@
                 <TextBlock Text="{Binding EndTime, StringFormat={}Время окончания: {0}}"
                            />
             </StackPanel>
-            <Rectangle Fill="#E7C6FF"
+            <Rectangle Fill="#E3C5FA"
                        Grid.Row="1"
                        Margin="0,20,0,0" 
                        Visibility="{Binding Master, Converter={StaticResource NullToVisibilityConverter}}"
                        Panel.ZIndex="-1"/>
         </Grid>
-        <Rectangle Fill="#FFD6FF"
+        <Rectangle Fill="#FCE0FC"
                    Grid.ColumnSpan="2"
                    Grid.RowSpan="2"
                    Panel.ZIndex="-2"
