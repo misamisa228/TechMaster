@@ -17,7 +17,7 @@ namespace MasterPlan.ViewModels
 {
     internal class WorkingWndViewModel : BaseViewModel
     {
-        private string _workingWndTitle = "Список заказов";
+        private string _workingWndTitle = "Расписание";
         public string WorkingWndTitle
         {
             get { return _workingWndTitle; }
@@ -49,7 +49,7 @@ namespace MasterPlan.ViewModels
         public WorkingWndViewModel()
         {
             Manager.workingWnd = this;
-            FrameNavigationService.Frame.Navigate(new OrdersListPg());
+            FrameNavigationService.Frame.Navigate(new ScheludePg());
             OpenOrdersListPgCommand = new RelatedCommand(OnOpenOrdersListPgCommandExecuted);
             OpenScheludePgCommand = new RelatedCommand(OnOpenScheludePgCommandExecuted);
         }

@@ -132,6 +132,7 @@
     <Compile Include="ViewModels\OrderInfoPgViewModel.cs" />
     <Compile Include="ViewModels\OrdersListViewModel.cs" />
     <Compile Include="ViewModels\ScheludeViewModel.cs" />
+    <Compile Include="ViewModels\SearchViewModel.cs" />
     <Compile Include="ViewModels\WorkingWndViewModel.cs" />
     <Compile Include="Views\Pgs\OrderInfoPg.xaml.cs">
       <DependentUpon>OrderInfoPg.xaml</DependentUpon>

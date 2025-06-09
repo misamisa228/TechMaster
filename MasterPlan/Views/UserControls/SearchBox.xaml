@@ -26,7 +26,9 @@
                  Background="#FFD6FF"
                  Tag="Введите запрос..."
                  Style="{StaticResource TBXSearch}"
-                 />
+                 >
+            
+        </TextBox>
         <Rectangle Grid.ColumnSpan="3"
                    Fill="#FFD6FF"
                    Panel.ZIndex="-1"
