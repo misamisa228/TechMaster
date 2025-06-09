@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Data;
 
 namespace MasterPlan.ViewModels
 {
@@ -108,42 +109,12 @@ namespace MasterPlan.ViewModels
             {
                 errors.AppendLine("Заказа не существует");
             }
-            if (dateFulfillmment == null)
-            {
-                errors.AppendLine("Дата выполнения не указана");
-            }
-            if (dateFulfillmment == null)
-            {
-                errors.AppendLine("Дата начала выполнения не указана");
-            }
-            if (startTime == null)
-            {
-                errors.AppendLine("Время начала выполнения не указана");
-            }
-            if (endTime == null)
-            {
-                errors.AppendLine("Время окончания выполнения не указана");
-            }
-            if (endTime <= startTime)
-            {
-                errors.AppendLine("Время начала больше или равно времени окончания выполнения");
-            }
-            if (dateFulfillmment < order.Date)
-            {
-                errors.AppendLine("Дата начала выполнения меньше даты регистрации заказа");
-            }
-            if ((dateFulfillmment + startTime) < DateTime.Now)
-            {
-                errors.AppendLine("Дата начала выполнения меньше текущей даты");
-            }
-            if (startTime < WorkingDay.StartWorkingDay)
-            {
-                errors.AppendLine("Начало рабочего дня - 10:00");
-            }
-            if (endTime > WorkingDay.EndWorkingDay)
-            {
-                errors.AppendLine("Конец рабочего дня - 22:00");
-            }
+            errors = DateTimeValidation(
+                errors, order.Date, 
+                dateFulfillmment, 
+                startTime, endTime, 
+                WorkingDay.StartWorkingDay, 
+                WorkingDay.EndWorkingDay);
             DateTime selectedOrderStartTime = dateFulfillmment + startTime;
             DateTime selectedOrderEndTime = dateFulfillmment + endTime;
 
@@ -178,6 +149,74 @@ namespace MasterPlan.ViewModels
             if (masterEmployment.EmploymentValue > 90)
             {
                 errors.AppendLine("Загруженность мастера превышает 90%");
+            }
+            return errors;
+        }
+        private StringBuilder DateTimeValidation(
+            StringBuilder errors,
+            object orderDateObj,
+            object dateFulfillmentObj, 
+            object startTimeObj,
+            object endTimeObj,
+            object startWorkingDayObj,
+            object endWorkingDayObj)
+        {
+            DateTime dateFulfillment = DateTime.MinValue;
+            TimeSpan startTime = TimeSpan.Zero;
+            TimeSpan endTime = TimeSpan.Zero;
+            TimeSpan startWorkingDay = TimeSpan.Zero;
+            TimeSpan endWorkingDay = TimeSpan.Zero;
+            DateTime orderDate = DateTime.MinValue;
+
+            if (!DateTime.TryParse(dateFulfillmentObj.ToString(), out dateFulfillment))
+            {
+                errors.AppendLine("Неверный формат ввода даты выполнения. Формат: ДД.ММ.ГГГГ");
+                return errors;
+            }
+            if (!TimeSpan.TryParse(startTimeObj.ToString(), out startTime))
+            {
+                errors.AppendLine("Неверный формат ввода времени начала. Формат: ЧЧ.ММ");
+                return errors;
+            }
+            if (!TimeSpan.TryParse(endTimeObj.ToString(), out endTime))
+            {
+                errors.AppendLine("Неверный формат ввода времени начала. Формат: ЧЧ.ММ");
+                return errors;
+            }
+            if (!TimeSpan.TryParse(startWorkingDayObj.ToString(), out startWorkingDay))
+            {
+                errors.AppendLine("Неверный формат ввода времени начала рабочего дня. Формат: ЧЧ.ММ");
+                return errors;
+            }
+            if (!TimeSpan.TryParse(endWorkingDayObj.ToString(), out endWorkingDay))
+            {
+                errors.AppendLine("Неверный формат ввода времени окончания рабочего дня. Формат: ЧЧ.ММ");
+                return errors;
+            }
+            if (!DateTime.TryParse(orderDateObj.ToString(), out orderDate))
+            {
+                errors.AppendLine("Неверный формат ввода даты заказа. Формат: ДД.ММ.ГГГГ");
+                return errors;
+            }
+            if (endTime <= startTime)
+            {
+                errors.AppendLine("Время начала больше или равно времени окончания выполнения");
+            }
+            if (dateFulfillment < orderDate)
+            {
+                errors.AppendLine("Дата начала выполнения меньше даты регистрации заказа");
+            }
+            if ((dateFulfillment + startTime) < DateTime.Now)
+            {
+                errors.AppendLine("Дата начала выполнения меньше текущей даты");
+            }
+            if (startTime < startWorkingDay)
+            {
+                errors.AppendLine("Начало рабочего дня - 10:00");
+            }
+            if (endTime > endWorkingDay)
+            {
+                errors.AppendLine("Конец рабочего дня - 22:00");
             }
             return errors;
         }
