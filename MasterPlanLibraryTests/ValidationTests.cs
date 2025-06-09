@@ -15,12 +15,11 @@ namespace MasterPlanLibrary.Tests
         public void DateTimeValidationTest_CorrectDatа_ZeroErrors()
         {
             //arrange
+            DateTime orderDate = new DateTime(2025,06,09);
+            TimeSpan startWorkingDay = new TimeSpan(10, 0, 0);
+            TimeSpan endWorkingDay = new TimeSpan(22, 0, 0);
+            
             List<int> codes = new List<int>();
-            
-            object orderDate = new DateTime(2025,06,09);
-            object startWorkingDay = new TimeSpan(10, 0, 0);
-            object endWorkingDay = new TimeSpan(22, 0, 0);
-            
             object dateFulfillment = new DateTime (2025, 06, 30);
             object startTime = new TimeSpan(10,10,0);
             object endTime = new TimeSpan(12, 0, 0);
@@ -42,126 +41,75 @@ namespace MasterPlanLibrary.Tests
         }
 
         [TestMethod()]
-        public void DateTimeValidationTest_IncorrectDate_Errors05()
+        public void DateTimeValidationTest_DateFulfillmentEarlierOrderDate_Error2()
         {
             //arrange
-            List<int> codes = new List<int>(){0,5};
-            object orderDate = 1234;
-            object dateFulfillment = "qwerty";
-            object startTime = new TimeSpan(10, 10, 0);
-            object endTime = new TimeSpan(12, 0, 0);
-            object startWorkingDay = new TimeSpan(10, 0, 0);
-            object endWorkingDay = new TimeSpan(22, 0, 0);
+            DateTime orderDate = new DateTime(2025, 06, 09);
+            TimeSpan startWorkingDay = new TimeSpan(10, 0, 0);
+            TimeSpan endWorkingDay = new TimeSpan(22, 0, 0);
 
-            //act
-            StringBuilder errors = new StringBuilder();
-            List<int> errorsCode = Validation.DateTimeValidation(
-                errors,
-                orderDate,
-                dateFulfillment,
-                startTime,
-                endTime,
-                startWorkingDay,
-                endWorkingDay
-                );
-
-            //assert
-            Assert.IsTrue(errorsCode.SequenceEqual(codes));
-        }
-
-        [TestMethod()]
-        public void DateTimeValidationTest_IncorrectTime_Errors1234()
-        {
-            //arrange
-            List<int> codes = new List<int>(){1, 2, 3, 4};
-            object orderDate = new DateTime(2025, 06, 09);
-            object dateFulfillment = new DateTime(2025, 06, 30);
-            object startTime = "десять часов";
-            object endTime = 12.12;
-            object startWorkingDay = "10,120";
-            object endWorkingDay = "10.10.2025";
-
-            //act
-            StringBuilder errors = new StringBuilder();
-            List<int> errorsCode = Validation.DateTimeValidation(
-                errors,
-                orderDate,
-                dateFulfillment,
-                startTime,
-                endTime,
-                startWorkingDay,
-                endWorkingDay
-                );
-
-            //assert
-            Assert.IsTrue(errorsCode.SequenceEqual(codes));
-        }
-
-        [TestMethod()]
-        public void DateTimeValidationTest_OrderDateLaterDateNow_6Error()
-        {
-            //arrange
-            List<int> codes = new List<int>(){6};
-            object orderDate = new DateTime(2025, 06, 29);
-            object dateFulfillment = new DateTime(2025, 06, 30);
-            object startTime = new TimeSpan(10, 10, 0);
-            object endTime = new TimeSpan(12, 0, 0);
-            object startWorkingDay = new TimeSpan(10, 0, 0);
-            object endWorkingDay = new TimeSpan(22, 0, 0);
-
-            //act
-            StringBuilder errors = new StringBuilder();
-            List<int> errorsCode = Validation.DateTimeValidation(
-                errors,
-                orderDate,
-                dateFulfillment,
-                startTime,
-                endTime,
-                startWorkingDay,
-                endWorkingDay
-                );
-
-            //assert
-            Assert.IsTrue(errorsCode.SequenceEqual(codes));
-        }
-        [TestMethod()]
-        public void DateTimeValidationTest_StartTimeLaterEndTime_7Error()
-        {
-            //arrange
-            List<int> codes = new List<int>() { 7 };
-            object orderDate = new DateTime(2025,06, 09);
-            object dateFulfillment = new DateTime(2025, 06, 30);
-            object startTime = new TimeSpan(15, 10, 0);
-            object endTime = new TimeSpan(12, 0, 0);
-            object startWorkingDay = new TimeSpan(10, 0, 0);
-            object endWorkingDay = new TimeSpan(22, 0, 0);
-
-            //act
-            StringBuilder errors = new StringBuilder();
-            List<int> errorsCode = Validation.DateTimeValidation(
-                errors,
-                orderDate,
-                dateFulfillment,
-                startTime,
-                endTime,
-                startWorkingDay,
-                endWorkingDay
-                );
-
-            //assert
-            Assert.IsTrue(errorsCode.SequenceEqual(codes));
-        }
-        [TestMethod()]
-        public void DateTimeValidationTest_OrderDateLaterDateFulfillment_89Error()
-        {
-            //arrange
-            List<int> codes = new List<int>() { 8, 9 };
-            object orderDate = new DateTime(2025,06, 09);
+            List<int> codes = new List<int>(){2};
             object dateFulfillment = new DateTime(2025, 06, 08);
             object startTime = new TimeSpan(10, 10, 0);
             object endTime = new TimeSpan(12, 0, 0);
-            object startWorkingDay = new TimeSpan(10, 0, 0);
-            object endWorkingDay = new TimeSpan(22, 0, 0);
+
+            //act
+            StringBuilder errors = new StringBuilder();
+            List<int> errorsCode = Validation.DateTimeValidation(
+                errors,
+                orderDate,
+                dateFulfillment,
+                startTime,
+                endTime,
+                startWorkingDay,
+                endWorkingDay
+                );
+
+            //assert
+            Assert.IsTrue(errorsCode.SequenceEqual(codes));
+        }
+
+        [TestMethod()]
+        public void DateTimeValidationTest_StartTimeLaterEndTime_Error3()
+        {
+            //arrange
+            DateTime orderDate = new DateTime(2025, 06, 09);
+            TimeSpan startWorkingDay = new TimeSpan(10, 0, 0);
+            TimeSpan endWorkingDay = new TimeSpan(22, 0, 0);
+
+            List<int> codes = new List<int>(){3};
+            object dateFulfillment = new DateTime(2025, 06, 30);
+            object startTime = new TimeSpan(15, 10, 0);
+            object endTime = new TimeSpan(12, 0, 0);
+
+            //act
+            StringBuilder errors = new StringBuilder();
+            List<int> errorsCode = Validation.DateTimeValidation(
+                errors,
+                orderDate,
+                dateFulfillment,
+                startTime,
+                endTime,
+                startWorkingDay,
+                endWorkingDay
+                );
+
+            //assert
+            Assert.IsTrue(errorsCode.SequenceEqual(codes));
+        }
+
+        [TestMethod()]
+        public void DateTimeValidationTest_IncorrectFormatDateFulfillment_Error0()
+        {
+            //arrange
+            DateTime orderDate = new DateTime(2025, 06, 09);
+            TimeSpan startWorkingDay = new TimeSpan(10, 0, 0);
+            TimeSpan endWorkingDay = new TimeSpan(22, 0, 0);
+
+            List<int> codes = new List<int>(){0};
+            object dateFulfillment = "тридцатое июня 2025";
+            object startTime = new TimeSpan(10, 10, 0);
+            object endTime = new TimeSpan(12, 0, 0);
 
             //act
             StringBuilder errors = new StringBuilder();
@@ -179,16 +127,129 @@ namespace MasterPlanLibrary.Tests
             Assert.IsTrue(errorsCode.SequenceEqual(codes));
         }
         [TestMethod()]
-        public void DateTimeValidationTest_StartWorkingDayLaterEndWorkingDay_101112Error()
+        public void DateTimeValidationTest_IncorrectFormatTime_Error1()
         {
             //arrange
-            List<int> codes = new List<int>() { 10,11,12 };
-            object orderDate = new DateTime(2025,06, 09);
-            object dateFulfillment = new DateTime(2025, 06, 30);
+            DateTime orderDate = new DateTime(2025, 06, 09);
+            TimeSpan startWorkingDay = new TimeSpan(10, 0, 0);
+            TimeSpan endWorkingDay = new TimeSpan(22, 0, 0);
+
+            List<int> codes = new List<int>(){1};
+            object dateFulfillment = new DateTime(2025,06,30);
+            object startTime = "10.10";
+            object endTime = "12.00";
+
+            //act
+            StringBuilder errors = new StringBuilder();
+            List<int> errorsCode = Validation.DateTimeValidation(
+                errors,
+                orderDate,
+                dateFulfillment,
+                startTime,
+                endTime,
+                startWorkingDay,
+                endWorkingDay
+                );
+
+            //assert
+            Assert.IsTrue(errorsCode.SequenceEqual(codes));
+        }
+        [TestMethod()]
+        public void DateTimeValidationTest_IncorrectDateFulfillmentData_Error0()
+        {
+            //arrange
+            DateTime orderDate = new DateTime(2025, 06, 09);
+            TimeSpan startWorkingDay = new TimeSpan(10, 0, 0);
+            TimeSpan endWorkingDay = new TimeSpan(22, 0, 0);
+
+            List<int> codes = new List<int>() { 0 };
+            object dateFulfillment = "1234qwerty";
             object startTime = new TimeSpan(10, 10, 0);
             object endTime = new TimeSpan(12, 0, 0);
-            object startWorkingDay = new TimeSpan(13, 0, 0);
-            object endWorkingDay = new TimeSpan(9, 0, 0);
+
+            //act
+            StringBuilder errors = new StringBuilder();
+            List<int> errorsCode = Validation.DateTimeValidation(
+                errors,
+                orderDate,
+                dateFulfillment,
+                startTime,
+                endTime,
+                startWorkingDay,
+                endWorkingDay
+                );
+
+            //assert
+            Assert.IsTrue(errorsCode.SequenceEqual(codes));
+        }
+        [TestMethod()]
+        public void DateTimeValidationTest_IncorrectTimeData_Error1()
+        {
+            //arrange
+            DateTime orderDate = new DateTime(2025, 06, 09);
+            TimeSpan startWorkingDay = new TimeSpan(10, 0, 0);
+            TimeSpan endWorkingDay = new TimeSpan(22, 0, 0);
+
+            List<int> codes = new List<int>() { 1 };
+            object dateFulfillment = new DateTime(2025,06,30);
+            object startTime = "qwerty";
+            object endTime = "ytrewq";
+
+            //act
+            StringBuilder errors = new StringBuilder();
+            List<int> errorsCode = Validation.DateTimeValidation(
+                errors,
+                orderDate,
+                dateFulfillment,
+                startTime,
+                endTime,
+                startWorkingDay,
+                endWorkingDay
+                );
+
+            //assert
+            Assert.IsTrue(errorsCode.SequenceEqual(codes));
+        }
+        [TestMethod()]
+        public void DateTimeValidationTest_StartTimeEarlierStartWorkingDay_Error4()
+        {
+            //arrange
+            DateTime orderDate = new DateTime(2025, 06, 09);
+            TimeSpan startWorkingDay = new TimeSpan(10, 0, 0);
+            TimeSpan endWorkingDay = new TimeSpan(22, 0, 0);
+
+            List<int> codes = new List<int>() {4};
+            object dateFulfillment = new DateTime(2025, 06, 30);
+            object startTime = new TimeSpan(9, 0, 0);
+            object endTime = new TimeSpan(12, 0, 0);
+
+            //act
+            StringBuilder errors = new StringBuilder();
+            List<int> errorsCode = Validation.DateTimeValidation(
+                errors,
+                orderDate,
+                dateFulfillment,
+                startTime,
+                endTime,
+                startWorkingDay,
+                endWorkingDay
+                );
+
+            //assert
+            Assert.IsTrue(errorsCode.SequenceEqual(codes));
+        }
+        [TestMethod()]
+        public void DateTimeValidationTest_EndTimeLaterEndWorkingDay_Error5()
+        {
+            //arrange
+            DateTime orderDate = new DateTime(2025, 06, 09);
+            TimeSpan startWorkingDay = new TimeSpan(10, 0, 0);
+            TimeSpan endWorkingDay = new TimeSpan(22, 0, 0);
+
+            List<int> codes = new List<int>() { 5 };
+            object dateFulfillment = new DateTime(2025, 06, 30);
+            object startTime = new TimeSpan(10, 10, 0);
+            object endTime = new TimeSpan(23, 0, 0);
 
             //act
             StringBuilder errors = new StringBuilder();
