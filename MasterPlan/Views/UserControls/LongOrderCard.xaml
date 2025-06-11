@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:MasterPlan.Views.UserControls" 
              xmlns:viewmodels="clr-namespace:MasterPlan.ViewModels" 
              xmlns:services="clr-namespace:MasterPlan.Infrastructure.Services"
-             d:DataContext="{d:DesignInstance Type=viewmodels:OrderCardViewModel}"
+             d:DataContext="{d:DesignInstance Type=viewmodels:OrderViewModel}"
              MouseDoubleClick="UserControl_MouseDoubleClick"
              mc:Ignorable="d" 
              d:DesignHeight="110" 

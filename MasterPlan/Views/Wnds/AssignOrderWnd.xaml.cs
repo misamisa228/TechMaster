@@ -17,14 +17,14 @@ using System.Windows.Shapes;
 namespace MasterPlan.Views.Wnds
 {
     /// <summary>
-    /// Логика взаимодействия для AddOrderFulfillmentWnd.xaml
+    /// Логика взаимодействия для AssignOrderWnd.xaml
     /// </summary>
-    public partial class AddOrderFulfillmentWnd : Window
+    public partial class AssignOrderWnd : Window
     {
-        internal AddOrderFulfillmentWnd(ScheludeViewModel scheludeViewModel, Models.Order order, ViewModels.MasterCardViewModel masterCardViewModel, DateTime selectedDate)
+        internal AssignOrderWnd(ScheludeViewModel scheludeViewModel, Models.Order order, ViewModels.MasterViewModel masterCardViewModel, DateTime selectedDate)
         {
             InitializeComponent();
-            DataContext = new ViewModels.AddOrderFulfillmentWndViewModel(scheludeViewModel, this, order, masterCardViewModel, selectedDate);
+            DataContext = new ViewModels.AssignOrderWndViewModel(scheludeViewModel, this, order, masterCardViewModel, selectedDate);
         }
     }
 }

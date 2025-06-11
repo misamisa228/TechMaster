@@ -11,7 +11,7 @@ namespace MasterPlan.Models
     internal class MasterEmployment
     {
         private Employee master { get; set; }
-        private MasterCardViewModel currentMasterCardViewModel { get; set; }
+        private MasterViewModel currentMasterCardViewModel { get; set; }
 
         private int workingHours = (int)(Data.WorkingDay.EndWorkingDay - Data.WorkingDay.StartWorkingDay).TotalHours; 
         private int employmentValue { get; set; }
@@ -19,7 +19,7 @@ namespace MasterPlan.Models
         public int EmploymentValue { get { return employmentValue; } }
         private Infrastructure.Services.EFDataService efDataService { get; set; }
 
-        internal MasterEmployment(MasterCardViewModel masterCardViewModel)
+        internal MasterEmployment(MasterViewModel masterCardViewModel)
         {
             master = masterCardViewModel.Master;
             this.currentMasterCardViewModel = masterCardViewModel;
@@ -29,16 +29,16 @@ namespace MasterPlan.Models
 
         private void CalculateEmploymentValue()
         {
-            ObservableCollection<OrderCardViewModel> orderCardViewModels = currentMasterCardViewModel.OrderCards;
+            ObservableCollection<OrderViewModel> orderCardViewModels = currentMasterCardViewModel.OrdersList;
             TimeSpan totalDuration = GetTotalWorkDurationForMaster(orderCardViewModels);
             employmentValue = (int)Math.Round(totalDuration.TotalHours / workingHours * 100);
         }
 
-        private TimeSpan GetTotalWorkDurationForMaster(ObservableCollection<OrderCardViewModel> orderCardViewModels)
+        private TimeSpan GetTotalWorkDurationForMaster(ObservableCollection<OrderViewModel> orderCardViewModels)
         {
             TimeSpan totalDuration = TimeSpan.Zero;
 
-            foreach (OrderCardViewModel orderFulfillment in orderCardViewModels)
+            foreach (OrderViewModel orderFulfillment in orderCardViewModels)
             {
                 TimeSpan startTime = orderFulfillment.StartTime;
                 TimeSpan endTime = orderFulfillment.EndTime;

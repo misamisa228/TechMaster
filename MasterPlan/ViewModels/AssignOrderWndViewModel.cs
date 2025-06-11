@@ -12,13 +12,13 @@ using System.Windows.Data;
 
 namespace MasterPlan.ViewModels
 {
-    internal class AddOrderFulfillmentWndViewModel : Base.BaseViewModel
+    internal class AssignOrderWndViewModel : Base.BaseViewModel
     {
-        private Views.Wnds.AddOrderFulfillmentWnd AddOrderFulfillmentWnd;
+        private Views.Wnds.AssignOrderWnd AddOrderFulfillmentWnd;
 
         private Employee master;
-        private MasterCardViewModel masterCardViewModel;
-        public MasterCardViewModel MasterCardViewModel
+        private MasterViewModel masterCardViewModel;
+        public MasterViewModel MasterCardViewModel
         {
             get => masterCardViewModel;
             private set => Set(ref masterCardViewModel, value);
@@ -26,8 +26,8 @@ namespace MasterPlan.ViewModels
 
 
         private Order order;
-        private OrderCardViewModel orderCardViewModel;
-        public OrderCardViewModel OrderCardViewModel
+        private OrderViewModel orderCardViewModel;
+        public OrderViewModel OrderCardViewModel
         {
             get => orderCardViewModel;
             private set => Set(ref orderCardViewModel, value);
@@ -61,7 +61,7 @@ namespace MasterPlan.ViewModels
         public RelatedCommand AddCommand { get; }
         public RelatedCommand CancelCommand { get; }
 
-        public AddOrderFulfillmentWndViewModel(ScheludeViewModel scheludeViewModel, Views.Wnds.AddOrderFulfillmentWnd addOrderFulfillmentWnd, Order order, MasterCardViewModel masterCardViewModel, DateTime selectedDate)
+        public AssignOrderWndViewModel(ScheludeViewModel scheludeViewModel, Views.Wnds.AssignOrderWnd addOrderFulfillmentWnd, Order order, MasterViewModel masterCardViewModel, DateTime selectedDate)
         {
             efDataService = new EFDataService();
             currentSchelude = scheludeViewModel;
@@ -75,7 +75,7 @@ namespace MasterPlan.ViewModels
             EndTime = DateTime.Now.TimeOfDay + new TimeSpan(0,40,0);
             
             MasterCardViewModel = masterCardViewModel;
-            OrderCardViewModel = new OrderCardViewModel(order);
+            OrderCardViewModel = new OrderViewModel(order);
 
             CancelCommand = new RelatedCommand(OnCancelCommandExecuted);
             AddCommand = new RelatedCommand(OnAddOrderFulfillmentCommandExecuted);
@@ -118,7 +118,7 @@ namespace MasterPlan.ViewModels
             DateTime selectedOrderStartTime = dateFulfillmment + startTime;
             DateTime selectedOrderEndTime = dateFulfillmment + endTime;
 
-            foreach (OrderCardViewModel order in MasterCardViewModel.OrderCards)
+            foreach (OrderViewModel order in MasterCardViewModel.OrdersList)
             {
                 DateTime startTime = (order.DateFulfillment + order.StartTime).AddMinutes(-30);
                 DateTime endTime = (order.DateFulfillment + order.EndTime).AddMinutes(30);
@@ -139,12 +139,12 @@ namespace MasterPlan.ViewModels
                     break;
                 }
             }
-            OrderCardViewModel newOrder = OrderCardViewModel;
+            OrderViewModel newOrder = OrderCardViewModel;
             newOrder.StartTime = StartTime;
             newOrder.EndTime = EndTime;
             newOrder.DateFulfillment = DateFulfillment;
-            MasterCardViewModel currentMaster = new MasterCardViewModel(MasterCardViewModel.Master, MasterCardViewModel.CurrentDate);
-            currentMaster.OrderCards.Add(newOrder);
+            MasterViewModel currentMaster = new MasterViewModel(MasterCardViewModel.Master, DateFulfillment);
+            currentMaster.OrdersList.Add(newOrder);
             MasterEmployment masterEmployment = new MasterEmployment(currentMaster);
             if (masterEmployment.EmploymentValue > 90)
             {

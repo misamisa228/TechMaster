@@ -15,15 +15,9 @@ using System.Windows.Navigation;
 
 namespace MasterPlan.ViewModels
 {
-    internal class MasterCardViewModel : BaseViewModel
+    internal class MasterViewModel : BaseViewModel
     {
-        private DateTime currentDate;
-        public DateTime CurrentDate
-        {
-            get => currentDate;
-            private set => Set(ref currentDate, value);
-        }
-        private Employee master;
+        private readonly Employee master;
         public Employee Master
         {
             get => master;
@@ -43,18 +37,11 @@ namespace MasterPlan.ViewModels
             private set => employmentValue = value;
         }
 
-        private ObservableCollection<Order> ordersList;
-        public ObservableCollection<Order> OrdersList
-        {
+        private ObservableCollection<OrderViewModel> ordersList;
+        public ObservableCollection<OrderViewModel> OrdersList 
+        { 
             get => ordersList;
             private set => Set(ref ordersList, value);
-        }
-
-        private ObservableCollection<OrderCardViewModel> orderCards;
-        public ObservableCollection<OrderCardViewModel> OrderCards 
-        { 
-            get => orderCards;
-            private set => Set(ref orderCards, value);
         }
 
         public string FullName
@@ -65,29 +52,28 @@ namespace MasterPlan.ViewModels
             }
         }
 
-        public MasterCardViewModel(Employee master, DateTime date)
+        public MasterViewModel(Employee master, DateTime date)
         {
             this.master = master;
-            CurrentDate = date;
-            LoadOrders();
+            LoadOrders(date);
             MasterEmployment masterEmployment = new MasterEmployment(this);
             EmploymentValue = masterEmployment.EmploymentValue;
             Employment = new Employment(EmploymentValue);
         }
-        private void LoadOrders()
+        private void LoadOrders(DateTime currentDate)
         {
-            OrdersList = new ObservableCollection<Order>(
+            ObservableCollection<Order> ordersList = new ObservableCollection<Order>(
                         master.OrderFulfillment
-                        .Where(of => of.Date == CurrentDate)
+                        .Where(of => of.Date.Equals(currentDate))
                         .Select(of => of.Order)
                         );
-            ObservableCollection<OrderCardViewModel> orders = new ObservableCollection<OrderCardViewModel>();
-            foreach (Order order in OrdersList)
+            ObservableCollection<OrderViewModel> ordersViewModelsList = new ObservableCollection<OrderViewModel>();
+            foreach (Order order in ordersList)
             {
-                OrderCardViewModel orderCardViewModel = new OrderCardViewModel(order);
-                orders.Add(orderCardViewModel);
+                OrderViewModel orderCardViewModel = new OrderViewModel(order);
+                ordersViewModelsList.Add(orderCardViewModel);
             }
-            OrderCards = new ObservableCollection<OrderCardViewModel>(orders.OrderBy(o => o.Order.Date).OrderBy(o => o.OrderStatus.ID));
+            OrdersList = new ObservableCollection<OrderViewModel>(ordersViewModelsList.OrderBy(o => o.Order.Date).OrderBy(o => o.OrderStatus.ID));
         }
     }
 }

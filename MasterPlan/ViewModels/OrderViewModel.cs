@@ -14,7 +14,7 @@ using System.Windows.Navigation;
 
 namespace MasterPlan.ViewModels
 {
-    internal class OrderCardViewModel : BaseViewModel
+    internal class OrderViewModel : BaseViewModel
     {
         private Models.Order order;
         public Models.Order Order => order;
@@ -75,7 +75,7 @@ namespace MasterPlan.ViewModels
             //FrameNavigationService.Frame.Navigate(new OrderInfoPg(new OrderInfoPgViewModel(order)));
             //Manager.workingWnd.WorkingWndTitle = ;
         }
-        public OrderCardViewModel(Models.Order order)
+        public OrderViewModel(Models.Order order)
         {
             this.order = order;
             dateFulfillment = order.OrderFulfillment

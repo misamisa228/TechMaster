@@ -49,12 +49,12 @@
                                     </Grid>
                                 </Expander.Header>
                                 <Grid>
-                                    <ItemsControl ItemsSource="{Binding OrderCards}"
+                                    <ItemsControl ItemsSource="{Binding OrdersList}"
                                                   x:Name="OrdersList"
                                                   Margin="40 10">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <uc:LongOrderCard DataContext="{Binding}"/>
+                                                <uc:LongOrderCard DataContext="{Binding}" Margin="5"/>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>

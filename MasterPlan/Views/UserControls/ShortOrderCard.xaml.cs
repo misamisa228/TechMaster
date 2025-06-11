@@ -27,7 +27,7 @@ namespace MasterPlan.Views.UserControls
 
         private  void UserControl_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            (DataContext as ViewModels.OrderCardViewModel).OpenOrderInfoPg.Execute(DataContext as ViewModels.OrderCardViewModel);
+            (DataContext as ViewModels.OrderViewModel).OpenOrderInfoPg.Execute(DataContext as ViewModels.OrderViewModel);
         }
     }
 }
