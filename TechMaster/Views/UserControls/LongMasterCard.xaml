@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="TechMaster.Views.UserControls.LongMasterCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TechMaster.Views.UserControls" xmlns:viewmodels="clr-namespace:TechMaster.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:MasterViewModel}"
+             mc:Ignorable="d" 
+             HorizontalAlignment="Stretch"
+             MinWidth="0"
+             d:DesignHeight="110" d:DesignWidth="1300">
+    <Grid HorizontalAlignment="Stretch">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding FullName}"
+                   Grid.Column="0"
+                   VerticalAlignment="Center"
+                   />
+        <local:MasterBuzyStatus Grid.Column="1"
+                                DataContext="{Binding Employment}"
+                                Margin="20"
+                                />
+        <Rectangle Fill="#E7C6FF"
+                   Grid.ColumnSpan="2"
+                   Panel.ZIndex="-1"/>
+    </Grid>
+</UserControl>
