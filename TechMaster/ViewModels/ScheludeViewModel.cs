@@ -9,32 +9,31 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using TechMaster.Models;
 
 namespace TechMaster.ViewModels
 {
     internal class ScheludeViewModel : Base.BaseViewModel
     {
-        private  ObservableCollection<Models.Employee> mastersList { get; set; }
-        private ObservableCollection<MasterViewModel> mastersCardList;
-        public ObservableCollection<MasterViewModel> MastersCardList
+        private ObservableCollection<MasterViewModel> mastersList;
+        public ObservableCollection<MasterViewModel> MastersList
         {
-            get => mastersCardList; 
-            private set => Set(ref mastersCardList, value);
+            get => mastersList; 
+            private set => Set(ref mastersList, value);
         }
 
-        private ObservableCollection<Models.Order> ordersList { get; set; }
-        private ObservableCollection<OrderViewModel> ordersCardList;
-        public ObservableCollection<OrderViewModel > OrdersCardList
+        private ObservableCollection<OrderViewModel> ordersList;
+        public ObservableCollection<OrderViewModel > OrdersList
         {
-            get => ordersCardList;
-            private set => Set(ref ordersCardList, value);
+            get => ordersList;
+            private set => Set(ref ordersList, value);
         }
 
-        private OrderViewModel selectedItem;
-        public OrderViewModel SelectedItem 
+        private OrderViewModel selectedOrder;
+        public OrderViewModel SelectedOrder 
         {
-            get => selectedItem;
-            set => Set(ref selectedItem, value);
+            get => selectedOrder;
+            set => Set(ref selectedOrder, value);
         }
         private DateTime selectedDate;
         public DateTime SelectedDate
@@ -48,30 +47,38 @@ namespace TechMaster.ViewModels
         }
 
         private EFDataService efDataService { get; }
-        public RelatedCommand AddOrderToMasterCommand { get; }
-        public RelatedCommand SelectedDateChangeCommand{ get; }
+        public RelatedCommand AssignOrderToMasterCommand { get; }
+        public RelatedCommand EditAssignedOrderCommand { get; }
+        public RelatedCommand DeleteAssignedOrderCommand { get; }
 
         public ScheludeViewModel()
         {
             efDataService = new EFDataService();
             selectedDate = DateTime.Now.Date;
             ReloadData();
-            AddOrderToMasterCommand = new RelatedCommand(OnAddOrderToMasterCommandExecuted);
+            AssignOrderToMasterCommand = new RelatedCommand(OnAssignOrderToMasterCommandExecuted);
+            EditAssignedOrderCommand = new RelatedCommand(OnEditAssignedOrderCommandExecuted);
+            DeleteAssignedOrderCommand = new RelatedCommand(OnDeleteAssignedOrderCommandExecuted);
+        }
+        public void ReloadData()
+        {
+            LoadMasters();
+            LoadOrders();
         }
         private void LoadMasters()
         {
-            mastersList = efDataService.GetMasters();
+            ObservableCollection<Employee> mastersList = efDataService.GetMasters();
             ObservableCollection<MasterViewModel> masters = new ObservableCollection<MasterViewModel>();
             foreach (Models.Employee master in mastersList)
             {
                 MasterViewModel masterCardViewModel = new MasterViewModel(master, SelectedDate);
                 masters.Add(masterCardViewModel);
             }
-            MastersCardList = new ObservableCollection<MasterViewModel>(masters.OrderBy(m => m.EmploymentValue));
+            MastersList = new ObservableCollection<MasterViewModel>(masters.OrderBy(m => m.EmploymentValue));
         }
         private void LoadOrders()
         {
-            ordersList = efDataService.GetOrders();
+            ObservableCollection<Order> ordersList = efDataService.GetOrders();
             ObservableCollection<OrderViewModel> orders = new ObservableCollection<OrderViewModel>();
             foreach (Models.Order order in ordersList)
             {
@@ -79,24 +86,44 @@ namespace TechMaster.ViewModels
                 if(orderCardViewModel.OrderStatus == Data.OrderStatusList.GetOrderStatuses.Where(os => os.ID == 1).First())
                     orders.Add(orderCardViewModel);
             }
-            OrdersCardList = new ObservableCollection<OrderViewModel>(orders.OrderBy(o => o.Order.Date));
+            OrdersList = new ObservableCollection<OrderViewModel>(orders.OrderBy(o => o.Order.Date));
         }
 
-        private void OnAddOrderToMasterCommandExecuted(object p)
+        private void OnAssignOrderToMasterCommandExecuted(object p)
         {
-            MasterViewModel masterCardViewModel = (MasterViewModel)p;
-            if (selectedItem == null)
+            MasterViewModel master = (MasterViewModel)p;
+            if (selectedOrder == null)
             {
                 MessageBox.Show("Выберите заказ!");
                 return;
             }
-            Views.Wnds.AssignOrderWnd addOrderFulfillmentWnd = new Views.Wnds.AssignOrderWnd(this, selectedItem.Order, masterCardViewModel, SelectedDate);
+            Views.Wnds.AssignOrderWnd addOrderFulfillmentWnd = new Views.Wnds.AssignOrderWnd(this, selectedOrder.Order, master, SelectedDate);
             addOrderFulfillmentWnd.ShowDialog();
         }
-        public void ReloadData()
+        private void OnEditAssignedOrderCommandExecuted(object p)
         {
-            LoadMasters();
-            LoadOrders();
+            Tuple<MasterViewModel, OrderViewModel> tuple = p as Tuple<MasterViewModel, OrderViewModel>;
+            MasterViewModel master = tuple.Item1;
+            OrderViewModel order = tuple.Item2;
+            if (order.OrderStatus.ID == 3 || order.OrderStatus.ID == 4 || order.OrderStatus.ID == 5)
+            {
+                MessageBox.Show($"Невозможно изменить назначенный заказ со статусом '{order.OrderStatus.Name}'");
+                return;
+            }
+            Views.Wnds.AssignOrderWnd addOrderFulfillmentWnd = new Views.Wnds.AssignOrderWnd(this, order.Order, master, SelectedDate);
+            addOrderFulfillmentWnd.ShowDialog();
+        }
+        private void OnDeleteAssignedOrderCommandExecuted(object p)
+        {
+            Tuple<MasterViewModel, OrderViewModel> tuple = p as Tuple<MasterViewModel, OrderViewModel>;
+            OrderViewModel order = tuple.Item2;
+            if (order.OrderStatus.ID == 3 || order.OrderStatus.ID == 4 || order.OrderStatus.ID == 5)
+            {
+                MessageBox.Show($"Невозможно удалить назначенный заказ со статусом '{order.OrderStatus.Name}'");
+                return;
+            }
+            efDataService.DeleteOrderFulfillment(efDataService.GetOrderFulfillment().Where(of => of.OrderID == order.Order.ID).First());
+            ReloadData();
         }
     }
 }

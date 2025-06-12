@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="43c3a89728cb4942a23c9ab3cdf6000a" Name="Diagram1">
+      <Diagram DiagramId="29f62b5f3fb442528805afabc8dd6512" Name="Diagram1">
         <EntityTypeShape EntityType="MasterPlanDBModel.ApplianceCategory" Width="1.5" PointX="7.5" PointY="9.625" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Client" Width="1.5" PointX="7.5" PointY="6.625" IsExpanded="true" />
         <EntityTypeShape EntityType="MasterPlanDBModel.Employee" Width="1.5" PointX="7.5" PointY="3.375" IsExpanded="true" />

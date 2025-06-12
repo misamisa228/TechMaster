@@ -17,20 +17,20 @@ namespace TechMaster.ViewModels
         private Views.Wnds.AssignOrderWnd AddOrderFulfillmentWnd;
 
         private Employee master;
-        private MasterViewModel masterCardViewModel;
-        public MasterViewModel MasterCardViewModel
+        private MasterViewModel masterViewModel;
+        public MasterViewModel MasterViewModel
         {
-            get => masterCardViewModel;
-            private set => Set(ref masterCardViewModel, value);
+            get => masterViewModel;
+            private set => Set(ref masterViewModel, value);
         }
 
 
         private Order order;
-        private OrderViewModel orderCardViewModel;
-        public OrderViewModel OrderCardViewModel
+        private OrderViewModel orderViewModel;
+        public OrderViewModel OrderViewModel
         {
-            get => orderCardViewModel;
-            private set => Set(ref orderCardViewModel, value);
+            get => orderViewModel;
+            private set => Set(ref orderViewModel, value);
         }
 
         private DateTime dateFulfillmment;
@@ -58,7 +58,7 @@ namespace TechMaster.ViewModels
         private EFDataService efDataService;
         
 
-        public RelatedCommand AddCommand { get; }
+        public RelatedCommand ConfirmCommand { get; }
         public RelatedCommand CancelCommand { get; }
 
         public AssignOrderWndViewModel(ScheludeViewModel scheludeViewModel, Views.Wnds.AssignOrderWnd addOrderFulfillmentWnd, Order order, MasterViewModel masterCardViewModel, DateTime selectedDate)
@@ -70,22 +70,32 @@ namespace TechMaster.ViewModels
             master = masterCardViewModel.Master;
             this.order = order;
 
-            DateFulfillment = selectedDate.Date;
-            StartTime = DateTime.Now.TimeOfDay + new TimeSpan(0, 10, 0);
-            EndTime = DateTime.Now.TimeOfDay + new TimeSpan(0,40,0);
+            MasterViewModel = masterCardViewModel;
+            OrderViewModel = new OrderViewModel(order);
             
-            MasterCardViewModel = masterCardViewModel;
-            OrderCardViewModel = new OrderViewModel(order);
+            if(orderViewModel.DateFulfillment != DateTime.MinValue)
+            {
+                DateFulfillment = orderViewModel.DateFulfillment;
+                StartTime = orderViewModel.StartTime; 
+                EndTime = orderViewModel.EndTime;
+            }
+
+            if (orderViewModel.DateFulfillment == DateTime.MinValue)
+            {
+                DateFulfillment = selectedDate.Date;
+                StartTime = DateTime.Now.TimeOfDay + new TimeSpan(0, 10, 0);
+                EndTime = DateTime.Now.TimeOfDay + new TimeSpan(0, 40, 0);
+            }
 
             CancelCommand = new RelatedCommand(OnCancelCommandExecuted);
-            AddCommand = new RelatedCommand(OnAddOrderFulfillmentCommandExecuted);
+            ConfirmCommand = new RelatedCommand(OnConfirmAssignOrderCommandExecuted);
         }
 
         private void OnCancelCommandExecuted(object p)
         {
             AddOrderFulfillmentWnd.Close();
         }
-        private void OnAddOrderFulfillmentCommandExecuted(object p)
+        private void OnConfirmAssignOrderCommandExecuted(object p)
         {
             StringBuilder errors = CheckDateTime();
             if (errors.Length > 0)
@@ -93,7 +103,23 @@ namespace TechMaster.ViewModels
                 MessageBox.Show(errors.ToString());
                 return;
             }
-            efDataService.AddOrderFulfillment(order.ID, master.ID, dateFulfillmment, startTime, endTime);
+            if (efDataService.GetOrderFulfillment().Where(of => of.EmployeeID == master.ID && of.OrderID == order.ID).FirstOrDefault() is OrderFulfillment orderFulfillment)
+            {
+                //if (orderViewModel.OrderStatus.ID == 3)
+                //    errors.Append($"Невозможно изменить заказ со статусом {orderViewModel.OrderStatus.Name}");
+                //if (orderViewModel.OrderStatus.ID == 4)
+                //    errors.Append($"Невозможно изменить заказ со статусом {orderViewModel.OrderStatus.Name}");
+                //if (orderViewModel.OrderStatus.ID == 5)
+                //    errors.Append($"Невозможно изменить заказ со статусом {orderViewModel.OrderStatus.Name}");
+                //if (errors.Length > 0)
+                //{
+                //    MessageBox.Show(errors.ToString());
+                //    return;
+                //}
+                efDataService.EditOrderFulfillment(orderFulfillment, dateFulfillmment,startTime,endTime);
+            }
+            else
+                efDataService.AddOrderFulfillment(order.ID, master.ID, dateFulfillmment, startTime, endTime);
             efDataService.ReloadData();
             currentSchelude.ReloadData();
             AddOrderFulfillmentWnd.Close();
@@ -118,8 +144,10 @@ namespace TechMaster.ViewModels
             DateTime selectedOrderStartTime = dateFulfillmment + startTime;
             DateTime selectedOrderEndTime = dateFulfillmment + endTime;
 
-            foreach (OrderViewModel order in MasterCardViewModel.OrdersList)
+            foreach (OrderViewModel order in MasterViewModel.OrdersList)
             {
+                if (order.Order.ID == this.order.ID)
+                    continue;
                 DateTime startTime = (order.DateFulfillment + order.StartTime).AddMinutes(-30);
                 DateTime endTime = (order.DateFulfillment + order.EndTime).AddMinutes(30);
 
@@ -139,11 +167,11 @@ namespace TechMaster.ViewModels
                     break;
                 }
             }
-            OrderViewModel newOrder = OrderCardViewModel;
+            OrderViewModel newOrder = OrderViewModel;
             newOrder.StartTime = StartTime;
             newOrder.EndTime = EndTime;
             newOrder.DateFulfillment = DateFulfillment;
-            MasterViewModel currentMaster = new MasterViewModel(MasterCardViewModel.Master, DateFulfillment);
+            MasterViewModel currentMaster = new MasterViewModel(MasterViewModel.Master, DateFulfillment);
             currentMaster.OrdersList.Add(newOrder);
             MasterEmployment masterEmployment = new MasterEmployment(currentMaster);
             if (masterEmployment.EmploymentValue > 90)

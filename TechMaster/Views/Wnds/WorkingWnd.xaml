@@ -65,7 +65,6 @@
                            Grid.RowSpan="4"
                            Panel.ZIndex="-1"
                            />
-
             </Grid>
         </Grid>
         <Grid Margin="5">

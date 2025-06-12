@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
+using TechMaster.ViewModels;
 
 namespace TechMaster.Infrastructure.Services
 {
@@ -78,4 +79,19 @@ namespace TechMaster.Infrastructure.Services
             return (value is Visibility visibility) && visibility == Visibility.Visible;
         }
     }
+    public class MasterOrderMultiConverter : IMultiValueConverter
+    {
+        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (values.Length == 2)
+            {
+                return Tuple.Create(values[0] as MasterViewModel, values[1] as OrderViewModel);
+            }
+            return null;
+        }
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+            => throw new NotImplementedException();
+    }
+
 }

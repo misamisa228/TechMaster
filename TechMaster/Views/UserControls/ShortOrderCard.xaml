@@ -9,26 +9,44 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
-        <StackPanel Grid.Row="0"
-                    Orientation="Horizontal"
+        <Grid Grid.Row="0"
                     >
-            <TextBlock Text="{Binding Order.ID, StringFormat={}№{0:D9}}"
-                       />
-            <TextBlock Text="{Binding Order.Date, StringFormat={}{0:dd.MM.yyyy}}"
-                       />
-        </StackPanel>
-        <StackPanel Grid.Row="1"
-                    Orientation="Horizontal"
-                    >
-            <TextBlock Text="{Binding SurnameNInitials}"
-                       Grid.Row="1"/>
-        </StackPanel>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Order.ID, StringFormat={}№{0:D9}}"
+                           Grid.Column="0"
+                           />
+                <TextBlock Text="{Binding Order.Date, StringFormat={}{0:dd.MM.yyyy}}"
+                           Grid.Column="1"
+                           HorizontalAlignment="Right"
+                           />
+        </Grid>
+        <Grid Grid.Row="1"
+              VerticalAlignment="Center">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="{Binding Order.ApplianceCategory.Name, StringFormat={}Категория техники: {0}}"
+                       Grid.Row="0"
+                       TextWrapping="Wrap"
+                       TextTrimming="CharacterEllipsis"/>
+            <TextBlock Text="{Binding Order.Description, StringFormat={}Описание неисправности: {0}}"
+                       Grid.Row="1"
+                       TextWrapping="Wrap"
+                       TextTrimming="CharacterEllipsis"/>
+        </Grid>
+        <TextBlock Text="{Binding SurnameNInitials, StringFormat={}Клиент: {0}}"
+                   VerticalAlignment="Bottom"
+                   Grid.Row="2"/>
         <Rectangle Fill="#E7C6FF"
-                   Grid.RowSpan="2"
-                   Grid.ColumnSpan="3"
+                   Grid.RowSpan="3"
                    Panel.ZIndex="-1"/>
     </Grid>
 </UserControl>

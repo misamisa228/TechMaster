@@ -8,7 +8,7 @@
         mc:Ignorable="d"
         AllowsTransparency="True"
         Background="Transparent"
-        Title="Назначение заказа" Height="470" Width="580"
+        Title="Назначение заказа" Height="470" Width="700"
         ResizeMode="NoResize"
         Icon="/Resources/Icons/MasterPlanIcon.png"
         WindowStartupLocation="CenterScreen" 
@@ -39,11 +39,11 @@
                        Grid.ColumnSpan="2"
                        Panel.ZIndex="-1"
                        Margin="10"/>
-            <uc:ShortMasterCard DataContext="{Binding MasterCardViewModel}"
+            <uc:ShortMasterCard DataContext="{Binding MasterViewModel}"
                                 Grid.Column="0"
                                 Grid.Row="1"
                                 Margin="10"/>
-            <uc:ShortOrderCard DataContext="{Binding OrderCardViewModel}"
+            <uc:ShortOrderCard DataContext="{Binding OrderViewModel}"
                                Grid.Column="1"
                                Grid.Row="1"
                                Margin="10"/>
@@ -73,7 +73,7 @@
             <Button Content="Подтвердить"
                     Grid.Column="1"
                     Grid.Row="4"
-                    Command="{Binding AddCommand}"
+                    Command="{Binding ConfirmCommand}"
                     HorizontalAlignment="Right"/>
         </Grid>
     </Border>

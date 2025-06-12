@@ -17,10 +17,14 @@
                    Grid.Column="0"
                    VerticalAlignment="Center"
                    />
-        <local:MasterBuzyStatus Grid.Column="1"
-                                DataContext="{Binding Employment}"
-                                Margin="20"
-                                />
+        <StackPanel Grid.Column="1"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center">
+            <TextBlock Text="Процент занятости:"
+                       VerticalAlignment="Center"/>
+            <local:MasterBuzyStatus DataContext="{Binding Employment}"
+                                    />
+        </StackPanel>
         <Rectangle Fill="#E7C6FF"
                    Grid.ColumnSpan="2"
                    Panel.ZIndex="-1"/>

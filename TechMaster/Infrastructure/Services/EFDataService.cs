@@ -8,6 +8,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Data.Entity.Migrations;
+using Microsoft.Win32.SafeHandles;
 
 namespace TechMaster.Infrastructure.Services
 {
@@ -52,12 +54,41 @@ namespace TechMaster.Infrastructure.Services
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(ex.Message.ToString());
+            }
+        }
+        public void EditOrderFulfillment(OrderFulfillment orderFulfillment, DateTime date, TimeSpan startTime, TimeSpan endTime)
+        {
+            orderFulfillment.Date = date;
+            orderFulfillment.StartTime = startTime;
+            orderFulfillment.EndTime = endTime;
+            try
+            {
+                context.SaveChanges();
+                MessageBox.Show("Успешно обновлено!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message.ToString());
+            }
+        }
+        public void DeleteOrderFulfillment(OrderFulfillment orderFulfillment)
+        {
+            context.OrderFulfillment.Remove(orderFulfillment);
+            try
+            {
+                context.SaveChanges();
+                MessageBox.Show("Успешно удалено!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message.ToString());
             }
         }
         public void ReloadData()
         {
             context = new MasterPlanDBEntities();
         }
+        
     }
 }

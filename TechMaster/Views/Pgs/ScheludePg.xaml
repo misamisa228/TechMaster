@@ -12,19 +12,23 @@
 
     <Page.Resources>
         <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <converters:NullToVisibilityConverters x:Key="NullToVisibilityConverter"/>
+        <converters:MasterOrderMultiConverter x:Key="MasterOrderMultiConverter"/>
     </Page.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="2*"/>
+            <RowDefinition Height="2*"
+                           MinHeight="220"/>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"
+                           MinHeight="220"/>
         </Grid.RowDefinitions>
         <DatePicker SelectedDate="{Binding SelectedDate}"
                     Margin="10"/>
         <ScrollViewer Grid.Row="1">
             <Grid>
-                <ItemsControl ItemsSource="{Binding MastersCardList}"
+                <ItemsControl ItemsSource="{Binding MastersList}"
                               x:Name="MastersList"
                               Margin="10">
                     <ItemsControl.ItemTemplate>
@@ -42,7 +46,7 @@
                                                            Margin="5"
                                                            />
                                         <Button Content="Назначить"
-                                                Command="{Binding DataContext.AddOrderToMasterCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                Command="{Binding DataContext.AssignOrderToMasterCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                                 CommandParameter="{Binding}"
                                                 Margin="5"
                                                 Grid.Column="1"/>
@@ -54,7 +58,40 @@
                                                   Margin="40 10">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <uc:LongOrderCard DataContext="{Binding}" Margin="5"/>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition Width="auto"/>
+                                                        <ColumnDefinition Width="auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <uc:LongOrderCard DataContext="{Binding}" 
+                                                                      Margin="5"
+                                                                      Grid.Column="0"/>
+                                                    <Button Content="Изменить"
+                                                            Command="{Binding DataContext.EditAssignedOrderCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                            Margin="5"
+                                                            Grid.Column="1">
+                                                        <Button.CommandParameter>
+                                                            <MultiBinding Converter="{StaticResource MasterOrderMultiConverter}">
+                                                                <Binding Path="DataContext" 
+                                                                            RelativeSource="{RelativeSource AncestorType=Expander}"/>
+                                                                <Binding/>
+                                                            </MultiBinding>
+                                                        </Button.CommandParameter>
+                                                    </Button>
+                                                    <Button Content="Удалить"
+                                                            Command="{Binding DataContext.DeleteAssignedOrderCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                            Margin="5"
+                                                            Grid.Column="2">
+                                                        <Button.CommandParameter>
+                                                            <MultiBinding Converter="{StaticResource MasterOrderMultiConverter}">
+                                                                <Binding Path="DataContext" 
+                                                                            RelativeSource="{RelativeSource AncestorType=Expander}"/>
+                                                                <Binding/>
+                                                            </MultiBinding>
+                                                        </Button.CommandParameter>
+                                                    </Button>
+                                                </Grid>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
@@ -91,10 +128,15 @@
                       HorizontalAlignment="Stretch"
                       VerticalAlignment="Center"/>
         <Grid Grid.Row="3">
-            <ListBox ItemsSource="{Binding Path=OrdersCardList}"
-                     SelectedItem="{Binding SelectedItem}"
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+            <ListBox ItemsSource="{Binding OrdersList}"
+                     SelectedItem="{Binding SelectedOrder}"
                      x:Name="FreeOrdersList"
-                     Grid.Row="3" Margin="10">
+                     Grid.Column="0"
+                     Margin="10">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <uc:LongOrderCard DataContext="{Binding}"/>
@@ -107,10 +149,15 @@
                                                         Path=HasItems,
                                                         Converter={StaticResource BooleanToVisibilityConverter}, 
                                                         ConverterParameter=False}"/>
-
+            <uc:ShortOrderCard Grid.Column="1"
+                               DataContext="{Binding SelectedOrder}"
+                               Width="300"
+                               Margin="10"
+                               Visibility="{Binding Converter={StaticResource NullToVisibilityConverter}}"/>
         </Grid>
         <Rectangle Fill="#FCE0FC"
                    Grid.Row="2"
-                   Panel.ZIndex="-1" Margin="0,10,0,0" Grid.RowSpan="2"/>
+                   Panel.ZIndex="-1" Margin="0,10,0,0" 
+                   Grid.RowSpan="2"/>
     </Grid>
 </Page>

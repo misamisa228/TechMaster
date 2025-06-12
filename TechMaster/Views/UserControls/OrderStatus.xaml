@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:TechMaster.Views.UserControls" xmlns:viewmodels="clr-namespace:TechMaster.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:OrderViewModel}"
              mc:Ignorable="d" 
              d:DesignHeight="200" d:DesignWidth="500">
-    <Grid Margin="20">
+    <Grid Margin="10">
         <Rectangle Fill="{Binding Color}"/>
         <TextBlock Text="{Binding Name}"
                    VerticalAlignment="Center"
