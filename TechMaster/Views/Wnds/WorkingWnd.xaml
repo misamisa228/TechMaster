@@ -9,8 +9,8 @@
         Title="ТехМастер" 
         Icon="/Resources/Icons/MasterPlanIcon.png"
         WindowState="Maximized"
-        MinHeight="500"
-        MinWidth="1200"
+        MinHeight="660"
+        MinWidth="1000"
         Height="700" 
         Width="1300">
     <DockPanel Margin="10">
@@ -58,8 +58,8 @@
                     <RowDefinition Height="auto"/>
                     <RowDefinition/>
                 </Grid.RowDefinitions>
-                <Button Content="Расписание"
-                        Command="{Binding OpenScheludePgCommand}"
+                <Button Content="Занятость"
+                        Command="{Binding OpenEmploymentManagementPgCommand}"
                         Grid.Row="0"/>
                 <Rectangle Fill="#E7C6FF"
                            Grid.RowSpan="4"

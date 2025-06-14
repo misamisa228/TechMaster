@@ -19,9 +19,11 @@ namespace TechMaster.Models
         {
             if (orderFulfillment == null)
                 return Data.OrderStatusList.GetOrderStatuses.Where(os => os.ID == 1).FirstOrDefault();
+
             DateTime startTime = orderFulfillment.Date + orderFulfillment.StartTime;
             DateTime endTime = orderFulfillment.Date + orderFulfillment.EndTime;
             DateTime curentTime = DateTime.Now;
+
             if (orderFulfillment.IsCanceled == true)
                 return Data.OrderStatusList.GetOrderStatuses.Where(os => os.ID == 5).FirstOrDefault();
             if (endTime < curentTime)

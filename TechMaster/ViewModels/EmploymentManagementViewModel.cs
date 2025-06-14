@@ -1,19 +1,24 @@
-﻿using TechMaster.Infrastructure.Commands;
-using TechMaster.Infrastructure.Services;
-using TechMaster.Views.Pgs;
+﻿using iTextSharp.text;
+using iTextSharp.text.pdf;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Shapes;
+using TechMaster.Data;
+using TechMaster.Infrastructure.Commands;
+using TechMaster.Infrastructure.Services;
 using TechMaster.Models;
+using TechMaster.Views.Pgs;
 
 namespace TechMaster.ViewModels
 {
-    internal class ScheludeViewModel : Base.BaseViewModel
+    internal class EmploymentManagementViewModel : Base.BaseViewModel
     {
         private ObservableCollection<MasterViewModel> mastersList;
         public ObservableCollection<MasterViewModel> MastersList
@@ -50,8 +55,9 @@ namespace TechMaster.ViewModels
         public RelatedCommand AssignOrderToMasterCommand { get; }
         public RelatedCommand EditAssignedOrderCommand { get; }
         public RelatedCommand DeleteAssignedOrderCommand { get; }
+        public RelatedCommand PrintPdfCommand { get; }
 
-        public ScheludeViewModel()
+        public EmploymentManagementViewModel()
         {
             efDataService = new EFDataService();
             selectedDate = DateTime.Now.Date;
@@ -59,6 +65,7 @@ namespace TechMaster.ViewModels
             AssignOrderToMasterCommand = new RelatedCommand(OnAssignOrderToMasterCommandExecuted);
             EditAssignedOrderCommand = new RelatedCommand(OnEditAssignedOrderCommandExecuted);
             DeleteAssignedOrderCommand = new RelatedCommand(OnDeleteAssignedOrderCommandExecuted);
+            PrintPdfCommand = new RelatedCommand(OnPrintPdfCommandExecuted);
         }
         public void ReloadData()
         {
@@ -80,7 +87,7 @@ namespace TechMaster.ViewModels
         {
             ObservableCollection<Order> ordersList = efDataService.GetOrders();
             ObservableCollection<OrderViewModel> orders = new ObservableCollection<OrderViewModel>();
-            foreach (Models.Order order in ordersList)
+            foreach (Order order in ordersList)
             {
                 OrderViewModel orderCardViewModel = new OrderViewModel(order);
                 if(orderCardViewModel.OrderStatus == Data.OrderStatusList.GetOrderStatuses.Where(os => os.ID == 1).First())
@@ -124,6 +131,80 @@ namespace TechMaster.ViewModels
             }
             efDataService.DeleteOrderFulfillment(efDataService.GetOrderFulfillment().Where(of => of.OrderID == order.Order.ID).First());
             ReloadData();
+        }
+
+        private void OnPrintPdfCommandExecuted(object p)
+        {
+            PrintScheludePdf(mastersList, WorkingDay.StartWorkingDay, WorkingDay.EndWorkingDay);
+            MessageBox.Show($"Расписание успешно сохранено в файл РасписаниеМастеров{selectedDate:dd.MM.yyyy}.pdf");
+        }
+        private void PrintScheludePdf(ObservableCollection<MasterViewModel> mastersList, TimeSpan startWorkingDay, TimeSpan endWorkingDay)
+        {
+            string outputPath = $"../../../../РасписанияМастеров/РасписаниеМастеров{selectedDate:dd.MM.yyyy}.pdf";
+
+            string directory = System.IO.Path.GetDirectoryName(outputPath);
+            if (!Directory.Exists(directory) && !string.IsNullOrEmpty(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
+            Document doc = new Document(PageSize.A4);
+            FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write, FileShare.None);
+            PdfWriter writer = PdfWriter.GetInstance(doc, fs);
+            
+            doc.Open();
+               
+            string fontPath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "arial.ttf");
+            BaseFont baseFont = BaseFont.CreateFont(fontPath, BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+
+            Font titleFont = new Font(baseFont, 14, Font.BOLD);
+            Font cellTitleFont = new Font(baseFont, 12, Font.BOLD);
+            Font cellFont = new Font(baseFont, 12);
+             
+            Paragraph title = new Paragraph($"Расписание мастеров на {selectedDate:dd.MM.yyyy}", titleFont);
+            title.Alignment = Element.ALIGN_CENTER;
+            title.SpacingAfter = 15;
+            doc.Add(title);
+
+            PdfPTable table = new PdfPTable(mastersList.Count + 1);
+            table.WidthPercentage = 100;
+            float[] widths = new float[mastersList.Count + 1];
+            widths[0] = 1.5f;
+            for (int i = 1; i <= mastersList.Count; i++)
+                widths[i] = 3f;
+            table.SetWidths(widths);
+            
+            PdfPCell timeTitleCell = new PdfPCell(new Phrase("Время", cellTitleFont));
+            table.AddCell(timeTitleCell);
+
+            foreach (MasterViewModel master in mastersList)
+            {
+                PdfPCell masterCell = new PdfPCell(new Phrase(
+                    $"{master.Master.Person.Surname} " +
+                    $"{master.Master.Person.FirstName.First()}." +
+                    $"{master.Master.Person.Patronymic.First()}.",
+                    cellTitleFont));
+                table.AddCell(masterCell);
+            }
+            for(TimeSpan time = startWorkingDay; time <= endWorkingDay; time += TimeSpan.FromMinutes(30))
+            {
+                table.AddCell(new PdfPCell(new Phrase(
+                    $"{time:hh\\:mm}",
+                    cellFont
+                    )));
+                foreach (MasterViewModel master in mastersList)
+                {
+                    OrderViewModel order = master.OrdersList.Where(o => o.StartTime <= (time + TimeSpan.FromMinutes(30)) && o.EndTime >= time).FirstOrDefault();
+                    if (order == null)
+                    {
+                        table.AddCell(new PdfPCell(new Phrase("-")));
+                        continue;
+                    }
+                    table.AddCell(new PdfPCell(new Phrase($"Заказ №{order.Order.ID:D9}",cellFont)));
+                }
+            }
+            doc.Add(table);
+            doc.Close();
         }
     }
 }

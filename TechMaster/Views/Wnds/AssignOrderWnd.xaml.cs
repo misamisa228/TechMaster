@@ -21,7 +21,7 @@ namespace TechMaster.Views.Wnds
     /// </summary>
     public partial class AssignOrderWnd : Window
     {
-        internal AssignOrderWnd(ScheludeViewModel scheludeViewModel, Models.Order order, ViewModels.MasterViewModel masterCardViewModel, DateTime selectedDate)
+        internal AssignOrderWnd(EmploymentManagementViewModel scheludeViewModel, Models.Order order, ViewModels.MasterViewModel masterCardViewModel, DateTime selectedDate)
         {
             InitializeComponent();
             DataContext = new ViewModels.AssignOrderWndViewModel(scheludeViewModel, this, order, masterCardViewModel, selectedDate);

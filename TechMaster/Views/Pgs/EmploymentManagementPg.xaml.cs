@@ -16,14 +16,14 @@ using System.Windows.Shapes;
 namespace TechMaster.Views.Pgs
 {
     /// <summary>
-    /// Логика взаимодействия для ScheludePg.xaml
+    /// Логика взаимодействия для EmploymentManagementPg.xaml
     /// </summary>
-    public partial class ScheludePg : Page
+    public partial class EmploymentManagementPg : Page
     {
-        public ScheludePg()
+        public EmploymentManagementPg()
         {
             InitializeComponent();
-            DataContext = new ViewModels.ScheludeViewModel();
+            DataContext = new ViewModels.EmploymentManagementViewModel();
         }
     }
 }

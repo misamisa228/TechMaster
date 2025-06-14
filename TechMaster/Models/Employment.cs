@@ -22,11 +22,11 @@ namespace TechMaster.Models
         private void CalculateColor()
         {
             if (value < 85)
-                color = "#2CDA26";
+                color = "#65F061";
             if (value >= 80 && value < 95)
-                color = "#F1D312";
+                color = "#FAE457";
             if (value >= 95)
-                color = "#E74510";
+                color = "#FF865F";
         }
     }
 }

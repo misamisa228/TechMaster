@@ -70,6 +70,8 @@ namespace TechMaster.ViewModels
             ObservableCollection<OrderViewModel> ordersViewModelsList = new ObservableCollection<OrderViewModel>();
             foreach (Order order in ordersList)
             {
+                if (new CalculationOrderStatus(order.OrderFulfillment.FirstOrDefault()).OrderStatus.ID == 5)
+                    continue;
                 OrderViewModel orderCardViewModel = new OrderViewModel(order);
                 ordersViewModelsList.Add(orderCardViewModel);
             }

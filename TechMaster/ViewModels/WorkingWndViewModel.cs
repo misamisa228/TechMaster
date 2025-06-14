@@ -17,30 +17,32 @@ namespace TechMaster.ViewModels
 {
     internal class WorkingWndViewModel : BaseViewModel
     {
-        private string _workingWndTitle = "Расписание";
+        private string _workingWndTitle;
         public string WorkingWndTitle
         {
             get { return _workingWndTitle; }
             set { Set(ref _workingWndTitle, value);}
         }
-        private ScheludePg TimetablePg { get; set; }
+        private EmploymentManagementPg EmploymentManagementPg { get; set; }
 
-        public RelatedCommand OpenScheludePgCommand { get; }
+        public RelatedCommand OpenEmploymentManagementPgCommand { get; }
 
-        private void OnOpenScheludePgCommandExecuted(object p)
+        private void OnOpenEmploymentManagementPgCommandExecuted(object p)
         {
-                TimetablePg = new ScheludePg();
-            if (FrameNavigationService.Frame.Content == TimetablePg)
+                EmploymentManagementPg = new EmploymentManagementPg();
+            if (FrameNavigationService.Frame.Content == EmploymentManagementPg)
                 return;
-
-            FrameNavigationService.NavigateTo(TimetablePg);
+            WorkingWndTitle = EmploymentManagementPg.Title;
+            FrameNavigationService.NavigateTo(EmploymentManagementPg);
         }
 
         public WorkingWndViewModel()
         {
             Manager.workingWnd = this;
-            FrameNavigationService.Frame.Navigate(new ScheludePg());
-            OpenScheludePgCommand = new RelatedCommand(OnOpenScheludePgCommandExecuted);
+            EmploymentManagementPg = new EmploymentManagementPg();
+            WorkingWndTitle = EmploymentManagementPg.Title;
+            FrameNavigationService.Frame.Navigate(EmploymentManagementPg);
+            OpenEmploymentManagementPgCommand = new RelatedCommand(OnOpenEmploymentManagementPgCommandExecuted);
         }
     }
 }

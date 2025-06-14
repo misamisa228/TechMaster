@@ -11,7 +11,7 @@
            TargetType="TextBlock">
         <Setter Property="FontFamily" Value="Bezier Sans"/>
         <Setter Property="FontSize" Value="15"/>
-        <Setter Property="Foreground" Value="#1E0839"/>
+        <Setter Property="Foreground" Value="#431756"/>
         <Setter Property="Margin" Value="10 5"/>
     </Style>
     <Style TargetType="TextBlock" 

@@ -15,7 +15,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
-            <RowDefinition/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
@@ -31,11 +31,11 @@
             </Grid.ColumnDefinitions>
             <Button Command="{Binding GoBackComand}"
                     Grid.Column="0"
-                    Background="Transparent"
                     Margin="0" 
-                    Padding="0"
-                    Height="30">
-                <Image Source="/Resources/Icons/LeftArrowIcon.png"/>
+                    Padding="10"
+                    >
+                <Image Source="/Resources/Icons/LeftArrowIcon.png"
+                       Height="30"/>
             </Button>
             <TextBlock Text="{Binding Order.ID, StringFormat={}№{0:D9}}"
                        VerticalAlignment="Center"
@@ -69,7 +69,7 @@
                    Grid.Row="1"
                    Margin="20,20,10,20"
                    Panel.ZIndex="-1"/>
-        <Grid Grid.Row="2"
+        <Grid Grid.Row="1"
               Grid.Column="1"
               Margin="10,20,20,20">
             <Grid.RowDefinitions>

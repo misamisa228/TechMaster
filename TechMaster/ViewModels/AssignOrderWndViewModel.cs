@@ -54,14 +54,14 @@ namespace TechMaster.ViewModels
             set => Set(ref endTime, value);
         }
 
-        private ScheludeViewModel currentSchelude;
+        private EmploymentManagementViewModel currentSchelude;
         private EFDataService efDataService;
         
 
         public RelatedCommand ConfirmCommand { get; }
         public RelatedCommand CancelCommand { get; }
 
-        public AssignOrderWndViewModel(ScheludeViewModel scheludeViewModel, Views.Wnds.AssignOrderWnd addOrderFulfillmentWnd, Order order, MasterViewModel masterCardViewModel, DateTime selectedDate)
+        public AssignOrderWndViewModel(EmploymentManagementViewModel scheludeViewModel, Views.Wnds.AssignOrderWnd addOrderFulfillmentWnd, Order order, MasterViewModel masterCardViewModel, DateTime selectedDate)
         {
             efDataService = new EFDataService();
             currentSchelude = scheludeViewModel;
