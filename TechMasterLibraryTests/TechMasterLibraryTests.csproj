@@ -63,7 +63,7 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\MasterPlanLibrary\TechMasterLibrary.csproj">
+    <ProjectReference Include="..\TechMasterLibrary\TechMasterLibrary.csproj">
       <Project>{3189156B-F0E3-45D9-8EF9-136F1171ED7E}</Project>
       <Name>TechMasterLibrary</Name>
     </ProjectReference>
