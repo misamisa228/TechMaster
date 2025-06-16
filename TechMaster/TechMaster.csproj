@@ -130,59 +130,58 @@
     <Compile Include="Infrastructure\Commands\Base\BaseComand.cs" />
     <Compile Include="Infrastructure\Commands\RelatedCommand.cs" />
     <Compile Include="Infrastructure\Services\EFDataService.cs" />
-    <Compile Include="Infrastructure\Services\FileGeneration.cs" />
     <Compile Include="Infrastructure\Services\FrameNavigationService.cs" />
     <Compile Include="Infrastructure\Services\Manager.cs" />
     <Compile Include="Infrastructure\Services\NullToVisibilityConverters.cs" />
     <Compile Include="Models\ApplianceCategory.cs">
-      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
+      <DependentUpon>TechMasterDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\CalculationOrderStatus.cs" />
     <Compile Include="Models\Client.cs">
-      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
+      <DependentUpon>TechMasterDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Employee.cs">
-      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
+      <DependentUpon>TechMasterDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Employment.cs" />
     <Compile Include="Models\Locality.cs">
-      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
+      <DependentUpon>TechMasterDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\MasterEmployment.cs" />
     <Compile Include="Models\MasterOrdersList.cs" />
-    <Compile Include="Models\MasterPlanDBModel.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>MasterPlanDBModel.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\MasterPlanDBModel.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\MasterPlanDBModel.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>MasterPlanDBModel.edmx</DependentUpon>
-    </Compile>
     <Compile Include="Models\Order.cs">
-      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
+      <DependentUpon>TechMasterDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\OrderFulfillment.cs">
-      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
+      <DependentUpon>TechMasterDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\OrderStatus.cs" />
     <Compile Include="Models\Person.cs">
-      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
+      <DependentUpon>TechMasterDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Position.cs">
-      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
+      <DependentUpon>TechMasterDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Street.cs">
-      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
+      <DependentUpon>TechMasterDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\sysdiagrams.cs">
-      <DependentUpon>MasterPlanDBModel.tt</DependentUpon>
+      <DependentUpon>TechMasterDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TechMasterDBModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TechMasterDBModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TechMasterDBModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TechMasterDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TechMasterDBModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TechMasterDBModel.edmx</DependentUpon>
     </Compile>
     <Compile Include="ViewModels\AssignOrderWndViewModel.cs" />
     <Compile Include="ViewModels\Base\BaseViewModel.cs" />
@@ -295,12 +294,12 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EntityDeploy Include="Models\MasterPlanDBModel.edmx">
+    <EntityDeploy Include="Models\TechMasterDBModel.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>MasterPlanDBModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>TechMasterDBModel.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="Models\MasterPlanDBModel.edmx.diagram">
-      <DependentUpon>MasterPlanDBModel.edmx</DependentUpon>
+    <None Include="Models\TechMasterDBModel.edmx.diagram">
+      <DependentUpon>TechMasterDBModel.edmx</DependentUpon>
     </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -321,20 +320,22 @@
     <Resource Include="Resources\Icons\MasterPlanIcon.png" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Models\MasterPlanDBModel.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>MasterPlanDBModel.edmx</DependentUpon>
-      <LastGenOutput>MasterPlanDBModel.Context.cs</LastGenOutput>
-    </Content>
-    <Content Include="Models\MasterPlanDBModel.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>MasterPlanDBModel.edmx</DependentUpon>
-      <LastGenOutput>MasterPlanDBModel.cs</LastGenOutput>
-    </Content>
     <Resource Include="Resources\Icons\PdfSaveIcon.png" />
     <Resource Include="Resources\Icons\BackIcon.png" />
     <Resource Include="Resources\Icons\DeleteIcon.png" />
     <Resource Include="Resources\Icons\EditIcon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Models\TechMasterDBModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>TechMasterDBModel.Context.cs</LastGenOutput>
+      <DependentUpon>TechMasterDBModel.edmx</DependentUpon>
+    </Content>
+    <Content Include="Models\TechMasterDBModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>TechMasterDBModel.edmx</DependentUpon>
+      <LastGenOutput>TechMasterDBModel.cs</LastGenOutput>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

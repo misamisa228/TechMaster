@@ -1,12 +1,12 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using MasterPlanLibrary;
+using TechMaster;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MasterPlanLibrary.Tests
+namespace TechMaster.Tests
 {
     [TestClass()]
     public class ValidationTests

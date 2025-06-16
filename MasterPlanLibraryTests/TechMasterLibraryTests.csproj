@@ -7,8 +7,8 @@
     <ProjectGuid>{8993FC79-624A-435E-8C5E-A8DC1E3C7561}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>MasterPlanLibraryTests</RootNamespace>
-    <AssemblyName>MasterPlanLibraryTests</AssemblyName>
+    <RootNamespace>TechMasterLibraryTests</RootNamespace>
+    <AssemblyName>TechMasterLibraryTests</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
@@ -63,9 +63,9 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\MasterPlanLibrary\MasterPlanLibrary.csproj">
+    <ProjectReference Include="..\MasterPlanLibrary\TechMasterLibrary.csproj">
       <Project>{3189156B-F0E3-45D9-8EF9-136F1171ED7E}</Project>
-      <Name>MasterPlanLibrary</Name>
+      <Name>TechMasterLibrary</Name>
     </ProjectReference>
   </ItemGroup>
   <Choose>

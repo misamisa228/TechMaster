@@ -36,7 +36,7 @@
             <TextBlock Style="{StaticResource TBHeader}"
                        Text="{Binding Path=WorkingWndTitle}"
                        Grid.Column="1"/>
-            <TextBlock Text="Диспетчер Погосян М.Э."
+            <TextBlock Text="Менеджер занятости Погосян М.Э."
                        Grid.Column="2"
                        HorizontalAlignment="Right"
                        VerticalAlignment="Center"/>

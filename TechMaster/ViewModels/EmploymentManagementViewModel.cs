@@ -114,7 +114,7 @@ namespace TechMaster.ViewModels
             OrderViewModel order = tuple.Item2;
             if (order.OrderStatus.ID == 3 || order.OrderStatus.ID == 4 || order.OrderStatus.ID == 5)
             {
-                MessageBox.Show($"Невозможно изменить назначенный заказ со статусом '{order.OrderStatus.Name}'");
+                MessageBox.Show($"Невозможно изменить назначение заказа со статусом '{order.OrderStatus.Name}'");
                 return;
             }
             Views.Wnds.AssignOrderWnd addOrderFulfillmentWnd = new Views.Wnds.AssignOrderWnd(this, order.Order, master, SelectedDate);
@@ -126,9 +126,12 @@ namespace TechMaster.ViewModels
             OrderViewModel order = tuple.Item2;
             if (order.OrderStatus.ID == 3 || order.OrderStatus.ID == 4 || order.OrderStatus.ID == 5)
             {
-                MessageBox.Show($"Невозможно удалить назначенный заказ со статусом '{order.OrderStatus.Name}'");
+                MessageBox.Show($"Невозможно удалить назначение заказа со статусом '{order.OrderStatus.Name}'");
                 return;
             }
+            MessageBoxResult result = MessageBox.Show("Вы уверены?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.No)
+                return;
             efDataService.DeleteOrderFulfillment(efDataService.GetOrderFulfillment().Where(of => of.OrderID == order.Order.ID).First());
             ReloadData();
         }

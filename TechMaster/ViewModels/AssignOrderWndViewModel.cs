@@ -54,7 +54,7 @@ namespace TechMaster.ViewModels
             set => Set(ref endTime, value);
         }
 
-        private EmploymentManagementViewModel currentSchelude;
+        private EmploymentManagementViewModel currentEmploymentManagement;
         private EFDataService efDataService;
         
 
@@ -64,7 +64,7 @@ namespace TechMaster.ViewModels
         public AssignOrderWndViewModel(EmploymentManagementViewModel scheludeViewModel, Views.Wnds.AssignOrderWnd addOrderFulfillmentWnd, Order order, MasterViewModel masterCardViewModel, DateTime selectedDate)
         {
             efDataService = new EFDataService();
-            currentSchelude = scheludeViewModel;
+            currentEmploymentManagement = scheludeViewModel;
             AddOrderFulfillmentWnd = addOrderFulfillmentWnd;
 
             master = masterCardViewModel.Master;
@@ -97,156 +97,137 @@ namespace TechMaster.ViewModels
         }
         private void OnConfirmAssignOrderCommandExecuted(object p)
         {
-            StringBuilder errors = CheckDateTime();
+            StringBuilder errors = CheckDateTime(); //список ошибок
             if (errors.Length > 0)
             {
-                MessageBox.Show(errors.ToString());
+                MessageBox.Show(errors.ToString()); //вывод списка ошибок
                 return;
             }
-            if (efDataService.GetOrderFulfillment().Where(of => of.EmployeeID == master.ID && of.OrderID == order.ID).FirstOrDefault() is OrderFulfillment orderFulfillment)
+            if (CheckMasterEmployment()) //проверка загруженности мастера
             {
-                //if (orderViewModel.OrderStatus.ID == 3)
-                //    errors.Append($"Невозможно изменить заказ со статусом {orderViewModel.OrderStatus.Name}");
-                //if (orderViewModel.OrderStatus.ID == 4)
-                //    errors.Append($"Невозможно изменить заказ со статусом {orderViewModel.OrderStatus.Name}");
-                //if (orderViewModel.OrderStatus.ID == 5)
-                //    errors.Append($"Невозможно изменить заказ со статусом {orderViewModel.OrderStatus.Name}");
-                //if (errors.Length > 0)
-                //{
-                //    MessageBox.Show(errors.ToString());
-                //    return;
-                //}
-                efDataService.EditOrderFulfillment(orderFulfillment, dateFulfillmment,startTime,endTime);
+                MessageBox.Show("Загруженность мастера не должна превышать 90%");
+                return;
+            }
+            if (efDataService.GetOrderFulfillment()
+                .Where(of => of.EmployeeID == master.ID && of.OrderID == order.ID)
+                .FirstOrDefault() is OrderFulfillment orderFulfillment)
+            {
+                //изменение существующей записи о выполнении заказа
+                efDataService.EditOrderFulfillment(orderFulfillment, dateFulfillmment,startTime,endTime); 
             }
             else
+            {
+                // добавление новой записи о выполнении заказа
                 efDataService.AddOrderFulfillment(order.ID, master.ID, dateFulfillmment, startTime, endTime);
-            efDataService.ReloadData();
-            currentSchelude.ReloadData();
+            }
+            
+            efDataService.ReloadData(); //обновление контекста данных
+            currentEmploymentManagement.ReloadData(); //обновление данных на странице управления занятости
+            
             AddOrderFulfillmentWnd.Close();
         }
         private StringBuilder CheckDateTime()
         {
             StringBuilder errors = new StringBuilder();
-            if (master == null)
-            {
-                errors.AppendLine("Мастера не существует");
-            }
-            if (order == null)
-            {
-                errors.AppendLine("Заказа не существует");
-            }
-            errors = DateTimeValidation(
-                errors, order.Date, 
-                dateFulfillmment, 
-                startTime, endTime, 
+
+            errors = DateTimeValidation( //валидация даты и времени
+                errors, 
+                order.Date,
+                dateFulfillmment, //введенная дата выполнения
+                startTime, //введенное время начала выполнения
+                endTime, //введенное время окончания выполнения
                 WorkingDay.StartWorkingDay, 
                 WorkingDay.EndWorkingDay);
+            if (errors.Length > 0)
+            {
+                return errors;
+            }
+
+            if ((DateFulfillment + startTime) < DateTime.Now)
+            {
+                errors.AppendLine("Дата начала выполнения не может быть раньше текущей даты");
+            }
+            if (endTime <= startTime)
+            {
+                errors.AppendLine("Время начала не может быть позже или равно времени окончания выполнения");
+            }
+            if (startTime < WorkingDay.StartWorkingDay)
+            {
+                errors.AppendLine($"Время начала выполнения не может быть раньше или равно началу рабочего дня. " +
+                    $"Начало рабочего дня - {WorkingDay.StartWorkingDay}");
+            }
+            if (endTime > WorkingDay.EndWorkingDay)
+            {
+                errors.AppendLine($"Время окончания выполнения не может быть позже окончания рабочего дня. " +
+                    $"Конец рабочего дня - {WorkingDay.EndWorkingDay}");
+            }
+            if(errors.Length > 0)
+            {
+                return errors;
+            }
+
             DateTime selectedOrderStartTime = dateFulfillmment + startTime;
             DateTime selectedOrderEndTime = dateFulfillmment + endTime;
 
-            foreach (OrderViewModel order in MasterViewModel.OrdersList)
+            foreach (OrderViewModel order in MasterViewModel.OrdersList) //перебор списка назначенных мастеру заказов для проверки
             {
-                if (order.Order.ID == this.order.ID)
+                if (order.Order.ID == this.order.ID) //не считать текущий заказ
                     continue;
+
                 DateTime startTime = (order.DateFulfillment + order.StartTime).AddMinutes(-30);
                 DateTime endTime = (order.DateFulfillment + order.EndTime).AddMinutes(30);
 
-                if (selectedOrderStartTime < startTime & selectedOrderEndTime > endTime)
+                if (selectedOrderStartTime < endTime & selectedOrderEndTime > startTime)
                 {
-                    errors.AppendLine("На данное время уже назначен заказ");
-                    break;
-                }
-                if (selectedOrderEndTime > startTime & selectedOrderEndTime < endTime)
-                {
-                    errors.AppendLine("На данное время уже назначен заказ");
-                    break;
-                }
-                if (selectedOrderStartTime > startTime & selectedOrderStartTime < endTime)
-                {
-                    errors.AppendLine("На данное время уже назначен заказ");
+                    errors.AppendLine($"На {order.StartTime:hh\\:mm}-{order.EndTime:hh\\:mm} уже назначен заказ №{order.Order.ID:D9}");
                     break;
                 }
             }
-            OrderViewModel newOrder = OrderViewModel;
-            newOrder.StartTime = StartTime;
-            newOrder.EndTime = EndTime;
-            newOrder.DateFulfillment = DateFulfillment;
-            MasterViewModel currentMaster = new MasterViewModel(MasterViewModel.Master, DateFulfillment);
-            currentMaster.OrdersList.Add(newOrder);
-            MasterEmployment masterEmployment = new MasterEmployment(currentMaster);
-            if (masterEmployment.EmploymentValue > 90)
-            {
-                errors.AppendLine("Загруженность мастера превышает 90%");
-            }
+
             return errors;
         }
         private StringBuilder DateTimeValidation(
             StringBuilder errors,
-            object orderDateObj,
-            object dateFulfillmentObj, 
+            DateTime orderDate,
+            object dateFulfillmentObj,
             object startTimeObj,
             object endTimeObj,
-            object startWorkingDayObj,
-            object endWorkingDayObj)
+            TimeSpan startWorkingDay,
+            TimeSpan endWorkingDay)
         {
             DateTime dateFulfillment = DateTime.MinValue;
             TimeSpan startTime = TimeSpan.Zero;
             TimeSpan endTime = TimeSpan.Zero;
-            TimeSpan startWorkingDay = TimeSpan.Zero;
-            TimeSpan endWorkingDay = TimeSpan.Zero;
-            DateTime orderDate = DateTime.MinValue;
 
             if (!DateTime.TryParse(dateFulfillmentObj.ToString(), out dateFulfillment))
             {
-                errors.AppendLine("Неверный формат ввода даты выполнения. Формат: ДД.ММ.ГГГГ");
-                return errors;
+                errors.AppendLine("Неверный формат ввода даты. Формат: ДД.ММ.ГГГГ");
             }
-            if (!TimeSpan.TryParse(startTimeObj.ToString(), out startTime))
+            if (!(TimeSpan.TryParse(startTimeObj.ToString(), out startTime) && TimeSpan.TryParse(endTimeObj.ToString(), out endTime)))
             {
-                errors.AppendLine("Неверный формат ввода времени начала. Формат: ЧЧ.ММ");
-                return errors;
-            }
-            if (!TimeSpan.TryParse(endTimeObj.ToString(), out endTime))
-            {
-                errors.AppendLine("Неверный формат ввода времени начала. Формат: ЧЧ.ММ");
-                return errors;
-            }
-            if (!TimeSpan.TryParse(startWorkingDayObj.ToString(), out startWorkingDay))
-            {
-                errors.AppendLine("Неверный формат ввода времени начала рабочего дня. Формат: ЧЧ.ММ");
-                return errors;
-            }
-            if (!TimeSpan.TryParse(endWorkingDayObj.ToString(), out endWorkingDay))
-            {
-                errors.AppendLine("Неверный формат ввода времени окончания рабочего дня. Формат: ЧЧ.ММ");
-                return errors;
-            }
-            if (!DateTime.TryParse(orderDateObj.ToString(), out orderDate))
-            {
-                errors.AppendLine("Неверный формат ввода даты заказа. Формат: ДД.ММ.ГГГГ");
-                return errors;
-            }
-            if (endTime <= startTime)
-            {
-                errors.AppendLine("Время начала больше или равно времени окончания выполнения");
-            }
-            if (dateFulfillment < orderDate)
-            {
-                errors.AppendLine("Дата начала выполнения меньше даты регистрации заказа");
-            }
-            if ((dateFulfillment + startTime) < DateTime.Now)
-            {
-                errors.AppendLine("Дата начала выполнения меньше текущей даты");
-            }
-            if (startTime < startWorkingDay)
-            {
-                errors.AppendLine("Начало рабочего дня - 10:00");
-            }
-            if (endTime > endWorkingDay)
-            {
-                errors.AppendLine("Конец рабочего дня - 22:00");
+                errors.AppendLine("Неверный формат ввода времени. Формат: ЧЧ.ММ");
             }
             return errors;
+        }
+
+        private bool CheckMasterEmployment()
+        {
+            //для проверки занятости мастера создаются временные экземпляры добавленного заказа и текущего мастера
+            OrderViewModel newOrder = OrderViewModel;
+            newOrder.StartTime = StartTime;
+            newOrder.EndTime = EndTime;
+            newOrder.DateFulfillment = DateFulfillment;
+
+            MasterViewModel currentMaster = new MasterViewModel(MasterViewModel.Master, DateFulfillment);
+            currentMaster.OrdersList.Add(newOrder);
+
+            MasterEmployment masterEmployment = new MasterEmployment(currentMaster);//рассчет занятости мастера
+
+            if (masterEmployment.EmploymentValue > 95) //если занятость больше 95
+            {
+                return true;
+            }
+            return false;
         }
     }
 }

@@ -7,8 +7,8 @@
     <ProjectGuid>{3189156B-F0E3-45D9-8EF9-136F1171ED7E}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>MasterPlanLibrary</RootNamespace>
-    <AssemblyName>MasterPlanLibrary</AssemblyName>
+    <RootNamespace>TechMasterLibrary</RootNamespace>
+    <AssemblyName>TechMasterLibrary</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>

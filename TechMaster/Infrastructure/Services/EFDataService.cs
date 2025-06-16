@@ -15,10 +15,10 @@ namespace TechMaster.Infrastructure.Services
 {
     internal class EFDataService
     {
-        private MasterPlanDBEntities context;
+        private TechMasterDBEntities context;
         public EFDataService()
         {
-            context = new MasterPlanDBEntities();
+            context = new TechMasterDBEntities();
         }
         public ObservableCollection<Order> GetOrders()
         {
@@ -50,7 +50,7 @@ namespace TechMaster.Infrastructure.Services
             try
             {
                 context.SaveChanges();
-                MessageBox.Show("Успешно добавлено!");
+                MessageBox.Show("Заказ успешно назначен");
             }
             catch (Exception ex)
             {
@@ -65,7 +65,7 @@ namespace TechMaster.Infrastructure.Services
             try
             {
                 context.SaveChanges();
-                MessageBox.Show("Успешно обновлено!");
+                MessageBox.Show("Назначение заказа успешно изменено");
             }
             catch (Exception ex)
             {
@@ -78,7 +78,7 @@ namespace TechMaster.Infrastructure.Services
             try
             {
                 context.SaveChanges();
-                MessageBox.Show("Успешно удалено!");
+                MessageBox.Show("Назначение заказа успешно удалено");
             }
             catch (Exception ex)
             {
@@ -87,7 +87,7 @@ namespace TechMaster.Infrastructure.Services
         }
         public void ReloadData()
         {
-            context = new MasterPlanDBEntities();
+            context = new TechMasterDBEntities();
         }
         
     }

@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Хранилище MasterPlanDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище TechMasterDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="ApplianceCategory">
           <Key>
             <PropertyRef Name="ID" />
@@ -237,7 +237,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="Хранилище MasterPlanDBModelContainer">
+        <EntityContainer Name="Хранилище TechMasterDBModelContainer">
           <EntitySet Name="ApplianceCategory" EntityType="Self.ApplianceCategory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Client" EntityType="Self.Client" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Employee" EntityType="Self.Employee" Schema="dbo" store:Type="Tables" />
@@ -298,7 +298,7 @@
     </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="MasterPlanDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+      <Schema Namespace="TechMasterDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityType Name="ApplianceCategory">
           <Key>
             <PropertyRef Name="ID" />
@@ -523,7 +523,7 @@
           <End Role="Locality" Type="Self.Locality" Multiplicity="*" />
           <End Role="Street" Type="Self.Street" Multiplicity="*" />
         </Association>
-        <EntityContainer Name="MasterPlanDBEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="TechMasterDBEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="ApplianceCategory" EntityType="Self.ApplianceCategory" />
           <EntitySet Name="Client" EntityType="Self.Client" />
           <EntitySet Name="Employee" EntityType="Self.Employee" />
@@ -580,9 +580,9 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище MasterPlanDBModelContainer" CdmEntityContainer="MasterPlanDBEntities">
+        <EntityContainerMapping StorageEntityContainer="Хранилище TechMasterDBModelContainer" CdmEntityContainer="TechMasterDBEntities">
           <EntitySetMapping Name="ApplianceCategory">
-            <EntityTypeMapping TypeName="MasterPlanDBModel.ApplianceCategory">
+            <EntityTypeMapping TypeName="TechMasterDBModel.ApplianceCategory">
               <MappingFragment StoreEntitySet="ApplianceCategory">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -591,7 +591,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Client">
-            <EntityTypeMapping TypeName="MasterPlanDBModel.Client">
+            <EntityTypeMapping TypeName="TechMasterDBModel.Client">
               <MappingFragment StoreEntitySet="Client">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="PersonID" ColumnName="PersonID" />
@@ -599,7 +599,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Employee">
-            <EntityTypeMapping TypeName="MasterPlanDBModel.Employee">
+            <EntityTypeMapping TypeName="TechMasterDBModel.Employee">
               <MappingFragment StoreEntitySet="Employee">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="PersonID" ColumnName="PersonID" />
@@ -609,7 +609,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Locality">
-            <EntityTypeMapping TypeName="MasterPlanDBModel.Locality">
+            <EntityTypeMapping TypeName="TechMasterDBModel.Locality">
               <MappingFragment StoreEntitySet="Locality">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -617,7 +617,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Order">
-            <EntityTypeMapping TypeName="MasterPlanDBModel.Order">
+            <EntityTypeMapping TypeName="TechMasterDBModel.Order">
               <MappingFragment StoreEntitySet="Order">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Date" ColumnName="Date" />
@@ -629,7 +629,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="OrderFulfillment">
-            <EntityTypeMapping TypeName="MasterPlanDBModel.OrderFulfillment">
+            <EntityTypeMapping TypeName="TechMasterDBModel.OrderFulfillment">
               <MappingFragment StoreEntitySet="OrderFulfillment">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="OrderID" ColumnName="OrderID" />
@@ -642,7 +642,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Person">
-            <EntityTypeMapping TypeName="MasterPlanDBModel.Person">
+            <EntityTypeMapping TypeName="TechMasterDBModel.Person">
               <MappingFragment StoreEntitySet="Person">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Surname" ColumnName="Surname" />
@@ -657,7 +657,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Position">
-            <EntityTypeMapping TypeName="MasterPlanDBModel.Position">
+            <EntityTypeMapping TypeName="TechMasterDBModel.Position">
               <MappingFragment StoreEntitySet="Position">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -665,7 +665,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Street">
-            <EntityTypeMapping TypeName="MasterPlanDBModel.Street">
+            <EntityTypeMapping TypeName="TechMasterDBModel.Street">
               <MappingFragment StoreEntitySet="Street">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -673,7 +673,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="sysdiagrams">
-            <EntityTypeMapping TypeName="MasterPlanDBModel.sysdiagrams">
+            <EntityTypeMapping TypeName="TechMasterDBModel.sysdiagrams">
               <MappingFragment StoreEntitySet="sysdiagrams">
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="principal_id" ColumnName="principal_id" />
@@ -683,7 +683,7 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <AssociationSetMapping Name="LocalityStreet" TypeName="MasterPlanDBModel.LocalityStreet" StoreEntitySet="LocalityStreet">
+          <AssociationSetMapping Name="LocalityStreet" TypeName="TechMasterDBModel.LocalityStreet" StoreEntitySet="LocalityStreet">
             <EndProperty Name="Locality">
               <ScalarProperty Name="ID" ColumnName="LocalityID" />
             </EndProperty>

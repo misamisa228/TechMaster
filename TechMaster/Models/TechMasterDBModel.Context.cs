@@ -13,10 +13,10 @@ namespace TechMaster.Models
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class MasterPlanDBEntities : DbContext
+    public partial class TechMasterDBEntities : DbContext
     {
-        public MasterPlanDBEntities()
-            : base("name=MasterPlanDBEntities")
+        public TechMasterDBEntities()
+            : base("name=TechMasterDBEntities")
         {
         }
     
