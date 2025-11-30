@@ -33,11 +33,11 @@ namespace TechMaster.ViewModels
             private set => Set(ref orderViewModel, value);
         }
 
-        private DateTime dateFulfillmment;
+        private DateTime dateFulfillment;
         public DateTime DateFulfillment
         {
-            get => dateFulfillmment;
-            set => Set(ref dateFulfillmment, value);
+            get => dateFulfillment;
+            set => Set(ref dateFulfillment, value);
         }
 
         private TimeSpan startTime;
@@ -97,53 +97,63 @@ namespace TechMaster.ViewModels
         }
         private void OnConfirmAssignOrderCommandExecuted(object p)
         {
-            StringBuilder errors = CheckDateTime(); //список ошибок
+            //список ошибок
+            StringBuilder errors = CheckDateTime( //проверка даты и времени выполнения назначаемого заказа
+                startTime, //начало выполнения назначаемого заказа
+                endTime, //окончание выполнения назначаемого заказа
+                dateFulfillment, //дата выполнения назначаемого заказа
+                WorkingDay.StartWorkingDay, //начало рабочего дня
+                WorkingDay.EndWorkingDay); //окончание рабочего дня
+
+            DateTime selectedOrderStartTime = dateFulfillment + startTime; //дата и время начала выполнения заказа
+            DateTime selectedOrderEndTime = dateFulfillment + endTime; //дата и время окончания выполнения заказа
+            
+            //проверка на отсуствие заказов на время выполнения назначенного заказа
+            CheckOrderFulfillmentConflict( 
+                selectedOrderStartTime, 
+                selectedOrderEndTime, 
+                MasterViewModel, //мастер, которому назначается заказ
+                ref errors); 
+            
             if (errors.Length > 0)
             {
                 MessageBox.Show(errors.ToString()); //вывод списка ошибок
                 return;
             }
-            if (CheckMasterEmployment()) //проверка загруженности мастера
+            //если загруженность мастера превышает 90%
+            if (CheckMasterEmployment(OrderViewModel,MasterViewModel,startTime,endTime,dateFulfillment)) 
             {
                 MessageBox.Show("Загруженность мастера не должна превышать 90%");
                 return;
             }
+            //если информация по выполнению заказа уже есть в базе
             if (efDataService.GetOrderFulfillment()
                 .Where(of => of.EmployeeID == master.ID && of.OrderID == order.ID)
-                .FirstOrDefault() is OrderFulfillment orderFulfillment)
-            {
+                .FirstOrDefault() is OrderFulfillment orderFulfillment) 
                 //изменение существующей записи о выполнении заказа
-                efDataService.EditOrderFulfillment(orderFulfillment, dateFulfillmment,startTime,endTime); 
-            }
+                efDataService.EditOrderFulfillment(orderFulfillment, dateFulfillment,startTime,endTime); 
             else
-            {
                 // добавление новой записи о выполнении заказа
-                efDataService.AddOrderFulfillment(order.ID, master.ID, dateFulfillmment, startTime, endTime);
-            }
+                efDataService.AddOrderFulfillment(order.ID, master.ID, dateFulfillment, startTime, endTime);
             
             efDataService.ReloadData(); //обновление контекста данных
             currentEmploymentManagement.ReloadData(); //обновление данных на странице управления занятости
             
-            AddOrderFulfillmentWnd.Close();
+            AddOrderFulfillmentWnd.Close(); //закрытие окна назначения заказа
         }
-        private StringBuilder CheckDateTime()
+
+        private StringBuilder CheckDateTime
+            (
+            TimeSpan startTime, //время начала выполнения заказа
+            TimeSpan endTime, //время окончания выполнения заказа
+            DateTime dateFulfillment, //дата выполнения заказа
+            TimeSpan startWorkingDay, //начало рабочего дня
+            TimeSpan endWorkingDay //окончание рабочего дня
+            )
         {
-            StringBuilder errors = new StringBuilder();
+            StringBuilder errors = new StringBuilder(); //список ошибок
 
-            errors = DateTimeValidation( //валидация даты и времени
-                errors, 
-                order.Date,
-                dateFulfillmment, //введенная дата выполнения
-                startTime, //введенное время начала выполнения
-                endTime, //введенное время окончания выполнения
-                WorkingDay.StartWorkingDay, 
-                WorkingDay.EndWorkingDay);
-            if (errors.Length > 0)
-            {
-                return errors;
-            }
-
-            if ((DateFulfillment + startTime) < DateTime.Now)
+            if ((dateFulfillment + startTime) < DateTime.Now)
             {
                 errors.AppendLine("Дата начала выполнения не может быть раньше текущей даты");
             }
@@ -151,74 +161,54 @@ namespace TechMaster.ViewModels
             {
                 errors.AppendLine("Время начала не может быть позже или равно времени окончания выполнения");
             }
-            if (startTime < WorkingDay.StartWorkingDay)
+            if (startTime < startWorkingDay)
             {
                 errors.AppendLine($"Время начала выполнения не может быть раньше или равно началу рабочего дня. " +
-                    $"Начало рабочего дня - {WorkingDay.StartWorkingDay}");
+                    $"Начало рабочего дня - {startWorkingDay}");
             }
-            if (endTime > WorkingDay.EndWorkingDay)
+            if (endTime > endWorkingDay)
             {
                 errors.AppendLine($"Время окончания выполнения не может быть позже окончания рабочего дня. " +
-                    $"Конец рабочего дня - {WorkingDay.EndWorkingDay}");
-            }
-            if(errors.Length > 0)
-            {
-                return errors;
-            }
+                    $"Конец рабочего дня - {endWorkingDay}");
+            }            
+            return errors;
+        }
 
-            DateTime selectedOrderStartTime = dateFulfillmment + startTime;
-            DateTime selectedOrderEndTime = dateFulfillmment + endTime;
-
-            foreach (OrderViewModel order in MasterViewModel.OrdersList) //перебор списка назначенных мастеру заказов для проверки
+        private void CheckOrderFulfillmentConflict
+            (DateTime selectedOrderStartTime, //дата и время начала выполнения заказа
+            DateTime selectedOrderEndTime, //дата и время окончания выполнения заказа
+            MasterViewModel master, //мастер, которому назначается заказ
+            ref StringBuilder errors)
+        {
+            foreach (OrderViewModel order in master.OrdersList) //перебор списка назначенных мастеру заказов для проверки
             {
                 if (order.Order.ID == this.order.ID) //не считать текущий заказ
                     continue;
 
-                DateTime startTime = (order.DateFulfillment + order.StartTime).AddMinutes(-30);
-                DateTime endTime = (order.DateFulfillment + order.EndTime).AddMinutes(30);
+                DateTime startTime = (order.DateFulfillment + order.StartTime).AddMinutes(-30); //время начала выполнения заказа из списка заказов мастера
+                DateTime endTime = (order.DateFulfillment + order.EndTime).AddMinutes(30); //время окончания выполнения заказа из списка заказов мастера
 
-                if (selectedOrderStartTime < endTime & selectedOrderEndTime > startTime)
+                if (selectedOrderStartTime < endTime & selectedOrderEndTime > startTime) //если назначаемый заказ накладывается на существующий заказ
                 {
                     errors.AppendLine($"На {order.StartTime:hh\\:mm}-{order.EndTime:hh\\:mm} уже назначен заказ №{order.Order.ID:D9}");
                     break;
                 }
             }
-
-            return errors;
         }
-        private StringBuilder DateTimeValidation(
-            StringBuilder errors,
-            DateTime orderDate,
-            object dateFulfillmentObj,
-            object startTimeObj,
-            object endTimeObj,
-            TimeSpan startWorkingDay,
-            TimeSpan endWorkingDay)
-        {
-            DateTime dateFulfillment = DateTime.MinValue;
-            TimeSpan startTime = TimeSpan.Zero;
-            TimeSpan endTime = TimeSpan.Zero;
-
-            if (!DateTime.TryParse(dateFulfillmentObj.ToString(), out dateFulfillment))
-            {
-                errors.AppendLine("Неверный формат ввода даты. Формат: ДД.ММ.ГГГГ");
-            }
-            if (!(TimeSpan.TryParse(startTimeObj.ToString(), out startTime) && TimeSpan.TryParse(endTimeObj.ToString(), out endTime)))
-            {
-                errors.AppendLine("Неверный формат ввода времени. Формат: ЧЧ.ММ");
-            }
-            return errors;
-        }
-
-        private bool CheckMasterEmployment()
+        private bool CheckMasterEmployment(//проверка занятости мастера
+            OrderViewModel order, //назначаемый заказ
+            MasterViewModel master, //мастер, которому назначается заказ
+            TimeSpan startTime, //начало выполнения заказа
+            TimeSpan endTime, //окончание выполнения заказа
+            DateTime dateFulfillment) //дата выполнения заказа
         {
             //для проверки занятости мастера создаются временные экземпляры добавленного заказа и текущего мастера
-            OrderViewModel newOrder = OrderViewModel;
-            newOrder.StartTime = StartTime;
-            newOrder.EndTime = EndTime;
-            newOrder.DateFulfillment = DateFulfillment;
+            OrderViewModel newOrder = order;
+            newOrder.StartTime = startTime;
+            newOrder.EndTime = endTime;
+            newOrder.DateFulfillment = dateFulfillment;
 
-            MasterViewModel currentMaster = new MasterViewModel(MasterViewModel.Master, DateFulfillment);
+            MasterViewModel currentMaster = new MasterViewModel(master.Master, dateFulfillment);
             currentMaster.OrdersList.Add(newOrder);
 
             MasterEmployment masterEmployment = new MasterEmployment(currentMaster);//рассчет занятости мастера

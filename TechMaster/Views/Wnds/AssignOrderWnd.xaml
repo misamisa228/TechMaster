@@ -3,12 +3,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:tk="http://schemas.xceed.com/wpf/xaml/toolkit"
         xmlns:local="clr-namespace:TechMaster.Views.Wnds"
         xmlns:uc="clr-namespace:TechMaster.Views.UserControls" xmlns:viewmodels="clr-namespace:TechMaster.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:AssignOrderWndViewModel}"
         mc:Ignorable="d"
         AllowsTransparency="True"
         Background="Transparent"
-        Title="Назначение заказа" Height="470" Width="700"
+        Title="Назначение заказа" Height="550" Width="700"
         ResizeMode="NoResize"
         Icon="/Resources/Icons/MasterPlanIcon.png"
         WindowStartupLocation="CenterScreen" 
@@ -20,10 +21,11 @@
             Padding="10">
         <Grid>
             <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="2*"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
@@ -32,49 +34,94 @@
             </Grid.ColumnDefinitions>
             <TextBlock Text="Назначение заказа"
                        HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
                        Style="{StaticResource TBSubHeader}"
                        Grid.ColumnSpan="2"
-                       Margin="20"/>
+                       />
             <Rectangle Fill="#E7C6FF"
                        Grid.ColumnSpan="2"
                        Panel.ZIndex="-1"
-                       Margin="10"/>
+                       Margin="10,10,10,10"/>
+            <TextBlock Text="Мастер"
+                       HorizontalAlignment="Center"
+                       Grid.Row="1"/>
             <uc:ShortMasterCard DataContext="{Binding MasterViewModel}"
                                 Grid.Column="0"
-                                Grid.Row="1"
-                                Margin="10"/>
+                                Grid.Row="2"
+                                Margin="10,10,10,10"/>
+            <TextBlock Text="Заказ"
+                       HorizontalAlignment="Center"
+                       Grid.Row="1"
+                       Grid.Column="1"/>
             <uc:ShortOrderCard DataContext="{Binding OrderViewModel}"
                                Grid.Column="1"
-                               Grid.Row="1"
-                               Margin="10"/>
-            <DatePicker Grid.Column="0" 
-                        Grid.Row="2"
-                        Grid.ColumnSpan="2"
-                        SelectedDate="{Binding DateFulfillment}"
-                        VerticalAlignment="Center"
-                        Margin="10"/>
+                               Grid.Row="2"
+                               Margin="10,10,10,10"/>
+            <DockPanel Grid.Column="0" 
+                        Grid.Row="3"
+                        Grid.ColumnSpan="2">
+                <TextBlock Text="Дата выполнения"
+                           VerticalAlignment="Center"
+                           DockPanel.Dock="Left"/>
+                <DatePicker Grid.Column="0" 
+                            SelectedDate="{Binding DateFulfillment}"
+                            VerticalAlignment="Center"
+                            Margin="10,0,10,0"/>
+            </DockPanel>
+            <DockPanel Grid.Column="0"
+                       Grid.Row="4">
+                <TextBlock Text="Начало выполнения"
+                           DockPanel.Dock="Top"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+                <tk:MaskedTextBox Text="{Binding StartTime}"
+                                  Mask="00:00"
+                                  PromptChar="_"
+                                  Style="{StaticResource TBXBase}"
+                                  VerticalAlignment="Center"
+                                  Margin="10,0,10,0">
+                </tk:MaskedTextBox>
+            </DockPanel>
+            <DockPanel Grid.Column="1"
+                       Grid.Row="4">
+                <TextBlock Text="Окончание выполнения"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           DockPanel.Dock="Top"/>
+                <tk:MaskedTextBox Text="{Binding EndTime}"
+                                  Mask="00:00"
+                                  PromptChar="_"
+                                  Grid.Column="1"
+                                  Grid.Row="4"
+                                  Style="{StaticResource TBXBase}"
+                                  VerticalAlignment="Center"
+                                  Margin="10,0,10,0">
+                </tk:MaskedTextBox>
+            </DockPanel>
             <TextBox Grid.Column="0" 
-                     Grid.Row="3"
+                     Grid.Row="4"
                      Tag="Введите время начала..."
                      Text="{Binding StartTime, StringFormat={}{0:hh\\:mm}}"
                      VerticalAlignment="Center"
-                     Margin="10"/>
+                     Margin="10,0,10,0"
+                     Visibility="Collapsed"/>
             <TextBox Grid.Column="1"
-                     Grid.Row="3"
+                     Grid.Row="4"
                      Tag="Введите время окончания..."
                      Text="{Binding EndTime, StringFormat={}{0:hh\\:mm}}"
                      VerticalAlignment="Center"
-                     Margin="10"/>
+                     Margin="10,0,10,0"
+                     Visibility="Collapsed"/>
             <Button Content="Отмена"
                     Grid.Column="0"
-                    Grid.Row="4"
+                    Grid.Row="5"
                     Command="{Binding CancelCommand}"
-                    HorizontalAlignment="Left"/>
+                    HorizontalAlignment="Left" Margin="10,10,0,10"/>
             <Button Content="Подтвердить"
                     Grid.Column="1"
-                    Grid.Row="4"
+                    Grid.Row="5"
                     Command="{Binding ConfirmCommand}"
-                    HorizontalAlignment="Right"/>
+                    HorizontalAlignment="Left" Margin="170,10,0,10"/>
         </Grid>
     </Border>
 </Window>

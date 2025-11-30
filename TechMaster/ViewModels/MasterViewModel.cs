@@ -75,7 +75,7 @@ namespace TechMaster.ViewModels
                 OrderViewModel orderCardViewModel = new OrderViewModel(order);
                 ordersViewModelsList.Add(orderCardViewModel);
             }
-            OrdersList = new ObservableCollection<OrderViewModel>(ordersViewModelsList.OrderBy(o => o.Order.Date).OrderBy(o => o.OrderStatus.ID));
+            OrdersList = new ObservableCollection<OrderViewModel>(ordersViewModelsList.OrderBy(o => o.Order.Date).OrderBy(o => o.OrderStatus.ID).OrderBy(o => o.StartTime));
         }
     }
 }

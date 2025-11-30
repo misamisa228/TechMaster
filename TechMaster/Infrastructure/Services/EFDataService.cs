@@ -20,6 +20,10 @@ namespace TechMaster.Infrastructure.Services
         {
             context = new TechMasterDBEntities();
         }
+        public ObservableCollection<Employee> GetManagers()
+        {
+            return new ObservableCollection<Employee>(context.Employee.Where(e => e.PositionID == 2).ToList());
+        }
         public ObservableCollection<Order> GetOrders()
         {
             ReloadData();

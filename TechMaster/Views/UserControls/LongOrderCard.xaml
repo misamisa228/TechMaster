@@ -39,6 +39,7 @@
         <TextBlock Text="{Binding SurnameNInitials, StringFormat={}Клиент: {0}}"
                    Grid.Row="1" Margin="15,5,15,5"/>
         <TextBlock Text="{Binding Order.ApplianceCategory.Name, StringFormat={}Категория: {0}}"
+                   ToolTip="{Binding Order.ApplianceCategory.Name}"
                    Grid.Column="1"
                    Grid.RowSpan="2"
                    VerticalAlignment="Center"

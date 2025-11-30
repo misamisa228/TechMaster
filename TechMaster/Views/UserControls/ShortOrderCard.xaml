@@ -34,10 +34,12 @@
                 <RowDefinition/>
             </Grid.RowDefinitions>
             <TextBlock Text="{Binding Order.ApplianceCategory.Name, StringFormat={}Категория техники: {0}}"
+                       ToolTip="{Binding Order.ApplianceCategory.Name}"
                        Grid.Row="0"
                        TextWrapping="Wrap"
                        TextTrimming="CharacterEllipsis"/>
             <TextBlock Text="{Binding Order.Description, StringFormat={}Описание неисправности: {0}}"
+                       ToolTip="{Binding Order.Description}"
                        Grid.Row="1"
                        TextWrapping="Wrap"
                        TextTrimming="CharacterEllipsis"/>

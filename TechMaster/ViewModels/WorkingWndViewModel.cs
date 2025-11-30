@@ -17,6 +17,13 @@ namespace TechMaster.ViewModels
 {
     internal class WorkingWndViewModel : BaseViewModel
     {
+        private Employee manager;
+        public string ManagerInicial
+        {
+            get { return $"{manager.Person.Surname} {manager.Person.FirstName.First()}.{manager.Person.Patronymic.First()}."; }
+        }
+
+
         private string _workingWndTitle;
         public string WorkingWndTitle
         {
@@ -38,6 +45,7 @@ namespace TechMaster.ViewModels
 
         public WorkingWndViewModel()
         {
+            manager = new EFDataService().GetManagers().First();
             Manager.workingWnd = this;
             EmploymentManagementPg = new EmploymentManagementPg();
             WorkingWndTitle = EmploymentManagementPg.Title;

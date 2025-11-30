@@ -36,7 +36,7 @@
             <TextBlock Style="{StaticResource TBHeader}"
                        Text="{Binding Path=WorkingWndTitle}"
                        Grid.Column="1"/>
-            <TextBlock Text="Менеджер занятости Погосян М.Э."
+            <TextBlock Text="{Binding ManagerInicial, StringFormat={}Менеджер занятости {0}}"
                        Grid.Column="2"
                        HorizontalAlignment="Right"
                        VerticalAlignment="Center"/>
@@ -58,7 +58,7 @@
                     <RowDefinition Height="auto"/>
                     <RowDefinition/>
                 </Grid.RowDefinitions>
-                <Button Content="Занятость"
+                <Button Content="Планирование"
                         Command="{Binding OpenEmploymentManagementPgCommand}"
                         Grid.Row="0"/>
                 <Rectangle Fill="#E7C6FF"
