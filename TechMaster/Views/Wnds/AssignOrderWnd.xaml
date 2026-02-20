@@ -74,7 +74,7 @@
                            DockPanel.Dock="Top"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center"/>
-                <tk:MaskedTextBox Text="{Binding StartTime}"
+                <tk:MaskedTextBox Text="{Binding StartTimeText}"
                                   Mask="00:00"
                                   PromptChar="_"
                                   Style="{StaticResource TBXBase}"
@@ -88,7 +88,7 @@
                            VerticalAlignment="Center"
                            HorizontalAlignment="Center"
                            DockPanel.Dock="Top"/>
-                <tk:MaskedTextBox Text="{Binding EndTime}"
+                <tk:MaskedTextBox Text="{Binding EndTimeText}"
                                   Mask="00:00"
                                   PromptChar="_"
                                   Grid.Column="1"

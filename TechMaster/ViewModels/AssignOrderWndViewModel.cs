@@ -46,6 +46,18 @@ namespace TechMaster.ViewModels
             get { return startTime; }
             set => Set(ref startTime, value);
         }
+        public string StartTimeText
+        {
+            get => StartTime.ToString(@"hh\:mm");
+            set
+            {
+                if (TimeSpan.TryParse(value, out var time))
+                {
+                    StartTime = time;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         private TimeSpan endTime;
         public TimeSpan EndTime 
@@ -53,6 +65,19 @@ namespace TechMaster.ViewModels
             get { return endTime; }
             set => Set(ref endTime, value);
         }
+        public string EndTimeText
+        {
+            get => EndTime.ToString(@"hh\:mm");
+            set
+            {
+                if (TimeSpan.TryParse(value, out var time))
+                {
+                    EndTime = time;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
 
         private EmploymentManagementViewModel currentEmploymentManagement;
         private EFDataService efDataService;

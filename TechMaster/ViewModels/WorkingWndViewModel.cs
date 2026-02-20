@@ -17,10 +17,11 @@ namespace TechMaster.ViewModels
 {
     internal class WorkingWndViewModel : BaseViewModel
     {
-        private Employee manager;
+        private Employee _manager;
+        private Views.Wnds.WorkingWnd _workingWnd;
         public string ManagerInicial
         {
-            get { return $"{manager.Person.Surname} {manager.Person.FirstName.First()}.{manager.Person.Patronymic.First()}."; }
+            get { return $"{_manager.Person.Surname} {_manager.Person.FirstName.First()}.{_manager.Person.Patronymic.First()}."; }
         }
 
 
@@ -33,6 +34,7 @@ namespace TechMaster.ViewModels
         private EmploymentManagementPg EmploymentManagementPg { get; set; }
 
         public RelatedCommand OpenEmploymentManagementPgCommand { get; }
+        public RelatedCommand LogoutCommand { get; }
 
         private void OnOpenEmploymentManagementPgCommandExecuted(object p)
         {
@@ -43,14 +45,26 @@ namespace TechMaster.ViewModels
             FrameNavigationService.NavigateTo(EmploymentManagementPg);
         }
 
-        public WorkingWndViewModel()
+        private void OnLogout(object p)
         {
-            manager = new EFDataService().GetManagers().First();
+            MessageBoxResult result = MessageBox.Show("Выйти из системы?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.No)
+                return;
+            Views.Wnds.AuthorizationWnd authorizationWnd = new Views.Wnds.AuthorizationWnd();
+            authorizationWnd.Show();
+            _workingWnd.Close();
+        }
+
+        public WorkingWndViewModel(Employee manager, Views.Wnds.WorkingWnd workingWnd)
+        {
+            _manager = manager;
+            _workingWnd = workingWnd;
             Manager.workingWnd = this;
             EmploymentManagementPg = new EmploymentManagementPg();
             WorkingWndTitle = EmploymentManagementPg.Title;
             FrameNavigationService.Frame.Navigate(EmploymentManagementPg);
             OpenEmploymentManagementPgCommand = new RelatedCommand(OnOpenEmploymentManagementPgCommandExecuted);
+            LogoutCommand = new RelatedCommand(OnLogout);   
         }
     }
 }

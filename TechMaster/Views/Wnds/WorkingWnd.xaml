@@ -4,7 +4,8 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TechMaster.Views.Wnds"
-        xmlns:vm="clr-namespace:TechMaster.ViewModels" d:DataContext="{d:DesignInstance Type=vm:WorkingWndViewModel}"
+        xmlns:vm="clr-namespace:TechMaster.ViewModels"
+        d:DataContext="{d:DesignInstance Type=vm:WorkingWndViewModel}"
         mc:Ignorable="d"
         Title="ТехМастер" 
         Icon="/Resources/Icons/MasterPlanIcon.png"
@@ -36,10 +37,15 @@
             <TextBlock Style="{StaticResource TBHeader}"
                        Text="{Binding Path=WorkingWndTitle}"
                        Grid.Column="1"/>
-            <TextBlock Text="{Binding ManagerInicial, StringFormat={}Менеджер занятости {0}}"
-                       Grid.Column="2"
+            <WrapPanel Grid.Column="2"
                        HorizontalAlignment="Right"
-                       VerticalAlignment="Center"/>
+                       VerticalAlignment="Center">
+                <TextBlock Text="{Binding ManagerInicial, StringFormat={}Менеджер занятости {0}}"
+                           VerticalAlignment="Center"
+                           />
+                <Button Content="Выйти"
+                        Command="{Binding LogoutCommand}"/>
+            </WrapPanel>
             <Rectangle Fill="#E7C6FF"
                        Grid.ColumnSpan="3"
                        Panel.ZIndex="-1"

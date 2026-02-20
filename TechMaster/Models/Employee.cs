@@ -11,7 +11,8 @@ namespace TechMaster.Models
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.ComponentModel.DataAnnotations;
+
     public partial class Employee
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
@@ -22,6 +23,7 @@ namespace TechMaster.Models
     
         public int ID { get; set; }
         public int PersonID { get; set; }
+        [MaxLength]
         public string Passwd { get; set; }
         public int PositionID { get; set; }
     

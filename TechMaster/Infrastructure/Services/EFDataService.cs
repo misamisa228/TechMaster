@@ -10,6 +10,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Data.Entity.Migrations;
 using Microsoft.Win32.SafeHandles;
+using System.Data.Entity.Validation;
 
 namespace TechMaster.Infrastructure.Services
 {
@@ -93,6 +94,5 @@ namespace TechMaster.Infrastructure.Services
         {
             context = new TechMasterDBEntities();
         }
-        
     }
 }

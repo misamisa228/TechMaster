@@ -11,6 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using TechMaster.Models;
 
 namespace TechMaster.Views.Wnds
 {
@@ -19,11 +20,11 @@ namespace TechMaster.Views.Wnds
     /// </summary>
     public partial class WorkingWnd : Window
     {
-        public WorkingWnd()
+        public WorkingWnd(Employee manager)
         {
             InitializeComponent();
             Infrastructure.Services.FrameNavigationService.Frame = WorkingSpace;
-            DataContext = new ViewModels.WorkingWndViewModel();
+            DataContext = new ViewModels.WorkingWndViewModel(manager, this);
         }
     }
 }

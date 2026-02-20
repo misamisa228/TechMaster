@@ -17,6 +17,21 @@
     <Deterministic>true</Deterministic>
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -39,6 +54,9 @@
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationIcon>TechMasterIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>TechMaster.App</StartupObject>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="BouncyCastle.Crypto, Version=1.8.9.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
@@ -149,6 +167,8 @@
     <Compile Include="Infrastructure\Commands\RelatedCommand.cs" />
     <Compile Include="Infrastructure\Services\EFDataService.cs" />
     <Compile Include="Infrastructure\Services\FrameNavigationService.cs" />
+    <Compile Include="Infrastructure\Services\PasswordBoxHelper.cs" />
+    <Compile Include="Infrastructure\Services\PasswordHasher.cs" />
     <Compile Include="Infrastructure\Services\Manager.cs" />
     <Compile Include="Infrastructure\Services\NullToVisibilityConverters.cs" />
     <Compile Include="Models\ApplianceCategory.cs">
@@ -202,6 +222,7 @@
       <DependentUpon>TechMasterDBModel.edmx</DependentUpon>
     </Compile>
     <Compile Include="ViewModels\AssignOrderWndViewModel.cs" />
+    <Compile Include="ViewModels\AuthorizationWndViewModel.cs" />
     <Compile Include="ViewModels\Base\BaseViewModel.cs" />
     <Compile Include="ViewModels\MasterViewModel.cs" />
     <Compile Include="ViewModels\OrderViewModel.cs" />
@@ -237,6 +258,9 @@
     </Compile>
     <Compile Include="Views\Wnds\AssignOrderWnd.xaml.cs">
       <DependentUpon>AssignOrderWnd.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Wnds\AuthorizationWnd.xaml.cs">
+      <DependentUpon>AuthorizationWnd.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Wnds\WorkingWnd.xaml.cs">
       <DependentUpon>WorkingWnd.xaml</DependentUpon>
@@ -286,6 +310,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Wnds\AssignOrderWnd.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Wnds\AuthorizationWnd.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -355,6 +383,21 @@
       <LastGenOutput>TechMasterDBModel.cs</LastGenOutput>
     </Content>
     <Resource Include="TechMasterIcon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.8">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.8 %28x86 и x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Models\Authorization\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
